@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Husn Modesty — Catalog, Shades, Commissions & Profit Hub</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --card: #ffffff;
+      --ink: #23201e;
+      --muted: #6c655e;
+      --accent: #7c5c43;
+      --accent-dark: #593f2b;
+      --border: #e3ddd4;
+      --green: #1b7a3d;
+      --amber: #b4690e;
+      --red: #b92b27;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      max-width: 1140px;
+      margin: 1.5rem auto;
+      padding: 0 1rem 3.5rem;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    h1 { margin: 0; font-size: 1.5rem; }
+    .subtitle { color: var(--muted); font-size: 0.88rem; margin-top: 0.2rem; }
+    .tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+    .tab-btn {
+      padding: 0.58rem 0.95rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+      margin-bottom: 1.2rem;
+    }
+    .card h3 {
+      margin: 0 0 0.85rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin-bottom: 0.9rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 0.7rem; }
+    .grid-item {
+      display: grid;
+      grid-template-columns: 1.5fr 1.2fr 0.6fr 0.9fr 0.9fr auto;
+      gap: 0.6rem;
+      align-items: end;
+    }
+    label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--muted); margin-bottom: 0.25rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.55rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.89rem;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+    }
+    textarea { resize: vertical; min-height: 62px; }
+    button.btn {
+      padding: 0.58rem 0.95rem;
+      border: none;
+      border-radius: 7px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    button.btn:hover { background: var(--accent-dark); }
+    button.btn-accent { background: var(--accent); }
+    button.btn-wa { background: #1d8a45; }
+    button.btn-sm { padding: 0.32rem 0.58rem; font-size: 0.77rem; }
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+    .badge-paid { background: #dff5e7; color: var(--green); }
+    .badge-unpaid { background: #fef0db; color: var(--amber); }
+    .badge-comm { background: #efe8e1; color: var(--accent-dark); }
+    .live-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.75rem;
+      background: #f4f1ea;
+      padding: 0.85rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+      border: 1px solid var(--border);
+    }
+    .live-strip div span { display: block; font-size: 0.71rem; color: var(--muted); text-transform: uppercase; }
+    .live-strip div strong { font-size: 1.12rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    th, td { padding: 0.62rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.85rem; vertical-align: top; }
+    th { background: #f2efe9; font-weight: 600; }
+    .pos { color: var(--green); font-weight: 700; }
+    .neg { color: var(--red); font-weight: 700; }
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 0.9rem;
+    }
+    .prod-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      background: #fcfbf8;
+    }
+    .prod-cat { font-size: 0.72rem; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+    .prod-title { font-size: 1.05rem; font-weight: 700; margin: 0.25rem 0; }
+    .prod-price { font-size: 1.2rem; font-weight: 700; color: var(--ink); margin: 0.35rem 0; }
+    .prod-note { font-size: 0.82rem; color: var(--muted); }
+    .invoice-box {
+      background: #fcfbf8;
+      border: 1px dashed var(--accent);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-top: 1rem;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.83rem;
+    }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 0.85rem; margin-bottom: 1.2rem; }
+    .kpis .card { margin-bottom: 0; }
+    .kpis .val { font-size: 1.28rem; font-weight: 700; margin-top: 0.3rem; }
+    body.customer-mode .admin-only { display: none !important; }
+    @media (max-width: 860px) { .grid-item { grid-template-columns: 1fr 1fr; } }
+    @media print {
+      .tabs, .no-print, .actions, form { display: none !important; }
+      body { background: #fff; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Husn Modesty — Order, Shade, Commission & Profit Hub</h1>
+      <div class="subtitle">Saved catalog · Shade tracking · Commissioner payouts · Before/After Paid WhatsApp invoices</div>
+    </div>
+    <div>
+      <button type="button" class="btn btn-accent btn-sm" id="modeToggleBtn" onclick="toggleCustomerMode()">Switch to Customer Showcase Mode</button>
+    </div>
+  </header>
+
+  <div class="tabs admin-only">
+    <button class="tab-btn active" onclick="switchTab('builder', this)">1. Create Order & Invoice</button>
+    <button class="tab-btn" onclick="switchTab('orders', this)">2. Orders, Shades & Status</button>
+    <button class="tab-btn" onclick="switchTab('showcase', this)">3. Customer Product Showcase</button>
+    <button class="tab-btn" onclick="switchTab('catalog', this)">4. Manage Saved Products</button>
+    <button class="tab-btn" onclick="switchTab('finance', this)">5. Profit, Commissions & Expenses</button>
+  </div>
+
+  <!-- TAB 1: ORDER & INVOICE BUILDER -->
+  <section id="builder" class="panel active admin-only">
+    <div class="card">
+      <h3>Step 1: Customer, Address & Payment Stage</h3>
+      <div class="grid-3">
+        <div>
+          <label>Customer Name</label>
+          <input type="text" id="custName" placeholder="e.g. Ayesha K." />
+        </div>
+        <div>
+          <label>WhatsApp Number (with 91)</label>
+          <input type="text" id="custPhone" placeholder="e.g. 919876543210" />
+        </div>
+        <div>
+          <label>Invoice Payment Stage</label>
+          <select id="payStatus">
+            <option value="UNPAID">Before Paid (Payment Pending Invoice)</option>
+            <option value="PAID">After Paid (Payment Confirmed Receipt)</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label>Customer Full Delivery Address & Pincode</label>
+          <textarea id="custAddress" placeholder="House Name, Street, City, District, Kerala - PIN"></textarea>
+        </div>
+        <div>
+          <label>Payment / UPI Note (Shown on Before-Paid Invoice)</label>
+          <textarea id="payInstructions">Please complete payment via UPI / GPay and share the payment screenshot to confirm dispatch.</textarea>
+        </div>
+      </div>
+
+      <h3>Step 2: Select Saved Product, Enter Shade & Manual Cost</h3>
+      <div class="grid-item">
+        <div>
+          <label>Saved Product (Auto-fills Selling Rate)</label>
+          <select id="selectSavedProd" onchange="onSelectSavedProduct()"></select>
+        </div>
+        <div>
+          <label>Shade / Color Name or Code</label>
+          <input type="text" id="itemShade" placeholder="e.g. Shade #14 Dark Mocha" />
+        </div>
+        <div>
+          <label>Qty</label>
+          <input type="number" id="itemQty" min="1" value="1" />
+        </div>
+        <div>
+          <label>Selling Rate (₹)</label>
+          <input type="number" id="itemSell" min="0" step="0.01" placeholder="299" />
+        </div>
+        <div>
+          <label>Your Cost / Unit (₹) (Manual)</label>
+          <input type="number" id="itemCost" min="0" step="0.01" placeholder="125" />
+        </div>
+        <div>
+          <button type="button" class="btn" onclick="addCartItem()">+ Add</button>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto; margin-top: 0.9rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Shade / Color</th>
+              <th>Qty</th>
+              <th>Sell / Unit</th>
+              <th>Manual Cost / Unit</th>
+              <th>Line Total</th>
+              <th>Line Cost</th>
+              <th>Del</th>
+            </tr>
+          </thead>
+          <tbody id="cartTable">
+            <tr><td colspan="8" style="text-align:center; color:#888;">No items added yet. Select a product and shade above.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top: 1.2rem;">Step 3: Manual Shipping, Credits, Courier, Packaging & Commission</h3>
+      <div class="grid-4">
+        <div>
+          <label>Shipping Charged to Customer (₹)</label>
+          <input type="number" id="custShip" min="0" step="0.01" value="0" oninput="recalcDraft()" />
+        </div>
+        <div>
+          <label>Customer Credit / Discount (-₹)</label>
+          <input type="number" id="custCredit" min="0" step="0.01" value="0" oninput="recalcDraft()" />
+        </div>
+        <div>
+          <label>Actual Courier Expense (₹)</label>
+          <input type="number" id="actualShip" min="0" step="0.01" value="0" oninput="recalcDraft()" />
+        </div>
+        <div>
+          <label>Packaging Cost (₹)</label>
+          <input type="number" id="packCost" min="0" step="0.01" value="0" oninput="recalcDraft()" />
+        </div>
+        <div>
+          <label>Commission Amount (₹)</label>
+          <input type="number" id="commCost" min="0" step="0.01" value="0" oninput="recalcDraft()" />
+        </div>
+        <div>
+          <label>Commissioner Name (Friend / Relative)</label>
+          <input type="text" id="commPerson" list="commissionerList" placeholder="e.g. Sana or Rabia" />
+          <datalist id="commissionerList"></datalist>
+        </div>
+      </div>
+
+      <div class="live-strip">
+        <div><span>Customer Payable</span><strong id="dTotal">₹0</strong></div>
+        <div><span>Product Cost (Manual)</span><strong id="dProdCost">₹0</strong></div>
+        <div><span>Courier + Pack + Comm</span><strong id="dFees">₹0</strong></div>
+        <div><span>Net Order Profit</span><strong id="dProfit" class="pos">₹0</strong></div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-accent" onclick="saveOrder()">Save Order & Generate Invoice</button>
+        <a id="waLink" href="#" target="_blank" rel="noopener" style="text-decoration:none;">
+          <button type="button" class="btn btn-wa">Send Invoice to Customer WhatsApp</button>
+        </a>
+        <button type="button" class="btn" onclick="window.print()">Print / Save PDF</button>
+      </div>
+
+      <div id="invoicePreview" class="invoice-box">Fill customer details, add products with shades, and click "Save Order & Generate Invoice".</div>
+    </div>
+  </section>
+
+  <!-- TAB 2: ALL ORDERS & PAYMENT STATUS -->
+  <section id="orders" class="panel admin-only">
+    <div class="card">
+      <h3>Orders Log (Switch Unpaid → Paid & Resend WhatsApp Receipt Anytime)</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Invoice #</th>
+              <th>Status</th>
+              <th>Customer & Address</th>
+              <th>Products & Shades</th>
+              <th>Commissioner</th>
+              <th>Billed</th>
+              <th>Costs + Fees</th>
+              <th>Net Profit</th>
+              <th>WhatsApp & Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CUSTOMER PRODUCT SHOWCASE -->
+  <section id="showcase" class="panel">
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1rem;">
+        <div>
+          <h3 style="margin:0;">Husn Modesty — Product & Selling Rate Showcase</h3>
+          <div style="font-size:0.84rem; color:var(--muted);">Share this rate card with customers to confirm products and shades.</div>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <select id="showcaseFilter" onchange="renderShowcase()" style="width:auto;">
+            <option value="ALL">All Categories</option>
+            <option value="Abayas">Abayas</option>
+            <option value="Hijabs">Hijabs</option>
+            <option value="Kids Hijabs">Kids Hijabs</option>
+            <option value="Hijab Accessories">Hijab Accessories</option>
+          </select>
+          <button type="button" class="btn btn-wa btn-sm" onclick="copyRateListForWhatsApp()">Copy Rate List for WhatsApp</button>
+        </div>
+      </div>
+
+      <div id="showcaseGrid" class="showcase-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MANAGE SAVED PRODUCTS -->
+  <section id="catalog" class="panel admin-only">
+    <div class="card">
+      <h3>Add Product Once (Saved for Future Orders & Customer Showcase)</h3>
+      <div class="grid-4">
+        <div>
+          <label>Category</label>
+          <select id="newProdCat">
+            <option value="Hijabs">Hijabs</option>
+            <option value="Kids Hijabs">Kids Hijabs</option>
+            <option value="Hijab Accessories">Hijab Accessories</option>
+            <option value="Abayas">Abayas</option>
+          </select>
+        </div>
+        <div>
+          <label>Product Name</label>
+          <input type="text" id="newProdName" placeholder="e.g. Mocha Jersey Hijab (100 Shades)" />
+        </div>
+        <div>
+          <label>Standard Selling Rate (₹)</label>
+          <input type="number" id="newProdPrice" min="0" step="0.01" placeholder="299" />
+        </div>
+        <div>
+          <label>Showcase Note / Fabric Details</label>
+          <input type="text" id="newProdNote" placeholder="e.g. 100+ shades available, soft stretch" />
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-accent" onclick="saveNewProduct()">Save Product to Catalog</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Saved Products List</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>Category</th><th>Product Name</th><th>Selling Rate</th><th>Showcase Description</th><th>Action</th></tr>
+          </thead>
+          <tbody id="savedProductsTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: PROFIT, COMMISSIONS & EXTRA EXPENSES -->
+  <section id="finance" class="panel admin-only">
+    <div class="kpis">
+      <div class="card"><h3>Total Billed Revenue</h3><div class="val" id="kRev">₹0</div></div>
+      <div class="card"><h3>Paid Orders Collected</h3><div class="val pos" id="kPaid">₹0</div></div>
+      <div class="card"><h3>Total Commissions</h3><div class="val" style="color:var(--accent-dark);" id="kCommTotal">₹0</div></div>
+      <div class="card"><h3>Order Costs + Fees</h3><div class="val" id="kOrderCosts">₹0</div></div>
+      <div class="card"><h3>Extra Business Expenses</h3><div class="val" id="kExtraExp">₹0</div></div>
+      <div class="card"><h3>Overall Net Profit</h3><div class="val pos" id="kNet">₹0</div></div>
+    </div>
+
+    <div class="card">
+      <h3>Commissioner Earnings Summary (Friends & Relatives)</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Commissioner Name</th>
+              <th>Orders Brought</th>
+              <th>Order Sales Value</th>
+              <th>Total Commission Earned</th>
+            </tr>
+          </thead>
+          <tbody id="commissionTable">
+            <tr><td colspan="4" style="text-align:center; color:#888;">No commissioned orders recorded yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Log Separate Business Expenses (Meta Ads, Bulk Stock, Tools)</h3>
+      <div class="grid-4">
+        <div>
+          <label>Date</label>
+          <input type="date" id="expDate" />
+        </div>
+        <div>
+          <label>Category</label>
+          <select id="expCat">
+            <option value="Meta Ads & Marketing">Meta Ads & Marketing</option>
+            <option value="Bulk Packaging / Tags">Bulk Packaging / Tags</option>
+            <option value="Tools & Subscriptions">Tools & Subscriptions</option>
+            <option value="Other Operations">Other Operations</option>
+          </select>
+        </div>
+        <div>
+          <label>Note</label>
+          <input type="text" id="expNote" placeholder="e.g. Instagram Hijab Campaign" />
+        </div>
+        <div>
+          <label>Amount (₹)</label>
+          <input type="number" id="expAmt" min="0" step="0.01" />
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" onclick="addExpense()">Add Expense</button>
+        <button type="button" class="btn btn-accent" onclick="exportCSV()">Download Full CSV (With Shades & Commissions)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>General Expenses Log</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Category</th><th>Note</th><th>Amount</th><th>Del</th></tr>
+          </thead>
+          <tbody id="expTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const starterProducts = [
+      { id: 'sp1', cat: 'Hijabs', name: 'Mocha Jersey Hijab', price: 299, note: '100+ shades available · Soft breathable stretch' },
+      { id: 'sp2', cat: 'Hijabs', name: 'Premium Chiffon Hijab', price: 249, note: 'Lightweight drape · Multiple shades' },
+      { id: 'sp3', cat: 'Kids Hijabs', name: 'Kids Instant Jersey Hijab', price: 199, note: 'Easy slip-on comfort for kids' },
+      { id: 'sp4', cat: 'Hijab Accessories', name: 'No-Snag Magnetic Hijab Pins', price: 120, note: 'Strong hold · Matte finish' },
+      { id: 'sp5', cat: 'Abayas', name: 'Classic Nida Umbrella Abaya', price: 1350, note: 'Custom sizes & shades available' }
+    ];
+
+    let savedProducts = JSON.parse(localStorage.getItem('hm_saved_products_v2')) || starterProducts;
+    let orders = JSON.parse(localStorage.getItem('hm_orders_v2')) || [];
+    let expenses = JSON.parse(localStorage.getItem('hm_expenses_v2')) || [];
+    let cart = [];
+    let customerMode = false;
+
+    document.getElementById('expDate').valueAsDate = new Date();
+
+    function fmt(n) {
+      return `₹${Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+    }
+
+    function toggleCustomerMode() {
+      customerMode = !customerMode;
+      document.body.classList.toggle('customer-mode', customerMode);
+      const btn = document.getElementById('modeToggleBtn');
+      if (customerMode) {
+        btn.innerText = 'Exit Customer Mode (Admin)';
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        document.getElementById('showcase').classList.add('active');
+        renderShowcase();
+      } else {
+        btn.innerText = 'Switch to Customer Showcase Mode';
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('builder').classList.add('active');
+        document.querySelector('.tab-btn').classList.add('active');
+      }
+    }
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+      renderAll();
+    }
+
+    function saveNewProduct() {
+      const cat = document.getElementById('newProdCat').value;
+      const name = document.getElementById('newProdName').value.trim();
+      const price = parseFloat(document.getElementById('newProdPrice').value);
+      const note = document.getElementById('newProdNote').value.trim();
+      if (!name || isNaN(price)) {
+        alert('Enter product name and selling rate.');
+        return;
+      }
+      savedProducts.unshift({ id: 'sp_' + Date.now(), cat, name, price, note });
+      localStorage.setItem('hm_saved_products_v2', JSON.stringify(savedProducts));
+      document.getElementById('newProdName').value = '';
+      document.getElementById('newProdPrice').value = '';
+      document.getElementById('newProdNote').value = '';
+      renderAll();
+    }
+
+    function deleteSavedProduct(id) {
+      savedProducts = savedProducts.filter(p => p.id !== id);
+      localStorage.setItem('hm_saved_products_v2', JSON.stringify(savedProducts));
+      renderAll();
+    }
+
+    function onSelectSavedProduct() {
+      const val = document.getElementById('selectSavedProd').value;
+      const found = savedProducts.find(p => p.id === val);
+      if (found) {
+        document.getElementById('itemSell').value = found.price;
+      }
+    }
+
+    function addCartItem() {
+      const prodId = document.getElementById('selectSavedProd').value;
+      const prod = savedProducts.find(p => p.id === prodId);
+      const prodName = prod ? prod.name : 'Custom Item';
+      const prodCat = prod ? prod.cat : 'General';
+      const shade = document.getElementById('itemShade').value.trim() || 'Standard / As Shown';
+      const qty = parseInt(document.getElementById('itemQty').value, 10) || 1;
+      const sell = parseFloat(document.getElementById('itemSell').value);
+      const cost = parseFloat(document.getElementById('itemCost').value);
+
+      if (isNaN(sell) || isNaN(cost)) {
+        alert('Please enter Selling Rate and your manual Product Cost for this order.');
+        return;
+      }
+
+      cart.push({ prodName, prodCat, shade, qty, sell, cost });
+      document.getElementById('itemShade').value = '';
+      document.getElementById('itemQty').value = 1;
+      document.getElementById('itemCost').value = '';
+      renderCart();
+    }
+
+    function removeCartItem(i) {
+      cart.splice(i, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const tbody = document.getElementById('cartTable');
+      if (!cart.length) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:#888;">No items added yet. Select a product and shade above.</td></tr>';
+      } else {
+        tbody.innerHTML = cart.map((c, i) => `
+          <tr>
+            <td><strong>${c.prodName}</strong><br><small style="color:#666;">${c.prodCat}</small></td>
+            <td><strong>${c.shade}</strong></td>
+            <td>${c.qty}</td>
+            <td>${fmt(c.sell)}</td>
+            <td>${fmt(c.cost)}</td>
+            <td>${fmt(c.sell * c.qty)}</td>
+            <td>${fmt(c.cost * c.qty)}</td>
+            <td><button type="button" class="btn btn-sm" onclick="removeCartItem(${i})">X</button></td>
+          </tr>
+        `).join('');
+      }
+      recalcDraft();
+    }
+
+    function recalcDraft() {
+      const itemsSell = cart.reduce((s, c) => s + c.sell * c.qty, 0);
+      const itemsCost = cart.reduce((s, c) => s + c.cost * c.qty, 0);
+      const custShip = parseFloat(document.getElementById('custShip').value) || 0;
+      const custCredit = parseFloat(document.getElementById('custCredit').value) || 0;
+      const actualShip = parseFloat(document.getElementById('actualShip').value) || 0;
+      const packCost = parseFloat(document.getElementById('packCost').value) || 0;
+      const commCost = parseFloat(document.getElementById('commCost').value) || 0;
+
+      const payable = Math.max(0, itemsSell + custShip - custCredit);
+      const fees = actualShip + packCost + commCost;
+      const netProfit = payable - itemsCost - fees;
+
+      document.getElementById('dTotal').innerText = fmt(payable);
+      document.getElementById('dProdCost').innerText = fmt(itemsCost);
+      document.getElementById('dFees').innerText = fmt(fees);
+      const pEl = document.getElementById('dProfit');
+      pEl.innerText = fmt(netProfit);
+      pEl.className = netProfit >= 0 ? 'pos' : 'neg';
+    }
+
+    function formatWhatsAppMessage(o) {
+      const isPaid = o.status === 'PAID';
+      const headerLine = isPaid
+        ? `*HUSN MODESTY — PAID INVOICE & RECEIPT (${o.id})*`
+        : `*HUSN MODESTY — ORDER INVOICE / PAYMENT PENDING (${o.id})*`;
+
+      const itemLines = o.items.map((it, idx) =>
+        `${idx + 1}. ${it.prodName} [Shade: *${it.shade}*] x${it.qty} = ${fmt(it.sell * it.qty)}`
+      );
+
+      const lines = [
+        headerLine,
+        `Date: ${o.date}`,
+        `Customer: ${o.customer}`,
+        o.address ? `Delivery Address: ${o.address}` : null,
+        `----------------------------`,
+        ...itemLines,
+        `----------------------------`,
+        `Items Total: ${fmt(o.itemsSell)}`,
+        o.custShip > 0 ? `Shipping: ${fmt(o.custShip)}` : null,
+        o.custCredit > 0 ? `Credit / Discount: -${fmt(o.custCredit)}` : null,
+        isPaid
+          ? `*TOTAL PAID: ${fmt(o.payable)}* ✅`
+          : `*TOTAL PAYABLE: ${fmt(o.payable)}* ⏳`,
+        isPaid
+          ? `Payment received! Your order is confirmed for dispatch. Thank you for shopping with Husn Modesty!`
+          : (o.payInstructions || `Please complete payment to confirm your order.`)
+      ].filter(Boolean);
+
+      return lines.join('\n');
+    }
+
+    function getWaUrl(o) {
+      const phone = (o.phone || '').replace(/\D/g, '');
+      const text = encodeURIComponent(formatWhatsAppMessage(o));
+      return phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
+    }
+
+    function saveOrder() {
+      if (!cart.length) {
+        alert('Please add at least one product and shade first.');
+        return;
+      }
+      const customer = document.getElementById('custName').value.trim() || 'Customer';
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const status = document.getElementById('payStatus').value;
+      const payInstructions = document.getElementById('payInstructions').value.trim();
+
+      const itemsSell = cart.reduce((s, c) => s + c.sell * c.qty, 0);
+      const itemsCost = cart.reduce((s, c) => s + c.cost * c.qty, 0);
+      const custShip = parseFloat(document.getElementById('custShip').value) || 0;
+      const custCredit = parseFloat(document.getElementById('custCredit').value) || 0;
+      const actualShip = parseFloat(document.getElementById('actualShip').value) || 0;
+      const packCost = parseFloat(document.getElementById('packCost').value) || 0;
+      const commCost = parseFloat(document.getElementById('commCost').value) || 0;
+      const commPersonRaw = document.getElementById('commPerson').value.trim();
+      const commPerson = commCost > 0 ? (commPersonRaw || 'Unspecified Commissioner') : commPersonRaw;
+
+      const payable = Math.max(0, itemsSell + custShip - custCredit);
+      const fees = actualShip + packCost + commCost;
+      const netProfit = payable - itemsCost - fees;
+
+      const order = {
+        id: 'HM-' + String(orders.length + 101),
+        date: new Date().toISOString().slice(0, 10),
+        customer,
+        phone,
+        address,
+        status,
+        payInstructions,
+        items: [...cart],
+        itemsSell,
+        itemsCost,
+        custShip,
+        custCredit,
+        actualShip,
+        packCost,
+        commCost,
+        commPerson,
+        payable,
+        fees,
+        netProfit
+      };
+
+      orders.unshift(order);
+      localStorage.setItem('hm_orders_v2', JSON.stringify(orders));
+
+      document.getElementById('waLink').href = getWaUrl(order);
+      document.getElementById('invoicePreview').innerText =
+        formatWhatsAppMessage(order) +
+        `\n\n[Internal Profit Check] Product Cost: ${fmt(itemsCost)} | Courier+Pack: ${fmt(actualShip + packCost)} | Commission (${commPerson || 'None'}): ${fmt(commCost)} | Net Profit: ${fmt(netProfit)}`;
+
+      cart = [];
+      document.getElementById('custName').value = '';
+      document.getElementById('custPhone').value = '';
+      document.getElementById('custAddress').value = '';
+      document.getElementById('custShip').value = 0;
+      document.getElementById('custCredit').value = 0;
+      document.getElementById('actualShip').value = 0;
+      document.getElementById('packCost').value = 0;
+      document.getElementById('commCost').value = 0;
+      document.getElementById('commPerson').value = '';
+      renderCart();
+      renderAll();
+    }
+
+    function toggleOrderPaid(idx) {
+      orders[idx].status = orders[idx].status === 'PAID' ? 'UNPAID' : 'PAID';
+      localStorage.setItem('hm_orders_v2', JSON.stringify(orders));
+      renderAll();
+    }
+
+    function deleteOrder(idx) {
+      orders.splice(idx, 1);
+      localStorage.setItem('hm_orders_v2', JSON.stringify(orders));
+      renderAll();
+    }
+
+    function renderShowcase() {
+      const filter = document.getElementById('showcaseFilter').value;
+      const list = filter === 'ALL' ? savedProducts : savedProducts.filter(p => p.cat === filter);
+      document.getElementById('showcaseGrid').innerHTML = list.map(p => `
+        <div class="prod-card">
+          <div class="prod-cat">${p.cat}</div>
+          <div class="prod-title">${p.name}</div>
+          <div class="prod-price">${fmt(p.price)}</div>
+          <div class="prod-note">${p.note || 'Message us to check available shades.'}</div>
+        </div>
+      `).join('');
+    }
+
+    function copyRateListForWhatsApp() {
+      const filter = document.getElementById('showcaseFilter').value;
+      const list = filter === 'ALL' ? savedProducts : savedProducts.filter(p => p.cat === filter);
+      const text = [
+        `*HUSN MODESTY — PRODUCT & RATE LIST*`,
+        ...list.map(p => `• *${p.name}* (${p.cat}) — *${fmt(p.price)}*${p.note ? ` (${p.note})` : ''}`),
+        `\nReply with the product name and your preferred shade to order!`
+      ].join('\n');
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Rate list copied! Paste it directly into your customer WhatsApp chat.');
+      });
+    }
+
+    function addExpense() {
+      const date = document.getElementById('expDate').value;
+      const cat = document.getElementById('expCat').value;
+      const note = document.getElementById('expNote').value.trim();
+      const amt = parseFloat(document.getElementById('expAmt').value);
+      if (!note || isNaN(amt)) return;
+      expenses.unshift({ date, cat, note, amt });
+      localStorage.setItem('hm_expenses_v2', JSON.stringify(expenses));
+      document.getElementById('expNote').value = '';
+      document.getElementById('expAmt').value = '';
+      renderAll();
+    }
+
+    function deleteExpense(idx) {
+      expenses.splice(idx, 1);
+      localStorage.setItem('hm_expenses_v2', JSON.stringify(expenses));
+      renderAll();
+    }
+
+    function exportCSV() {
+      let csv = 'Type,ID_or_Date,Status_or_Cat,Customer_or_Note,Address,Items_and_Shades,Commissioner,Commission_Amt,Billed,Prod_Cost,Other_Fees_or_Exp,Net_Profit\n';
+      orders.forEach(o => {
+        const desc = o.items.map(i => `${i.prodName} [${i.shade}] x${i.qty}`).join(' | ');
+        const otherFees = (o.actualShip || 0) + (o.packCost || 0);
+        csv += `Order,${o.id},${o.status},"${o.customer}","${(o.address || '').replace(/\n/g, ' ')}","${desc}","${o.commPerson || ''}",${o.commCost || 0},${o.payable},${o.itemsCost},${otherFees},${o.netProfit}\n`;
+      });
+      expenses.forEach(e => {
+        csv += `Expense,${e.date},"${e.cat}","${e.note}",,,,0,0,0,${e.amt},${-e.amt}\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Husn_Modesty_Full_Ledger_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+    }
+
+    function renderAll() {
+      const sel = document.getElementById('selectSavedProd');
+      const prev = sel.value;
+      sel.innerHTML = savedProducts.map(p =>
+        `<option value="${p.id}">[${p.cat}] ${p.name} (${fmt(p.price)})</option>`
+      ).join('') + `<option value="CUSTOM">+ Custom One-Off Product</option>`;
+      if (prev) sel.value = prev;
+      if (!document.getElementById('itemSell').value) onSelectSavedProduct();
+
+      const uniqueNames = [...new Set(orders.map(o => o.commPerson).filter(Boolean))];
+      document.getElementById('commissionerList').innerHTML = uniqueNames.map(n => `<option value="${n}">`).join('');
+
+      document.getElementById('savedProductsTable').innerHTML = savedProducts.map(p => `
+        <tr>
+          <td>${p.cat}</td>
+          <td><strong>${p.name}</strong></td>
+          <td>${fmt(p.price)}</td>
+          <td>${p.note || '-'}</td>
+          <td><button type="button" class="btn btn-sm" onclick="deleteSavedProduct('${p.id}')">Remove</button></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('ordersTable').innerHTML = orders.map((o, i) => {
+        const badge = o.status === 'PAID'
+          ? `<span class="badge badge-paid">PAID</span>`
+          : `<span class="badge badge-unpaid">BEFORE PAID</span>`;
+        const toggleLabel = o.status === 'PAID' ? 'Mark Unpaid' : 'Mark Paid';
+        const commBadge = (o.commCost > 0 || o.commPerson)
+          ? `<span class="badge badge-comm">${o.commPerson || 'Commissioner'}</span><br><small>${fmt(o.commCost)}</small>`
+          : `<small style="color:#888;">—</small>`;
+        return `
+          <tr>
+            <td><strong>${o.id}</strong><br><small>${o.date}</small></td>
+            <td>${badge}<br><button type="button" class="btn btn-sm" style="margin-top:4px;" onclick="toggleOrderPaid(${i})">${toggleLabel}</button></td>
+            <td><strong>${o.customer}</strong><br><small>${o.phone || ''}</small><br><small style="color:#666;">${o.address || ''}</small></td>
+            <td>${o.items.map(it => `• <strong>${it.prodName}</strong> — Shade: <em>${it.shade}</em> (×${it.qty})`).join('<br>')}</td>
+            <td>${commBadge}</td>
+            <td><strong>${fmt(o.payable)}</strong></td>
+            <td>Cost: ${fmt(o.itemsCost)}<br>Fees+Comm: ${fmt(o.fees)}</td>
+            <td class="${o.netProfit >= 0 ? 'pos' : 'neg'}">${fmt(o.netProfit)}</td>
+            <td>
+              <a href="${getWaUrl(o)}" target="_blank" rel="noopener"><button type="button" class="btn btn-wa btn-sm">Send ${o.status === 'PAID' ? 'Paid' : 'Unpaid'} WA</button></a>
+              <button type="button" class="btn btn-sm" style="margin-top:4px;" onclick="deleteOrder(${i})">X</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const commMap = {};
+      orders.forEach(o => {
+        if ((o.commCost || 0) > 0 || o.commPerson) {
+          const name = o.commPerson || 'Unspecified Commissioner';
+          if (!commMap[name]) commMap[name] = { name, orderCount: 0, salesTotal: 0, commTotal: 0 };
+          commMap[name].orderCount += 1;
+          commMap[name].salesTotal += (o.payable || 0);
+          commMap[name].commTotal += (o.commCost || 0);
+        }
+      });
+      const commRows = Object.values(commMap).sort((a, b) => b.commTotal - a.commTotal);
+      document.getElementById('commissionTable').innerHTML = commRows.length
+        ? commRows.map(c => `
+            <tr>
+              <td><strong>${c.name}</strong></td>
+              <td>${c.orderCount} ${c.orderCount === 1 ? 'order' : 'orders'}</td>
+              <td>${fmt(c.salesTotal)}</td>
+              <td class="pos">${fmt(c.commTotal)}</td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="4" style="text-align:center; color:#888;">No commissioned orders recorded yet.</td></tr>`;
+
+      document.getElementById('expTable').innerHTML = expenses.map((e, i) => `
+        <tr>
+          <td>${e.date}</td>
+          <td>${e.cat}</td>
+          <td>${e.note}</td>
+          <td class="neg">-${fmt(e.amt)}</td>
+          <td><button type="button" class="btn btn-sm" onclick="deleteExpense(${i})">X</button></td>
+        </tr>
+      `).join('');
+
+      const totalRev = orders.reduce((s, o) => s + o.payable, 0);
+      const paidRev = orders.filter(o => o.status === 'PAID').reduce((s, o) => s + o.payable, 0);
+      const totalComm = orders.reduce((s, o) => s + (o.commCost || 0), 0);
+      const orderCosts = orders.reduce((s, o) => s + o.itemsCost + o.fees, 0);
+      const extraExp = expenses.reduce((s, e) => s + e.amt, 0);
+      const net = totalRev - orderCosts - extraExp;
+
+      document.getElementById('kRev').innerText = fmt(totalRev);
+      document.getElementById('kPaid').innerText = fmt(paidRev);
+      document.getElementById('kCommTotal').innerText = fmt(totalComm);
+      document.getElementById('kOrderCosts').innerText = fmt(orderCosts);
+      document.getElementById('kExtraExp').innerText = fmt(extraExp);
+      const netEl = document.getElementById('kNet');
+      netEl.innerText = fmt(net);
+      netEl.className = `val ${net >= 0 ? 'pos' : 'neg'}`;
+
+      renderShowcase();
+    }
+
+    renderCart();
+    renderAll();
+  </script>
+</body>
+</html>
