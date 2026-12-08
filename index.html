@@ -277,6 +277,23 @@
     .panel-head h3 { margin: 0; font-size: 1.05rem; font-weight: 800; }
     .panel-head span { font-size: 0.78rem; color: var(--muted); }
 
+    .edit-banner {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid #f4d3a3;
+      border-radius: 10px;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .edit-banner.show { display: flex; }
+
     .bar-chart {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -306,7 +323,7 @@
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.8rem; margin-bottom: 0.85rem; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem; margin-bottom: 0.85rem; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; }
     .grid-item {
       display: grid;
       grid-template-columns: 1.45fr 0.85fr 1.15fr 0.6fr 0.85fr 0.85fr auto;
@@ -327,6 +344,7 @@
       font-family: inherit;
     }
 
+    input[type="file"] { padding: 0.4rem; font-size: 0.8rem; }
     textarea { min-height: 60px; resize: vertical; }
 
     .btn {
@@ -345,6 +363,7 @@
     .btn-wa { background: var(--mint); color: #fff; }
     .btn-outline { background: var(--soft); color: var(--ink); border: 1px solid var(--line); }
     .btn-sm { padding: 0.32rem 0.58rem; font-size: 0.75rem; border-radius: 8px; }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 0.3rem; }
 
     .live-strip {
       display: grid;
@@ -386,15 +405,59 @@
 
     .showcase-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-      gap: 0.9rem;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 0.95rem;
     }
 
     .prod-card {
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 1rem;
+      overflow: hidden;
       background: var(--soft);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .prod-img-wrap {
+      width: 100%;
+      height: 190px;
+      background: #dfe4e0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .prod-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .prod-img-placeholder {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .prod-body { padding: 0.95rem; }
+
+    .thumb-sm {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      display: block;
+    }
+
+    .photo-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0.4rem;
     }
 
     .prod-cat { font-size: 0.7rem; text-transform: uppercase; font-weight: 800; color: var(--forest); }
@@ -463,7 +526,7 @@
 
       <div class="sidebar-promo admin-only">
         <h4>Husn Modesty Store</h4>
-        <p>Abaya sizes, shades, credit/debit P&L, commissioners, and D/W/M/Y reports.</p>
+        <p>Photos, Abaya sizes, shades, edit/delete items & orders, P&L, and D/W/M/Y reports.</p>
         <button class="promo-btn" onclick="navigate('invoice', document.querySelectorAll('.nav-btn')[4])">+ New Order Invoice</button>
       </div>
     </aside>
@@ -608,6 +671,11 @@
 
       <!-- 2. CREATE INVOICE & ORDER -->
       <section id="invoice" class="view admin-only">
+        <div class="edit-banner" id="editingOrderBanner">
+          <span id="editingOrderText">Editing existing order...</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="cancelEditOrder()">Cancel Edit</button>
+        </div>
+
         <div class="panel-card">
           <div class="panel-head">
             <h3>1. Customer, Delivery Address & Payment Stage</h3>
@@ -644,9 +712,15 @@
 
         <div class="panel-card">
           <div class="panel-head">
-            <h3>2. Add Products, Abaya Size (When Abaya), Shade & Manual Cost</h3>
-            <span>Abaya size automatically shows when an Abaya is chosen</span>
+            <h3>2. Add / Edit Invoice Products, Abaya Size, Shade & Manual Cost</h3>
+            <span>Edit or delete any product in this invoice before saving</span>
           </div>
+
+          <div class="edit-banner" id="editingCartBanner">
+            <span id="editingCartText">Editing item in current invoice...</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="cancelEditCartItem()">Cancel Item Edit</button>
+          </div>
+
           <div class="grid-item">
             <div>
               <label>Saved Product</label>
@@ -681,7 +755,7 @@
               <input type="number" id="itemCost" min="0" step="0.01" placeholder="120" />
             </div>
             <div>
-              <button type="button" class="btn btn-forest" onclick="addCartItem()">+ Add</button>
+              <button type="button" class="btn btn-forest" id="addCartBtn" onclick="addOrUpdateCartItem()">+ Add</button>
             </div>
           </div>
 
@@ -696,7 +770,7 @@
                   <th>Cost / Unit</th>
                   <th>Credit Total</th>
                   <th>Cost Total</th>
-                  <th>Del</th>
+                  <th>Edit / Del</th>
                 </tr>
               </thead>
               <tbody id="cartTable">
@@ -746,7 +820,7 @@
           </div>
 
           <div class="actions">
-            <button type="button" class="btn btn-forest" onclick="saveOrder()">Save Order & Build Invoice</button>
+            <button type="button" class="btn btn-forest" id="saveOrderBtn" onclick="saveOrder()">Save Order & Build Invoice</button>
             <a id="waLink" href="#" target="_blank" rel="noopener" style="text-decoration:none;">
               <button type="button" class="btn btn-wa">Send Invoice on WhatsApp</button>
             </a>
@@ -761,7 +835,7 @@
         <div class="panel-card">
           <div class="panel-head">
             <h3>Orders Log (Shades, Abaya Sizes, Payment & Return Status)</h3>
-            <span>Switch Before Paid → After Paid or mark Returned/RTO</span>
+            <span>Edit any saved order, change status, send WhatsApp, or delete</span>
           </div>
           <div style="overflow-x:auto;">
             <table>
@@ -789,7 +863,7 @@
           <div class="panel-head">
             <div>
               <h3>Husn Modesty — Product & Selling Rate Showcase</h3>
-              <span>Shareable customer view with selling rates, shades & Abaya sizes</span>
+              <span>Shareable customer view with product photos, selling rates, shades & Abaya sizes</span>
             </div>
             <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
               <select id="showcaseFilter" onchange="renderShowcase()" style="width:auto;">
@@ -811,9 +885,15 @@
       <section id="catalog" class="view admin-only">
         <div class="panel-card">
           <div class="panel-head">
-            <h3>Add Product Once</h3>
-            <span>Saved for orders & customer showcase</span>
+            <h3 id="catalogFormTitle">Add Product Once (With Photo)</h3>
+            <span>Upload a photo from your device or paste an image URL</span>
           </div>
+
+          <div class="edit-banner" id="editingProdBanner">
+            <span id="editingProdText">Editing saved product...</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="cancelEditSavedProduct()">Cancel Edit</button>
+          </div>
+
           <div class="grid-4">
             <div>
               <label>Category</label>
@@ -837,17 +917,35 @@
               <input type="text" id="newProdNote" placeholder="e.g. 100 shades / Sizes 52-60" />
             </div>
           </div>
+
+          <div class="grid-2" style="margin-top:0.75rem;">
+            <div>
+              <label>Upload Photo from Phone / Computer</label>
+              <input type="file" id="newProdFile" accept="image/*" onchange="handlePhotoFileSelect(event)" />
+              <div class="photo-preview-row" id="newProdPhotoPreview">
+                <span style="font-size:0.76rem; color:var(--muted);">No photo selected yet</span>
+              </div>
+            </div>
+            <div>
+              <label>Or Paste Image URL (Optional)</label>
+              <input type="text" id="newProdUrl" placeholder="https://example.com/abaya.jpg" oninput="handlePhotoUrlInput()" />
+              <div class="actions" style="margin-top:0.45rem;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="clearNewProductPhoto()">Clear Photo</button>
+              </div>
+            </div>
+          </div>
+
           <div class="actions">
-            <button type="button" class="btn btn-forest" onclick="saveNewProduct()">Save Product</button>
+            <button type="button" class="btn btn-forest" id="saveProdBtn" onclick="saveOrUpdateProduct()">Save Product</button>
           </div>
         </div>
 
         <div class="panel-card">
-          <div class="panel-head"><h3>Saved Catalog</h3></div>
+          <div class="panel-head"><h3>Saved Catalog (Edit or Delete Any Product)</h3></div>
           <div style="overflow-x:auto;">
             <table>
               <thead>
-                <tr><th>Category</th><th>Product</th><th>Selling Rate</th><th>Note</th><th>Action</th></tr>
+                <tr><th>Photo</th><th>Category</th><th>Product</th><th>Selling Rate</th><th>Note</th><th>Actions</th></tr>
               </thead>
               <tbody id="savedProductsTable"></tbody>
             </table>
@@ -1013,18 +1111,22 @@
 
   <script>
     const starterProducts = [
-      { id: 'sp1', cat: 'Abayas', name: 'Classic Nida Abaya', price: 1350, note: 'Sizes 52–60 · Shades available' },
-      { id: 'sp2', cat: 'Hijabs', name: 'Mocha Jersey Hijab', price: 299, note: '100 shades available · Soft stretch' },
-      { id: 'sp3', cat: 'Hijabs', name: 'Premium Chiffon Hijab', price: 249, note: 'Lightweight drape · Multiple shades' },
-      { id: 'sp4', cat: 'Kids Hijabs', name: 'Kids Instant Jersey Hijab', price: 199, note: 'Easy slip-on comfort for kids' },
-      { id: 'sp5', cat: 'Hijab Accessories', name: 'Magnetic Hijab Pins', price: 120, note: 'Strong hold · Matte shades' }
+      { id: 'sp1', cat: 'Abayas', name: 'Classic Nida Abaya', price: 1350, note: 'Sizes 52–60 · Shades available', photo: '' },
+      { id: 'sp2', cat: 'Hijabs', name: 'Mocha Jersey Hijab', price: 299, note: '100 shades available · Soft stretch', photo: '' },
+      { id: 'sp3', cat: 'Hijabs', name: 'Premium Chiffon Hijab', price: 249, note: 'Lightweight drape · Multiple shades', photo: '' },
+      { id: 'sp4', cat: 'Kids Hijabs', name: 'Kids Instant Jersey Hijab', price: 199, note: 'Easy slip-on comfort for kids', photo: '' },
+      { id: 'sp5', cat: 'Hijab Accessories', name: 'Magnetic Hijab Pins', price: 120, note: 'Strong hold · Matte shades', photo: '' }
     ];
 
-    let savedProducts = JSON.parse(localStorage.getItem('hm_saved_products_v4')) || starterProducts;
-    let orders = JSON.parse(localStorage.getItem('hm_orders_v4')) || [];
-    let ledgerEntries = JSON.parse(localStorage.getItem('hm_ledger_v4')) || [];
+    let savedProducts = JSON.parse(localStorage.getItem('hm_saved_products_v6')) || starterProducts;
+    let orders = JSON.parse(localStorage.getItem('hm_orders_v6')) || [];
+    let ledgerEntries = JSON.parse(localStorage.getItem('hm_ledger_v6')) || [];
     let cart = [];
     let customerMode = false;
+    let draftPhotoData = '';
+    let editingProductId = null;
+    let editingCartIndex = null;
+    let editingOrderIndex = null;
 
     const viewTitles = {
       dashboard: 'Dashboard',
@@ -1057,6 +1159,12 @@
       document.getElementById('pageTitle').innerText = viewTitles[viewId] || 'Husn Modesty';
       document.getElementById('sidebar').classList.remove('open');
       renderAll();
+    }
+
+    function openViewById(viewId) {
+      const idxMap = { dashboard: 0, orders: 1, showcase: 2, catalog: 3, invoice: 4, financials: 5, reports: 6 };
+      const btns = document.querySelectorAll('.nav-btn');
+      navigate(viewId, btns[idxMap[viewId]] || null);
     }
 
     function setCustomerMode(enable) {
@@ -1093,32 +1201,133 @@
       });
     }
 
-    function saveNewProduct() {
+    function updateNewProductPhotoPreview(src) {
+      const box = document.getElementById('newProdPhotoPreview');
+      if (src) {
+        box.innerHTML = `<img src="${src}" class="thumb-sm" alt="Preview" /><span style="font-size:0.76rem; color:#137a3c; font-weight:700;">Photo ready</span>`;
+      } else {
+        box.innerHTML = `<span style="font-size:0.76rem; color:var(--muted);">No photo selected yet</span>`;
+      }
+    }
+
+    function handlePhotoFileSelect(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxDim = 640;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxDim) {
+            h = Math.round((h * maxDim) / w);
+            w = maxDim;
+          } else if (h >= w && h > maxDim) {
+            w = Math.round((w * maxDim) / h);
+            h = maxDim;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          draftPhotoData = canvas.toDataURL('image/jpeg', 0.78);
+          document.getElementById('newProdUrl').value = '';
+          updateNewProductPhotoPreview(draftPhotoData);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handlePhotoUrlInput() {
+      const url = document.getElementById('newProdUrl').value.trim();
+      draftPhotoData = url;
+      updateNewProductPhotoPreview(url);
+    }
+
+    function clearNewProductPhoto() {
+      draftPhotoData = '';
+      document.getElementById('newProdFile').value = '';
+      document.getElementById('newProdUrl').value = '';
+      updateNewProductPhotoPreview('');
+    }
+
+    function resetProductForm() {
+      editingProductId = null;
+      document.getElementById('catalogFormTitle').innerText = 'Add Product Once (With Photo)';
+      document.getElementById('saveProdBtn').innerText = 'Save Product';
+      document.getElementById('editingProdBanner').classList.remove('show');
+      document.getElementById('newProdName').value = '';
+      document.getElementById('newProdPrice').value = '';
+      document.getElementById('newProdNote').value = '';
+      clearNewProductPhoto();
+    }
+
+    function editSavedProduct(id) {
+      const p = savedProducts.find(item => item.id === id);
+      if (!p) return;
+      editingProductId = p.id;
+      document.getElementById('newProdCat').value = p.cat;
+      document.getElementById('newProdName').value = p.name;
+      document.getElementById('newProdPrice').value = p.price;
+      document.getElementById('newProdNote').value = p.note || '';
+      draftPhotoData = p.photo || '';
+      document.getElementById('newProdUrl').value = (p.photo && !p.photo.startsWith('data:')) ? p.photo : '';
+      updateNewProductPhotoPreview(p.photo || '');
+      document.getElementById('catalogFormTitle').innerText = 'Edit Saved Product';
+      document.getElementById('saveProdBtn').innerText = 'Update Product';
+      document.getElementById('editingProdText').innerText = `Editing product: ${p.name}`;
+      document.getElementById('editingProdBanner').classList.add('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cancelEditSavedProduct() {
+      resetProductForm();
+    }
+
+    function saveOrUpdateProduct() {
       const cat = document.getElementById('newProdCat').value;
       const name = document.getElementById('newProdName').value.trim();
       const price = parseFloat(document.getElementById('newProdPrice').value);
       const note = document.getElementById('newProdNote').value.trim();
+      const photo = draftPhotoData || document.getElementById('newProdUrl').value.trim();
       if (!name || isNaN(price)) {
         alert('Enter product name and selling rate.');
         return;
       }
-      savedProducts.unshift({ id: 'sp_' + Date.now(), cat, name, price, note });
-      localStorage.setItem('hm_saved_products_v4', JSON.stringify(savedProducts));
-      document.getElementById('newProdName').value = '';
-      document.getElementById('newProdPrice').value = '';
-      document.getElementById('newProdNote').value = '';
+
+      const prevList = [...savedProducts];
+      if (editingProductId) {
+        savedProducts = savedProducts.map(item =>
+          item.id === editingProductId ? { ...item, cat, name, price, note, photo } : item
+        );
+      } else {
+        savedProducts.unshift({ id: 'sp_' + Date.now(), cat, name, price, note, photo });
+      }
+
+      try {
+        localStorage.setItem('hm_saved_products_v6', JSON.stringify(savedProducts));
+      } catch (err) {
+        savedProducts = prevList;
+        alert('Browser storage is full from saved photos. Try removing an old photo or using an image URL.');
+        return;
+      }
+
+      resetProductForm();
       renderAll();
     }
 
     function deleteSavedProduct(id) {
+      if (editingProductId === id) resetProductForm();
       savedProducts = savedProducts.filter(p => p.id !== id);
-      localStorage.setItem('hm_saved_products_v4', JSON.stringify(savedProducts));
+      localStorage.setItem('hm_saved_products_v6', JSON.stringify(savedProducts));
       renderAll();
     }
 
-    function onProductOrCatChange() {
+    function onProductOrCatChange(keepExistingPrice = false) {
       const found = savedProducts.find(p => p.id === document.getElementById('selectSavedProd').value);
-      if (found) {
+      if (found && !keepExistingPrice) {
         document.getElementById('itemSell').value = found.price;
       }
       const isAbaya = found && found.cat === 'Abayas';
@@ -1130,7 +1339,42 @@
       }
     }
 
-    function addCartItem() {
+    function resetCartItemInputs() {
+      editingCartIndex = null;
+      document.getElementById('addCartBtn').innerText = '+ Add';
+      document.getElementById('editingCartBanner').classList.remove('show');
+      document.getElementById('itemShade').value = '';
+      document.getElementById('itemQty').value = 1;
+      document.getElementById('itemCost').value = '';
+      onProductOrCatChange(false);
+    }
+
+    function editCartItem(idx) {
+      const item = cart[idx];
+      if (!item) return;
+      editingCartIndex = idx;
+      const sel = document.getElementById('selectSavedProd');
+      const matched = savedProducts.find(p => p.name === item.prodName && p.cat === item.prodCat);
+      sel.value = matched ? matched.id : 'CUSTOM';
+      onProductOrCatChange(true);
+      if (item.prodCat === 'Abayas') {
+        document.getElementById('abayaSizeBox').style.display = 'block';
+        document.getElementById('itemSize').value = item.size || 'Size 54';
+      }
+      document.getElementById('itemShade').value = item.shade === 'As Confirmed' ? '' : item.shade;
+      document.getElementById('itemQty').value = item.qty;
+      document.getElementById('itemSell').value = item.sell;
+      document.getElementById('itemCost').value = item.cost;
+      document.getElementById('addCartBtn').innerText = 'Update Item';
+      document.getElementById('editingCartText').innerText = `Editing item #${idx + 1}: ${item.prodName}`;
+      document.getElementById('editingCartBanner').classList.add('show');
+    }
+
+    function cancelEditCartItem() {
+      resetCartItemInputs();
+    }
+
+    function addOrUpdateCartItem() {
       const found = savedProducts.find(p => p.id === document.getElementById('selectSavedProd').value);
       const prodName = found ? found.name : 'Custom Item';
       const prodCat = found ? found.cat : 'Hijabs';
@@ -1145,14 +1389,20 @@
         return;
       }
 
-      cart.push({ prodName, prodCat, size, shade, qty, sell, cost });
-      document.getElementById('itemShade').value = '';
-      document.getElementById('itemQty').value = 1;
-      document.getElementById('itemCost').value = '';
+      const entry = { prodName, prodCat, size, shade, qty, sell, cost };
+      if (editingCartIndex !== null && cart[editingCartIndex]) {
+        cart[editingCartIndex] = entry;
+      } else {
+        cart.push(entry);
+      }
+
+      resetCartItemInputs();
       renderCart();
     }
 
     function removeCartItem(i) {
+      if (editingCartIndex === i) resetCartItemInputs();
+      else if (editingCartIndex !== null && i < editingCartIndex) editingCartIndex -= 1;
       cart.splice(i, 1);
       renderCart();
     }
@@ -1178,7 +1428,12 @@
             <td>${fmt(c.cost)}</td>
             <td>${fmt(c.sell * c.qty)}</td>
             <td>${fmt(c.cost * c.qty)}</td>
-            <td><button type="button" class="btn btn-outline btn-sm" onclick="removeCartItem(${i})">X</button></td>
+            <td>
+              <div class="row-actions">
+                <button type="button" class="btn btn-outline btn-sm" onclick="editCartItem(${i})">Edit</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="removeCartItem(${i})">X</button>
+              </div>
+            </td>
           </tr>
         `).join('');
       }
@@ -1241,6 +1496,44 @@
       return phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
     }
 
+    function cancelEditOrder() {
+      editingOrderIndex = null;
+      cart = [];
+      resetCartItemInputs();
+      document.getElementById('saveOrderBtn').innerText = 'Save Order & Build Invoice';
+      document.getElementById('editingOrderBanner').classList.remove('show');
+      ['custName','custPhone','custAddress'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('payStatus').value = 'UNPAID';
+      ['custShip','custCredit','actualShip','packCost','commCost'].forEach(id => document.getElementById(id).value = 0);
+      document.getElementById('commPerson').value = '';
+      renderCart();
+    }
+
+    function editSavedOrder(idx) {
+      const o = orders[idx];
+      if (!o) return;
+      editingOrderIndex = idx;
+      cart = o.items.map(it => ({ ...it }));
+      resetCartItemInputs();
+      document.getElementById('custName').value = o.customer || '';
+      document.getElementById('custPhone').value = o.phone || '';
+      document.getElementById('custAddress').value = o.address || '';
+      document.getElementById('payStatus').value = (o.status === 'PAID') ? 'PAID' : 'UNPAID';
+      document.getElementById('payInstructions').value = o.payInstructions || '';
+      document.getElementById('custShip').value = o.custShip || 0;
+      document.getElementById('custCredit').value = o.custCredit || 0;
+      document.getElementById('actualShip').value = o.actualShip || 0;
+      document.getElementById('packCost').value = o.packCost || 0;
+      document.getElementById('commCost').value = o.commCost || 0;
+      document.getElementById('commPerson').value = o.commPerson || '';
+      document.getElementById('saveOrderBtn').innerText = 'Update Saved Order';
+      document.getElementById('editingOrderText').innerText = `Editing Order ${o.id} (${o.customer})`;
+      document.getElementById('editingOrderBanner').classList.add('show');
+      openViewById('invoice');
+      renderCart();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function saveOrder() {
       if (!cart.length) {
         alert('Add at least one product first.');
@@ -1266,9 +1559,10 @@
       const fees = actualShip + packCost + commCost;
       const netProfit = payable - itemsCost - fees;
 
+      const existing = editingOrderIndex !== null ? orders[editingOrderIndex] : null;
       const order = {
-        id: 'HM-' + String(orders.length + 101),
-        date: new Date().toISOString().slice(0, 10),
+        id: existing ? existing.id : ('HM-' + String(orders.length + 101)),
+        date: existing ? existing.date : new Date().toISOString().slice(0, 10),
         customer, phone, address, status, payInstructions,
         items: [...cart],
         itemsSell, itemsCost, custShip, custCredit,
@@ -1276,19 +1570,20 @@
         payable, fees, netProfit
       };
 
-      orders.unshift(order);
-      localStorage.setItem('hm_orders_v4', JSON.stringify(orders));
+      if (editingOrderIndex !== null && orders[editingOrderIndex]) {
+        orders[editingOrderIndex] = order;
+      } else {
+        orders.unshift(order);
+      }
+
+      localStorage.setItem('hm_orders_v6', JSON.stringify(orders));
 
       document.getElementById('waLink').href = getWaUrl(order);
       document.getElementById('invoicePreview').innerText =
         formatWhatsAppMessage(order) +
         `\n\n[Internal] Credit: ${fmt(payable)} | Product Cost: ${fmt(itemsCost)} | Courier+Pack: ${fmt(actualShip + packCost)} | Commission (${commPerson || 'None'}): ${fmt(commCost)} | Net Profit: ${fmt(netProfit)}`;
 
-      cart = [];
-      ['custName','custPhone','custAddress'].forEach(id => document.getElementById(id).value = '');
-      ['custShip','custCredit','actualShip','packCost','commCost'].forEach(id => document.getElementById(id).value = 0);
-      document.getElementById('commPerson').value = '';
-      renderCart();
+      cancelEditOrder();
       renderAll();
     }
 
@@ -1296,13 +1591,15 @@
       const flow = ['UNPAID', 'PAID', 'RETURNED'];
       const cur = orders[idx].status || 'UNPAID';
       orders[idx].status = flow[(flow.indexOf(cur) + 1) % flow.length];
-      localStorage.setItem('hm_orders_v4', JSON.stringify(orders));
+      localStorage.setItem('hm_orders_v6', JSON.stringify(orders));
       renderAll();
     }
 
     function deleteOrder(idx) {
+      if (editingOrderIndex === idx) cancelEditOrder();
+      else if (editingOrderIndex !== null && idx < editingOrderIndex) editingOrderIndex -= 1;
       orders.splice(idx, 1);
-      localStorage.setItem('hm_orders_v4', JSON.stringify(orders));
+      localStorage.setItem('hm_orders_v6', JSON.stringify(orders));
       renderAll();
     }
 
@@ -1314,7 +1611,7 @@
       const amt = parseFloat(document.getElementById('expAmt').value);
       if (!note || isNaN(amt)) return;
       ledgerEntries.unshift({ date, type, cat, note, amt });
-      localStorage.setItem('hm_ledger_v4', JSON.stringify(ledgerEntries));
+      localStorage.setItem('hm_ledger_v6', JSON.stringify(ledgerEntries));
       document.getElementById('expNote').value = '';
       document.getElementById('expAmt').value = '';
       renderAll();
@@ -1322,21 +1619,29 @@
 
     function deleteLedgerEntry(idx) {
       ledgerEntries.splice(idx, 1);
-      localStorage.setItem('hm_ledger_v4', JSON.stringify(ledgerEntries));
+      localStorage.setItem('hm_ledger_v6', JSON.stringify(ledgerEntries));
       renderAll();
     }
 
     function renderShowcase() {
       const filter = document.getElementById('showcaseFilter').value;
       const list = filter === 'ALL' ? savedProducts : savedProducts.filter(p => p.cat === filter);
-      document.getElementById('showcaseGrid').innerHTML = list.map(p => `
-        <div class="prod-card">
-          <div class="prod-cat">${p.cat}</div>
-          <div class="prod-title">${p.name}</div>
-          <div class="prod-price">${fmt(p.price)}</div>
-          <div class="prod-note">${p.note || 'Message to confirm shade & availability'}</div>
-        </div>
-      `).join('');
+      document.getElementById('showcaseGrid').innerHTML = list.map(p => {
+        const media = p.photo
+          ? `<img src="${p.photo}" alt="${p.name}" />`
+          : `<div class="prod-img-placeholder">${p.cat}<br/>No photo added</div>`;
+        return `
+          <div class="prod-card">
+            <div class="prod-img-wrap">${media}</div>
+            <div class="prod-body">
+              <div class="prod-cat">${p.cat}</div>
+              <div class="prod-title">${p.name}</div>
+              <div class="prod-price">${fmt(p.price)}</div>
+              <div class="prod-note">${p.note || 'Message to confirm shade & availability'}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function copyRateListForWhatsApp() {
@@ -1422,14 +1727,12 @@
       sel.innerHTML = savedProducts.map(p =>
         `<option value="${p.id}">[${p.cat}] ${p.name} (${fmt(p.price)})</option>`
       ).join('') + `<option value="CUSTOM">+ Custom Item</option>`;
-      if (prev) sel.value = prev;
-      if (!document.getElementById('itemSell').value) onProductOrCatChange();
-      else onProductOrCatChange();
+      if (prev && [...sel.options].some(opt => opt.value === prev)) sel.value = prev;
+      onProductOrCatChange(editingCartIndex !== null);
 
       const uniqueComm = [...new Set(orders.map(o => o.commPerson).filter(Boolean))];
       document.getElementById('commissionerList').innerHTML = uniqueComm.map(n => `<option value="${n}">`).join('');
 
-      // Product-wise stats & top shade per product
       const prodStats = {};
       const shadeStats = {};
       orders.forEach(o => {
@@ -1459,7 +1762,6 @@
 
       const rankedProducts = Object.values(prodStats).sort((a, b) => b.qty - a.qty);
 
-      // Top seller product & shade on Dashboard
       if (rankedProducts.length > 0) {
         const topP = rankedProducts[0];
         const pShades = Object.entries(shadeStats[topP.name] || {}).sort((a, b) => b[1] - a[1]);
@@ -1470,7 +1772,6 @@
         document.getElementById('dTopShade').innerText = 'Top shade: —';
       }
 
-      // Separated Top Product & Top Shade per Product table
       document.getElementById('dashTopByProductTable').innerHTML = rankedProducts.length
         ? rankedProducts.map(p => {
             const pShades = Object.entries(shadeStats[p.name] || {}).sort((a, b) => b[1] - a[1]);
@@ -1487,7 +1788,6 @@
           }).join('')
         : `<tr><td colspan="5" style="text-align:center; color:#777;">Save orders to see top products & top shades per product.</td></tr>`;
 
-      // Product-wise P&L table
       document.getElementById('productPnlTable').innerHTML = rankedProducts.length
         ? rankedProducts.map(p => `
             <tr>
@@ -1501,7 +1801,6 @@
           `).join('')
         : `<tr><td colspan="6" style="text-align:center; color:#777;">No product sales logged yet.</td></tr>`;
 
-      // Commissioners
       const commMap = {};
       orders.forEach(o => {
         if ((o.commCost || 0) > 0 || o.commPerson) {
@@ -1534,7 +1833,6 @@
           `).join('')
         : `<small style="color:#68736c;">Add a commissioner on an order to track earnings.</small>`;
 
-      // Category breakdown
       const cats = ['Abayas', 'Hijabs', 'Kids Hijabs', 'Hijab Accessories'];
       const catCounts = {};
       cats.forEach(c => catCounts[c] = 0);
@@ -1548,7 +1846,6 @@
         </div>
       `).join('');
 
-      // Monthly chart
       const now = new Date();
       const months = [];
       for (let m = 5; m >= 0; m--) {
@@ -1570,7 +1867,6 @@
         `;
       }).join('');
 
-      // Credits, Debits & Profit
       const orderCredits = orders.reduce((s, o) => s + (o.payable || 0), 0);
       const orderDebits = orders.reduce((s, o) => s + (o.itemsCost || 0) + (o.fees || 0), 0);
       const extraCredits = ledgerEntries.filter(e => e.type === 'CREDIT').reduce((s, e) => s + e.amt, 0);
@@ -1593,14 +1889,19 @@
       document.getElementById('fDebits').innerText = fmt(totalDebits);
       document.getElementById('fComm').innerText = fmt(commTotal);
 
-      // Saved products & orders tables
       document.getElementById('savedProductsTable').innerHTML = savedProducts.map(p => `
         <tr>
+          <td>${p.photo ? `<img src="${p.photo}" class="thumb-sm" alt="${p.name}" />` : '—'}</td>
           <td>${p.cat}</td>
           <td><strong>${p.name}</strong></td>
           <td>${fmt(p.price)}</td>
           <td>${p.note || '-'}</td>
-          <td><button class="btn btn-outline btn-sm" onclick="deleteSavedProduct('${p.id}')">Remove</button></td>
+          <td>
+            <div class="row-actions">
+              <button class="btn btn-outline btn-sm" onclick="editSavedProduct('${p.id}')">Edit</button>
+              <button class="btn btn-outline btn-sm" onclick="deleteSavedProduct('${p.id}')">Delete</button>
+            </div>
+          </td>
         </tr>
       `).join('');
 
@@ -1620,8 +1921,11 @@
             <td class="pos">${fmt(o.payable)}</td>
             <td class="${o.netProfit >= 0 ? 'pos' : 'neg'}">${fmt(o.netProfit)}</td>
             <td>
-              <a href="${getWaUrl(o)}" target="_blank" rel="noopener"><button class="btn btn-wa btn-sm">WA ${st === 'PAID' ? 'Paid' : 'Invoice'}</button></a>
-              <button class="btn btn-outline btn-sm" style="margin-top:4px;" onclick="deleteOrder(${i})">X</button>
+              <div class="row-actions">
+                <a href="${getWaUrl(o)}" target="_blank" rel="noopener"><button class="btn btn-wa btn-sm">WA ${st === 'PAID' ? 'Paid' : 'Invoice'}</button></a>
+                <button class="btn btn-outline btn-sm" onclick="editSavedOrder(${i})">Edit</button>
+                <button class="btn btn-outline btn-sm" onclick="deleteOrder(${i})">X</button>
+              </div>
             </td>
           </tr>
         `;
@@ -1645,7 +1949,6 @@
       renderReport();
     }
 
-    // Auto-open Customer Showcase if link has ?view=showcase
     const params = new URLSearchParams(window.location.search);
     if (params.get('view') === 'showcase') {
       setCustomerMode(true);
