@@ -19,6 +19,8 @@
       --danger-bg: #fde6e4;
       --amber: #b4690e;
       --amber-bg: #fef0db;
+      --blue: #1d5fd6;
+      --blue-bg: #e3edff;
       --line: #e2e6e3;
       --radius: 16px;
     }
@@ -243,11 +245,13 @@
       border-radius: 999px;
       font-size: 0.71rem;
       font-weight: 700;
+      display: inline-block;
     }
 
     .pill-up { background: var(--mint-bg); color: #137a3c; }
     .pill-down { background: var(--danger-bg); color: var(--danger); }
     .pill-warn { background: var(--amber-bg); color: var(--amber); }
+    .pill-info { background: var(--blue-bg); color: var(--blue); }
 
     .kpi-label { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.3rem; }
     .kpi-card.featured .kpi-label { color: #cce0d4; }
@@ -510,7 +514,7 @@
 
         <div class="nav-group-title admin-only">Menu</div>
         <button class="nav-btn active admin-only" onclick="navigate('dashboard', this)">⊞ Dashboard</button>
-        <button class="nav-btn admin-only" onclick="navigate('orders', this)">📦 Orders & Shades</button>
+        <button class="nav-btn admin-only" onclick="navigate('orders', this)">📦 Orders & Dispatch</button>
         <button class="nav-btn" onclick="navigate('showcase', this)">🏷️ Product Showcase</button>
         <button class="nav-btn admin-only" onclick="navigate('catalog', this)">➕ Saved Products</button>
 
@@ -522,11 +526,14 @@
         <div class="nav-group-title">Store Tools</div>
         <button class="nav-btn" onclick="toggleCustomerMode()" id="sideModeBtn">👁️ Customer View</button>
         <button class="nav-btn admin-only" onclick="copyShareableShowcaseLink()">🔗 Copy Showcase Link</button>
+        <button class="nav-btn admin-only" onclick="downloadFullBackup()">💾 Download Backup</button>
+        <button class="nav-btn admin-only" onclick="document.getElementById('restoreFileInput').click()">♻️ Restore Backup</button>
+        <input type="file" id="restoreFileInput" accept="application/json" style="display:none;" onchange="restoreBackupFromFile(event)" />
       </div>
 
       <div class="sidebar-promo admin-only">
         <h4>Husn Modesty Store</h4>
-        <p>Photos, Abaya sizes, shades, edit/delete items & orders, P&L, and D/W/M/Y reports.</p>
+        <p>Packing slips, tracking IDs, WA receipts, commissioner payouts, and full backups.</p>
         <button class="promo-btn" onclick="navigate('invoice', document.querySelectorAll('.nav-btn')[4])">+ New Order Invoice</button>
       </div>
     </aside>
@@ -659,7 +666,7 @@
               <div class="panel-head">
                 <div>
                   <h3>Commissioners</h3>
-                  <span>Friends & relatives earnings</span>
+                  <span>Earned & pending payouts</span>
                 </div>
                 <button class="btn btn-outline btn-sm" onclick="navigate('financials', document.querySelectorAll('.nav-btn')[5])">Details</button>
               </div>
@@ -678,13 +685,14 @@
 
         <div class="panel-card">
           <div class="panel-head">
-            <h3>1. Customer, Delivery Address & Payment Stage</h3>
-            <span>Before Paid vs. After Paid WhatsApp Invoices</span>
+            <h3>1. Customer, Delivery Address, Tracking & Payment Stage</h3>
+            <span>Repeat customer names auto-fill saved phone & address</span>
           </div>
-          <div class="grid-3">
+          <div class="grid-4">
             <div>
               <label>Customer Name</label>
-              <input type="text" id="custName" placeholder="e.g. Fathima N." />
+              <input type="text" id="custName" list="repeatCustomerList" placeholder="e.g. Fathima N." oninput="onCustomerNameInput()" />
+              <datalist id="repeatCustomerList"></datalist>
             </div>
             <div>
               <label>WhatsApp Number (with 91)</label>
@@ -693,9 +701,14 @@
             <div>
               <label>Invoice / Order Status</label>
               <select id="payStatus">
-                <option value="UNPAID">Before Paid (Payment Pending Invoice)</option>
-                <option value="PAID">After Paid (Payment Confirmed Receipt)</option>
+                <option value="UNPAID">Before Paid (Payment Pending)</option>
+                <option value="PAID">After Paid (Payment Confirmed)</option>
+                <option value="DISPATCHED">Dispatched</option>
               </select>
+            </div>
+            <div>
+              <label>Courier / Tracking ID (Optional)</label>
+              <input type="text" id="trackingId" placeholder="e.g. DTDC123456" />
             </div>
           </div>
           <div class="grid-2">
@@ -704,8 +717,8 @@
               <textarea id="custAddress" placeholder="House Name, Street, City, District, PIN"></textarea>
             </div>
             <div>
-              <label>Payment Note (For Before-Paid Invoices)</label>
-              <textarea id="payInstructions">Please complete UPI / GPay payment and share screenshot to confirm your order.</textarea>
+              <label>Saved Payment / UPI Note (For Before-Paid Invoices)</label>
+              <textarea id="payInstructions" oninput="savePaymentPreset()">Please complete UPI / GPay payment and share screenshot to confirm your order.</textarea>
             </div>
           </div>
         </div>
@@ -824,24 +837,27 @@
             <a id="waLink" href="#" target="_blank" rel="noopener" style="text-decoration:none;">
               <button type="button" class="btn btn-wa">Send Invoice on WhatsApp</button>
             </a>
+            <a id="waReceiptLink" href="#" target="_blank" rel="noopener" style="text-decoration:none;">
+              <button type="button" class="btn btn-outline">WA Payment Received</button>
+            </a>
           </div>
 
           <div id="invoicePreview" class="invoice-box">Save an order above to preview the WhatsApp invoice with shades, Abaya sizes (if applicable), and address.</div>
         </div>
       </section>
 
-      <!-- 3. ORDERS & SHADES -->
+      <!-- 3. ORDERS & DISPATCH -->
       <section id="orders" class="view admin-only">
         <div class="panel-card">
           <div class="panel-head">
-            <h3>Orders Log (Shades, Abaya Sizes, Payment & Return Status)</h3>
-            <span>Edit any saved order, change status, send WhatsApp, or delete</span>
+            <h3>Orders, Packing Slips, Tracking IDs & Status</h3>
+            <span>Copy packing slips, send WA invoice or payment receipt, edit, or delete</span>
           </div>
           <div style="overflow-x:auto;">
             <table>
               <thead>
                 <tr>
-                  <th>Invoice</th>
+                  <th>Invoice & Tracking</th>
                   <th>Status</th>
                   <th>Customer & Address</th>
                   <th>Items, Shades & Sizes</th>
@@ -969,8 +985,8 @@
             <div class="kpi-val neg" id="fDebits">₹0</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Total Commissions</div>
-            <div class="kpi-val" id="fComm">₹0</div>
+            <div class="kpi-label">Commission Due / Settled</div>
+            <div class="kpi-val" style="font-size:1.15rem;" id="fComm">Due: ₹0 · Paid: ₹0</div>
           </div>
         </div>
 
@@ -1000,15 +1016,16 @@
 
         <div class="panel-card">
           <div class="panel-head">
-            <h3>Commissioner Earnings Summary (Friends & Relatives)</h3>
+            <h3>Commissioner Earnings & Payout Status (Due vs. Settled)</h3>
+            <span>Toggle payout status when you settle a friend or relative's commission</span>
           </div>
           <div style="overflow-x:auto;">
             <table>
               <thead>
-                <tr><th>Commissioner</th><th>Orders Brought</th><th>Sales Value</th><th>Commission Earned</th></tr>
+                <tr><th>Commissioner</th><th>Orders Brought</th><th>Total Earned</th><th>Payout Status</th><th>Action</th></tr>
               </thead>
               <tbody id="commissionTable">
-                <tr><td colspan="4" style="text-align:center; color:#777;">No commissioned orders yet.</td></tr>
+                <tr><td colspan="5" style="text-align:center; color:#777;">No commissioned orders yet.</td></tr>
               </tbody>
             </table>
           </div>
@@ -1118,9 +1135,12 @@
       { id: 'sp5', cat: 'Hijab Accessories', name: 'Magnetic Hijab Pins', price: 120, note: 'Strong hold · Matte shades', photo: '' }
     ];
 
-    let savedProducts = JSON.parse(localStorage.getItem('hm_saved_products_v6')) || starterProducts;
-    let orders = JSON.parse(localStorage.getItem('hm_orders_v6')) || [];
-    let ledgerEntries = JSON.parse(localStorage.getItem('hm_ledger_v6')) || [];
+    let savedProducts = JSON.parse(localStorage.getItem('hm_saved_products_v7')) || starterProducts;
+    let orders = JSON.parse(localStorage.getItem('hm_orders_v7')) || [];
+    let ledgerEntries = JSON.parse(localStorage.getItem('hm_ledger_v7')) || [];
+    let settledCommissioners = JSON.parse(localStorage.getItem('hm_settled_comm_v7')) || {};
+    let paymentPreset = localStorage.getItem('hm_pay_preset_v7') || 'Please complete UPI / GPay payment and share screenshot to confirm your order.';
+
     let cart = [];
     let customerMode = false;
     let draftPhotoData = '';
@@ -1131,7 +1151,7 @@
     const viewTitles = {
       dashboard: 'Dashboard',
       invoice: 'Create Invoice & Order',
-      orders: 'Orders & Shades',
+      orders: 'Orders & Dispatch',
       showcase: 'Product Showcase',
       catalog: 'Saved Products',
       financials: 'Credit, Debit & Product P&L',
@@ -1142,9 +1162,15 @@
       weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
     });
     document.getElementById('expDate').valueAsDate = new Date();
+    document.getElementById('payInstructions').value = paymentPreset;
 
     function fmt(n) {
       return `₹${Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+    }
+
+    function savePaymentPreset() {
+      paymentPreset = document.getElementById('payInstructions').value;
+      localStorage.setItem('hm_pay_preset_v7', paymentPreset);
     }
 
     function toggleSidebar() {
@@ -1199,6 +1225,72 @@
       navigator.clipboard.writeText(link).then(() => {
         alert('Customer Showcase link copied:\n' + link);
       });
+    }
+
+    function downloadFullBackup() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        brand: 'Husn Modesty',
+        savedProducts,
+        orders,
+        ledgerEntries,
+        settledCommissioners,
+        paymentPreset
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Husn_Modesty_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+    }
+
+    function restoreBackupFromFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (!Array.isArray(data.savedProducts) || !Array.isArray(data.orders)) {
+            alert('Invalid Husn Modesty backup file.');
+            return;
+          }
+          savedProducts = data.savedProducts;
+          orders = data.orders;
+          ledgerEntries = Array.isArray(data.ledgerEntries) ? data.ledgerEntries : [];
+          settledCommissioners = data.settledCommissioners && typeof data.settledCommissioners === 'object' ? data.settledCommissioners : {};
+          if (typeof data.paymentPreset === 'string') {
+            paymentPreset = data.paymentPreset;
+            document.getElementById('payInstructions').value = paymentPreset;
+            localStorage.setItem('hm_pay_preset_v7', paymentPreset);
+          }
+          localStorage.setItem('hm_saved_products_v7', JSON.stringify(savedProducts));
+          localStorage.setItem('hm_orders_v7', JSON.stringify(orders));
+          localStorage.setItem('hm_ledger_v7', JSON.stringify(ledgerEntries));
+          localStorage.setItem('hm_settled_comm_v7', JSON.stringify(settledCommissioners));
+          alert('Backup restored successfully!');
+          renderCart();
+          renderAll();
+        } catch (err) {
+          alert('Could not read backup file.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function onCustomerNameInput() {
+      const typed = document.getElementById('custName').value.trim().toLowerCase();
+      if (!typed) return;
+      const match = orders.find(o => (o.customer || '').trim().toLowerCase() === typed);
+      if (match) {
+        if (!document.getElementById('custPhone').value.trim() && match.phone) {
+          document.getElementById('custPhone').value = match.phone;
+        }
+        if (!document.getElementById('custAddress').value.trim() && match.address) {
+          document.getElementById('custAddress').value = match.address;
+        }
+      }
     }
 
     function updateNewProductPhotoPreview(src) {
@@ -1307,10 +1399,10 @@
       }
 
       try {
-        localStorage.setItem('hm_saved_products_v6', JSON.stringify(savedProducts));
+        localStorage.setItem('hm_saved_products_v7', JSON.stringify(savedProducts));
       } catch (err) {
         savedProducts = prevList;
-        alert('Browser storage is full from saved photos. Try removing an old photo or using an image URL.');
+        alert('Browser storage is full from saved photos. Try downloading a backup or removing an old photo.');
         return;
       }
 
@@ -1321,7 +1413,7 @@
     function deleteSavedProduct(id) {
       if (editingProductId === id) resetProductForm();
       savedProducts = savedProducts.filter(p => p.id !== id);
-      localStorage.setItem('hm_saved_products_v6', JSON.stringify(savedProducts));
+      localStorage.setItem('hm_saved_products_v7', JSON.stringify(savedProducts));
       renderAll();
     }
 
@@ -1461,8 +1553,24 @@
       pEl.className = netProfit >= 0 ? 'pos' : 'neg';
     }
 
-    function formatWhatsAppMessage(o) {
-      const isPaid = o.status === 'PAID';
+    function formatWhatsAppMessage(o, mode = 'invoice') {
+      if (mode === 'receipt') {
+        const itemLines = o.items.map((it, idx) => {
+          const meta = [it.size ? `*${it.size}*` : null, `Shade: *${it.shade}*`].filter(Boolean).join(' | ');
+          return `${idx + 1}. ${it.prodName} (${meta}) ×${it.qty}`;
+        });
+        return [
+          `*HUSN MODESTY — PAYMENT RECEIVED* ✅`,
+          `Order ID: ${o.id}`,
+          `Customer: ${o.customer}`,
+          `Amount Received: *${fmt(o.payable)}*`,
+          o.trackingId ? `Tracking ID: *${o.trackingId}*` : null,
+          `Items: ` + itemLines.join(', '),
+          `We are preparing your order for dispatch. Thank you!`
+        ].filter(Boolean).join('\n');
+      }
+
+      const isPaid = o.status === 'PAID' || o.status === 'DISPATCHED';
       const head = isPaid
         ? `*HUSN MODESTY — PAID INVOICE (${o.id})* ✅`
         : `*HUSN MODESTY — INVOICE / PAYMENT PENDING (${o.id})* ⏳`;
@@ -1477,6 +1585,7 @@
         `Date: ${o.date}`,
         `Customer: ${o.customer}`,
         o.address ? `Delivery Address: ${o.address}` : null,
+        o.trackingId ? `Tracking ID: *${o.trackingId}*` : null,
         `------------------------`,
         ...itemLines,
         `------------------------`,
@@ -1486,14 +1595,29 @@
         isPaid ? `*TOTAL PAID: ${fmt(o.payable)}*` : `*TOTAL PAYABLE: ${fmt(o.payable)}*`,
         isPaid
           ? `Payment confirmed! Thank you for shopping with Husn Modesty.`
-          : (o.payInstructions || `Please complete payment to confirm.`)
+          : (o.payInstructions || paymentPreset)
       ].filter(Boolean).join('\n');
     }
 
-    function getWaUrl(o) {
+    function getWaUrl(o, mode = 'invoice') {
       const phone = (o.phone || '').replace(/\D/g, '');
-      const text = encodeURIComponent(formatWhatsAppMessage(o));
+      const text = encodeURIComponent(formatWhatsAppMessage(o, mode));
       return phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
+    }
+
+    function copyPackingSlip(idx) {
+      const o = orders[idx];
+      if (!o) return;
+      const lines = [
+        `PACKING SLIP — HUSN MODESTY (${o.id})`,
+        `Date: ${o.date} | Status: ${o.status || 'UNPAID'}`,
+        o.trackingId ? `Tracking ID: ${o.trackingId}` : null,
+        `Customer: ${o.customer}${o.phone ? ` (${o.phone})` : ''}`,
+        `Address: ${o.address || 'Not provided'}`,
+        `Items to Pack:`,
+        ...o.items.map(it => `- [ ] ${it.prodName} | ${formatSizeShade(it)} | Qty: ${it.qty}`)
+      ].filter(Boolean).join('\n');
+      navigator.clipboard.writeText(lines).then(() => alert(`Packing slip copied for ${o.id}!`));
     }
 
     function cancelEditOrder() {
@@ -1502,8 +1626,9 @@
       resetCartItemInputs();
       document.getElementById('saveOrderBtn').innerText = 'Save Order & Build Invoice';
       document.getElementById('editingOrderBanner').classList.remove('show');
-      ['custName','custPhone','custAddress'].forEach(id => document.getElementById(id).value = '');
+      ['custName','custPhone','custAddress','trackingId'].forEach(id => document.getElementById(id).value = '');
       document.getElementById('payStatus').value = 'UNPAID';
+      document.getElementById('payInstructions').value = paymentPreset;
       ['custShip','custCredit','actualShip','packCost','commCost'].forEach(id => document.getElementById(id).value = 0);
       document.getElementById('commPerson').value = '';
       renderCart();
@@ -1518,8 +1643,9 @@
       document.getElementById('custName').value = o.customer || '';
       document.getElementById('custPhone').value = o.phone || '';
       document.getElementById('custAddress').value = o.address || '';
-      document.getElementById('payStatus').value = (o.status === 'PAID') ? 'PAID' : 'UNPAID';
-      document.getElementById('payInstructions').value = o.payInstructions || '';
+      document.getElementById('trackingId').value = o.trackingId || '';
+      document.getElementById('payStatus').value = ['UNPAID', 'PAID', 'DISPATCHED'].includes(o.status) ? o.status : 'UNPAID';
+      document.getElementById('payInstructions').value = o.payInstructions || paymentPreset;
       document.getElementById('custShip').value = o.custShip || 0;
       document.getElementById('custCredit').value = o.custCredit || 0;
       document.getElementById('actualShip').value = o.actualShip || 0;
@@ -1542,8 +1668,10 @@
       const customer = document.getElementById('custName').value.trim() || 'Customer';
       const phone = document.getElementById('custPhone').value.trim();
       const address = document.getElementById('custAddress').value.trim();
+      const trackingId = document.getElementById('trackingId').value.trim();
       const status = document.getElementById('payStatus').value;
-      const payInstructions = document.getElementById('payInstructions').value.trim();
+      const payInstructions = document.getElementById('payInstructions').value.trim() || paymentPreset;
+      savePaymentPreset();
 
       const itemsSell = cart.reduce((s, c) => s + c.sell * c.qty, 0);
       const itemsCost = cart.reduce((s, c) => s + c.cost * c.qty, 0);
@@ -1563,7 +1691,7 @@
       const order = {
         id: existing ? existing.id : ('HM-' + String(orders.length + 101)),
         date: existing ? existing.date : new Date().toISOString().slice(0, 10),
-        customer, phone, address, status, payInstructions,
+        customer, phone, address, trackingId, status, payInstructions,
         items: [...cart],
         itemsSell, itemsCost, custShip, custCredit,
         actualShip, packCost, commCost, commPerson,
@@ -1576,11 +1704,12 @@
         orders.unshift(order);
       }
 
-      localStorage.setItem('hm_orders_v6', JSON.stringify(orders));
+      localStorage.setItem('hm_orders_v7', JSON.stringify(orders));
 
-      document.getElementById('waLink').href = getWaUrl(order);
+      document.getElementById('waLink').href = getWaUrl(order, 'invoice');
+      document.getElementById('waReceiptLink').href = getWaUrl(order, 'receipt');
       document.getElementById('invoicePreview').innerText =
-        formatWhatsAppMessage(order) +
+        formatWhatsAppMessage(order, 'invoice') +
         `\n\n[Internal] Credit: ${fmt(payable)} | Product Cost: ${fmt(itemsCost)} | Courier+Pack: ${fmt(actualShip + packCost)} | Commission (${commPerson || 'None'}): ${fmt(commCost)} | Net Profit: ${fmt(netProfit)}`;
 
       cancelEditOrder();
@@ -1588,10 +1717,10 @@
     }
 
     function cycleOrderStatus(idx) {
-      const flow = ['UNPAID', 'PAID', 'RETURNED'];
+      const flow = ['UNPAID', 'PAID', 'DISPATCHED', 'RETURNED'];
       const cur = orders[idx].status || 'UNPAID';
       orders[idx].status = flow[(flow.indexOf(cur) + 1) % flow.length];
-      localStorage.setItem('hm_orders_v6', JSON.stringify(orders));
+      localStorage.setItem('hm_orders_v7', JSON.stringify(orders));
       renderAll();
     }
 
@@ -1599,7 +1728,13 @@
       if (editingOrderIndex === idx) cancelEditOrder();
       else if (editingOrderIndex !== null && idx < editingOrderIndex) editingOrderIndex -= 1;
       orders.splice(idx, 1);
-      localStorage.setItem('hm_orders_v6', JSON.stringify(orders));
+      localStorage.setItem('hm_orders_v7', JSON.stringify(orders));
+      renderAll();
+    }
+
+    function toggleCommissionerSettled(name) {
+      settledCommissioners[name] = !settledCommissioners[name];
+      localStorage.setItem('hm_settled_comm_v7', JSON.stringify(settledCommissioners));
       renderAll();
     }
 
@@ -1611,7 +1746,7 @@
       const amt = parseFloat(document.getElementById('expAmt').value);
       if (!note || isNaN(amt)) return;
       ledgerEntries.unshift({ date, type, cat, note, amt });
-      localStorage.setItem('hm_ledger_v6', JSON.stringify(ledgerEntries));
+      localStorage.setItem('hm_ledger_v7', JSON.stringify(ledgerEntries));
       document.getElementById('expNote').value = '';
       document.getElementById('expAmt').value = '';
       renderAll();
@@ -1619,7 +1754,7 @@
 
     function deleteLedgerEntry(idx) {
       ledgerEntries.splice(idx, 1);
-      localStorage.setItem('hm_ledger_v6', JSON.stringify(ledgerEntries));
+      localStorage.setItem('hm_ledger_v7', JSON.stringify(ledgerEntries));
       renderAll();
     }
 
@@ -1708,11 +1843,11 @@
     function exportFilteredReportCSV() {
       const period = document.getElementById('reportPeriod').value;
       const list = getFilteredOrdersForPeriod(period);
-      let csv = 'Period,Invoice,Date,Customer,Items_Shades_Sizes,Commissioner,Commission,Credit,Debit,Profit\n';
+      let csv = 'Period,Invoice,Date,Customer,Tracking_ID,Items_Shades_Sizes,Commissioner,Commission,Credit,Debit,Profit\n';
       list.forEach(o => {
         const desc = o.items.map(i => `${i.prodName} [${formatSizeShade(i)}] x${i.qty}`).join(' | ');
         const deb = (o.itemsCost || 0) + (o.fees || 0);
-        csv += `${period},${o.id},${o.date},"${o.customer}","${desc}","${o.commPerson || ''}",${o.commCost || 0},${o.payable},${deb},${o.netProfit}\n`;
+        csv += `${period},${o.id},${o.date},"${o.customer}","${o.trackingId || ''}","${desc}","${o.commPerson || ''}",${o.commCost || 0},${o.payable},${deb},${o.netProfit}\n`;
       });
       const blob = new Blob([csv], { type: 'text/csv' });
       const a = document.createElement('a');
@@ -1729,6 +1864,9 @@
       ).join('') + `<option value="CUSTOM">+ Custom Item</option>`;
       if (prev && [...sel.options].some(opt => opt.value === prev)) sel.value = prev;
       onProductOrCatChange(editingCartIndex !== null);
+
+      const repeatNames = [...new Set(orders.map(o => o.customer).filter(c => c && c !== 'Customer'))];
+      document.getElementById('repeatCustomerList').innerHTML = repeatNames.map(n => `<option value="${n}">`).join('');
 
       const uniqueComm = [...new Set(orders.map(o => o.commPerson).filter(Boolean))];
       document.getElementById('commissionerList').innerHTML = uniqueComm.map(n => `<option value="${n}">`).join('');
@@ -1812,25 +1950,35 @@
         }
       });
       const commList = Object.values(commMap).sort((a, b) => b.comm - a.comm);
+      const commDueTotal = commList.filter(c => !settledCommissioners[c.name]).reduce((s, c) => s + c.comm, 0);
+      const commSettledTotal = commList.filter(c => settledCommissioners[c.name]).reduce((s, c) => s + c.comm, 0);
 
       document.getElementById('commissionTable').innerHTML = commList.length
-        ? commList.map(c => `
-            <tr>
-              <td><strong>${c.name}</strong></td>
-              <td>${c.count} ${c.count === 1 ? 'order' : 'orders'}</td>
-              <td>${fmt(c.sales)}</td>
-              <td class="pos">${fmt(c.comm)}</td>
-            </tr>
-          `).join('')
-        : `<tr><td colspan="4" style="text-align:center; color:#777;">No commissioned orders yet.</td></tr>`;
+        ? commList.map(c => {
+            const isSettled = !!settledCommissioners[c.name];
+            const safeName = c.name.replace(/'/g, "\\'");
+            return `
+              <tr>
+                <td><strong>${c.name}</strong></td>
+                <td>${c.count} ${c.count === 1 ? 'order' : 'orders'}</td>
+                <td class="pos">${fmt(c.comm)}</td>
+                <td><span class="pill ${isSettled ? 'pill-up' : 'pill-warn'}">${isSettled ? 'SETTLED' : 'DUE'}</span></td>
+                <td><button class="btn btn-outline btn-sm" onclick="toggleCommissionerSettled('${safeName}')">${isSettled ? 'Mark Due' : 'Mark Settled'}</button></td>
+              </tr>
+            `;
+          }).join('')
+        : `<tr><td colspan="5" style="text-align:center; color:#777;">No commissioned orders yet.</td></tr>`;
 
       document.getElementById('dashCommPreview').innerHTML = commList.length
-        ? commList.slice(0, 4).map(c => `
-            <div class="cat-row">
-              <div><strong>${c.name}</strong><br><small style="color:#68736c;">${c.count} orders</small></div>
-              <span class="pill pill-up">${fmt(c.comm)}</span>
-            </div>
-          `).join('')
+        ? commList.slice(0, 4).map(c => {
+            const isSettled = !!settledCommissioners[c.name];
+            return `
+              <div class="cat-row">
+                <div><strong>${c.name}</strong><br><small style="color:#68736c;">${c.count} orders · ${isSettled ? 'Settled' : 'Due'}</small></div>
+                <span class="pill ${isSettled ? 'pill-up' : 'pill-warn'}">${fmt(c.comm)}</span>
+              </div>
+            `;
+          }).join('')
         : `<small style="color:#68736c;">Add a commissioner on an order to track earnings.</small>`;
 
       const cats = ['Abayas', 'Hijabs', 'Kids Hijabs', 'Hijab Accessories'];
@@ -1887,7 +2035,7 @@
       document.getElementById('fNetProfit').innerText = fmt(netProfit);
       document.getElementById('fCredits').innerText = fmt(totalCredits);
       document.getElementById('fDebits').innerText = fmt(totalDebits);
-      document.getElementById('fComm').innerText = fmt(commTotal);
+      document.getElementById('fComm').innerText = `Due: ${fmt(commDueTotal)} · Paid: ${fmt(commSettledTotal)}`;
 
       document.getElementById('savedProductsTable').innerHTML = savedProducts.map(p => `
         <tr>
@@ -1907,13 +2055,14 @@
 
       document.getElementById('ordersTable').innerHTML = orders.map((o, i) => {
         const st = o.status || 'UNPAID';
-        const pillCls = st === 'PAID' ? 'pill-up' : (st === 'RETURNED' ? 'pill-down' : 'pill-warn');
+        const pillCls = (st === 'PAID' || st === 'DISPATCHED') ? 'pill-up' : (st === 'RETURNED' ? 'pill-down' : 'pill-warn');
+        const infoPill = st === 'DISPATCHED' ? `<br><span class="pill pill-info" style="margin-top:3px;">DISPATCHED</span>` : '';
         return `
           <tr>
-            <td><strong>${o.id}</strong><br><small>${o.date}</small></td>
+            <td><strong>${o.id}</strong><br><small>${o.date}</small>${o.trackingId ? `<br><small><strong>Trk:</strong> ${o.trackingId}</small>` : ''}</td>
             <td>
-              <span class="pill ${pillCls}">${st}</span><br>
-              <button class="btn btn-outline btn-sm" style="margin-top:4px;" onclick="cycleOrderStatus(${i})">Change Status</button>
+              <span class="pill ${pillCls}">${st}</span>${infoPill}<br>
+              <button class="btn btn-outline btn-sm" style="margin-top:4px;" onclick="cycleOrderStatus(${i})">Next Status</button>
             </td>
             <td><strong>${o.customer}</strong><br><small>${o.phone || ''}</small><br><small style="color:#68736c;">${o.address || ''}</small></td>
             <td>${o.items.map(it => `• <strong>${it.prodName}</strong> (${formatSizeShade(it)}) ×${it.qty}`).join('<br>')}</td>
@@ -1922,7 +2071,9 @@
             <td class="${o.netProfit >= 0 ? 'pos' : 'neg'}">${fmt(o.netProfit)}</td>
             <td>
               <div class="row-actions">
-                <a href="${getWaUrl(o)}" target="_blank" rel="noopener"><button class="btn btn-wa btn-sm">WA ${st === 'PAID' ? 'Paid' : 'Invoice'}</button></a>
+                <a href="${getWaUrl(o, 'invoice')}" target="_blank" rel="noopener"><button class="btn btn-wa btn-sm">WA ${st === 'PAID' || st === 'DISPATCHED' ? 'Paid' : 'Invoice'}</button></a>
+                <a href="${getWaUrl(o, 'receipt')}" target="_blank" rel="noopener"><button class="btn btn-outline btn-sm">WA Receipt</button></a>
+                <button class="btn btn-outline btn-sm" onclick="copyPackingSlip(${i})">Pack Slip</button>
                 <button class="btn btn-outline btn-sm" onclick="editSavedOrder(${i})">Edit</button>
                 <button class="btn btn-outline btn-sm" onclick="deleteOrder(${i})">X</button>
               </div>
