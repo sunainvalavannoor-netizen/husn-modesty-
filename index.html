@@ -8,26 +8,24 @@
   <meta name="apple-mobile-web-app-title" content="Husn Modesty" />
   <link id="appleTouchIcon" rel="apple-touch-icon" href="logo.jpg" />
   <link id="faviconIcon" rel="icon" type="image/jpeg" href="logo.jpg" />
-  <title>Husn Modesty — Mobile Store, Shades, P&L & Reports</title>
+  <title>Husn Modesty — Store, Shades, P&L & Reports</title>
   <style>
     :root {
-      --canvas: #dfe4e0;
+      --bg: #f4f4f4;
       --surface: #ffffff;
-      --soft: #f5f7f5;
-      --ink: #17211b;
-      --muted: #68736c;
-      --forest: #0d4b2b;
-      --forest-dark: #08331d;
-      --mint: #24b45e;
-      --mint-bg: #dff6e8;
-      --danger: #d93829;
-      --danger-bg: #fde6e4;
-      --amber: #b4690e;
-      --amber-bg: #fef0db;
-      --blue: #1d5fd6;
-      --blue-bg: #e3edff;
-      --line: #e2e6e3;
-      --radius: 12px;
+      --soft: #f7f7f7;
+      --ink: #0f0f0f;
+      --muted: #666666;
+      --accent: #0f0f0f;
+      --accent-soft: #efefef;
+      --good: #16794c;
+      --good-bg: #e7f6ee;
+      --bad: #c62828;
+      --bad-bg: #fdecec;
+      --warn: #8a5300;
+      --warn-bg: #fff4e0;
+      --line: #e5e5e5;
+      --radius: 14px;
     }
 
     * { box-sizing: border-box; }
@@ -35,7 +33,7 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--canvas);
+      background: #e2e2e2;
       color: var(--ink);
       min-height: 100vh;
       display: flex;
@@ -47,8 +45,8 @@
       width: 100%;
       max-width: 430px;
       min-height: 100vh;
-      background: #eef1ee;
-      box-shadow: 0 12px 36px rgba(13, 35, 22, 0.14);
+      background: var(--bg);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.14);
       overflow-x: clip;
     }
 
@@ -56,7 +54,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(10, 20, 14, 0.45);
+      background: rgba(0, 0, 0, 0.45);
       z-index: 45;
     }
 
@@ -65,7 +63,7 @@
     .sidebar {
       background: var(--surface);
       border-right: 1px solid var(--line);
-      padding: 1rem 0.85rem;
+      padding: 0.95rem 0.8rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -85,9 +83,9 @@
       display: flex;
       align-items: center;
       gap: 0.55rem;
-      padding: 0.15rem 0.35rem 0.85rem;
+      padding: 0.15rem 0.3rem 0.8rem;
       border-bottom: 1px solid var(--line);
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
     }
 
     .logo-slot {
@@ -95,7 +93,7 @@
       width: 34px;
       height: 34px;
       border-radius: 9px;
-      background: var(--forest);
+      background: var(--ink);
       color: #fff;
       font-size: 0.72rem;
       font-weight: 800;
@@ -109,7 +107,7 @@
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      font-size: 0.65rem;
+      font-size: 0.64rem;
     }
 
     .logo-slot img {
@@ -126,17 +124,17 @@
     .brand-name {
       font-weight: 800;
       font-size: 0.96rem;
-      color: var(--forest);
+      color: var(--ink);
       line-height: 1.15;
     }
 
     .nav-group-title {
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #9aa39d;
-      padding: 0.6rem 0.6rem 0.2rem;
+      color: #999999;
+      padding: 0.6rem 0.55rem 0.2rem;
     }
 
     .nav-btn {
@@ -144,39 +142,39 @@
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.52rem 0.68rem;
-      margin-bottom: 0.15rem;
+      padding: 0.5rem 0.65rem;
+      margin-bottom: 0.14rem;
       border: none;
       border-radius: 9px;
       background: transparent;
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       text-align: left;
       cursor: pointer;
     }
 
     .nav-btn:hover { background: var(--soft); color: var(--ink); }
-    .nav-btn.active { background: var(--forest); color: #fff; }
+    .nav-btn.active { background: var(--ink); color: #fff; }
 
     .sidebar-promo {
-      margin-top: 0.8rem;
-      background: var(--forest-dark);
+      margin-top: 0.75rem;
+      background: var(--ink);
       color: #fff;
       border-radius: 12px;
-      padding: 0.8rem;
+      padding: 0.78rem;
     }
 
     .sidebar-promo h4 { margin: 0 0 0.2rem; font-size: 0.84rem; }
-    .sidebar-promo p { margin: 0 0 0.55rem; font-size: 0.7rem; color: #c7d6ce; line-height: 1.3; }
+    .sidebar-promo p { margin: 0 0 0.5rem; font-size: 0.7rem; color: #cccccc; line-height: 1.3; }
 
     .promo-btn {
       width: 100%;
       padding: 0.45rem 0.65rem;
       border: none;
       border-radius: 8px;
-      background: var(--mint);
-      color: #fff;
+      background: #ffffff;
+      color: var(--ink);
       font-weight: 700;
       font-size: 0.78rem;
       cursor: pointer;
@@ -213,7 +211,7 @@
 
     .page-title {
       margin: 0;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       white-space: nowrap;
@@ -221,7 +219,7 @@
       text-overflow: ellipsis;
     }
 
-    .page-date { color: var(--muted); font-size: 0.7rem; margin-top: 0.05rem; }
+    .page-date { color: var(--muted); font-size: 0.68rem; margin-top: 0.04rem; }
 
     .profile-pill {
       display: flex;
@@ -240,56 +238,117 @@
     .view { display: none; }
     .view.active { display: block; }
 
-    .dash-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.65rem;
+    /* Picture 2 inspired Dashboard & Finora-style cards */
+    .balance-card {
+      background: var(--ink);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 0.85rem;
+      margin-bottom: 0.65rem;
     }
 
-    /* Compact 2x2 mobile KPI grid so all 4 metrics fit cleanly */
+    .balance-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: #cfcfcf;
+      margin-bottom: 0.2rem;
+    }
+
+    .balance-amount {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.2rem;
+    }
+
+    .balance-sub {
+      font-size: 0.68rem;
+      color: #bbbbbb;
+      margin-bottom: 0.65rem;
+    }
+
+    .quick-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.4rem;
+    }
+
+    .quick-tile {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 0.45rem 0.25rem;
+      text-align: center;
+      font-size: 0.66rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quick-tile span {
+      display: block;
+      font-size: 0.86rem;
+      margin-bottom: 0.12rem;
+    }
+
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 0.55rem;
+      gap: 0.5rem;
       margin-bottom: 0.65rem;
     }
 
     .kpi-card {
       background: var(--surface);
       border-radius: var(--radius);
-      padding: 0.7rem 0.75rem;
+      padding: 0.68rem 0.72rem;
       border: 1px solid var(--line);
       min-width: 0;
     }
 
-    .kpi-card.featured {
-      background: var(--forest);
+    .kpi-card.dark {
+      background: var(--ink);
       color: #fff;
-      border-color: var(--forest);
+      border-color: var(--ink);
     }
 
     .kpi-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.25rem;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.28rem;
     }
 
-    .kpi-icon {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      background: var(--soft);
-      color: var(--ink);
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 0.78rem;
-      flex-shrink: 0;
+    .kpi-label {
+      font-size: 0.68rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .kpi-card.featured .kpi-icon { background: rgba(255,255,255,0.14); color: #fff; }
+    .kpi-card.dark .kpi-label { color: #cccccc; }
+
+    .kpi-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kpi-sub {
+      font-size: 0.64rem;
+      color: var(--muted);
+      margin-top: 0.12rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kpi-card.dark .kpi-sub { color: #bbbbbb; }
 
     .pill {
       padding: 0.14rem 0.42rem;
@@ -300,42 +359,10 @@
       white-space: nowrap;
     }
 
-    .pill-up { background: var(--mint-bg); color: #137a3c; }
-    .pill-down { background: var(--danger-bg); color: var(--danger); }
-    .pill-warn { background: var(--amber-bg); color: var(--amber); }
-    .pill-info { background: var(--blue-bg); color: var(--blue); }
-
-    .kpi-label {
-      font-size: 0.7rem;
-      color: var(--muted);
-      margin-bottom: 0.15rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .kpi-card.featured .kpi-label { color: #cce0d4; }
-
-    .kpi-bottom {
-      display: flex;
-      flex-direction: column;
-      gap: 0.1rem;
-    }
-    .kpi-val {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .kpi-sub {
-      font-size: 0.66rem;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .kpi-card.featured .kpi-sub { color: #b7cfc1; }
+    .pill-up { background: var(--good-bg); color: var(--good); }
+    .pill-down { background: var(--bad-bg); color: var(--bad); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn); }
+    .pill-info { background: var(--accent-soft); color: var(--ink); }
 
     .panel-card {
       background: var(--surface);
@@ -348,23 +375,24 @@
 
     .panel-head {
       display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-      margin-bottom: 0.6rem;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.4rem;
+      margin-bottom: 0.55rem;
     }
 
-    .panel-head h3 { margin: 0; font-size: 0.92rem; font-weight: 800; }
-    .panel-head span { font-size: 0.7rem; color: var(--muted); overflow-wrap: anywhere; }
+    .panel-head h3 { margin: 0; font-size: 0.9rem; font-weight: 800; }
+    .panel-head span { font-size: 0.68rem; color: var(--muted); display: block; margin-top: 0.1rem; }
 
     .edit-banner {
-      background: var(--amber-bg);
-      color: var(--amber);
-      border: 1px solid #f4d3a3;
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid #f2d399;
       border-radius: 9px;
       padding: 0.45rem 0.65rem;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.55rem;
       display: none;
       justify-content: space-between;
       align-items: center;
@@ -378,24 +406,24 @@
       grid-template-columns: repeat(6, 1fr);
       gap: 0.25rem;
       align-items: end;
-      height: 132px;
-      padding-top: 0.55rem;
+      height: 126px;
+      padding-top: 0.5rem;
       border-bottom: 1px solid var(--line);
     }
 
-    .bar-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 0.2rem; }
-    .bar-track { width: 100%; max-width: 24px; height: 96px; display: flex; align-items: flex-end; justify-content: center; }
-    .bar-fill { width: 100%; border-radius: 6px 6px 2px 2px; background: var(--forest); min-height: 5px; }
-    .bar-month { font-size: 0.64rem; color: var(--muted); font-weight: 600; }
-    .bar-amt { font-size: 0.56rem; color: var(--ink); font-weight: 700; }
+    .bar-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 0.18rem; }
+    .bar-track { width: 100%; max-width: 24px; height: 92px; display: flex; align-items: flex-end; justify-content: center; }
+    .bar-fill { width: 100%; border-radius: 6px 6px 2px 2px; background: var(--ink); min-height: 5px; }
+    .bar-month { font-size: 0.62rem; color: var(--muted); font-weight: 600; }
+    .bar-amt { font-size: 0.55rem; color: var(--ink); font-weight: 700; }
 
-    .cat-list { display: flex; flex-direction: column; gap: 0.35rem; }
+    .cat-list { display: flex; flex-direction: column; gap: 0.3rem; }
     .cat-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.78rem;
-      padding: 0.32rem 0;
+      font-size: 0.76rem;
+      padding: 0.35rem 0;
       border-bottom: 1px dashed var(--line);
     }
     .cat-row:last-child { border-bottom: none; }
@@ -403,8 +431,8 @@
     .grid-2, .grid-3, .grid-4, .grid-item {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 0.55rem;
-      margin-bottom: 0.6rem;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
     }
 
     .pin-row {
@@ -412,66 +440,65 @@
       grid-template-columns: 1fr auto;
       gap: 0.4rem;
       align-items: end;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
     }
 
     .pin-status {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 600;
-      margin-top: 0.2rem;
+      margin-top: 0.15rem;
       color: var(--muted);
       overflow-wrap: anywhere;
     }
 
-    label { display: block; font-size: 0.68rem; font-weight: 700; color: var(--muted); margin-bottom: 0.18rem; }
+    label { display: block; font-size: 0.66rem; font-weight: 700; color: var(--muted); margin-bottom: 0.16rem; }
 
     input, select, textarea {
       width: 100%;
-      padding: 0.48rem 0.6rem;
-      border: 1px solid var(--line);
+      padding: 0.46rem 0.58rem;
+      border: 1px solid #d8d8d8;
       border-radius: 9px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       background: var(--surface);
       color: var(--ink);
       font-family: inherit;
     }
 
-    input[type="file"] { padding: 0.32rem; font-size: 0.74rem; }
-    textarea { min-height: 56px; resize: vertical; }
+    input[type="file"] { padding: 0.3rem; font-size: 0.72rem; }
+    textarea { min-height: 54px; resize: vertical; }
 
     .btn {
-      padding: 0.5rem 0.75rem;
+      padding: 0.48rem 0.72rem;
       border: none;
       border-radius: 9px;
       background: var(--ink);
       color: #fff;
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       cursor: pointer;
     }
 
-    .btn:hover { opacity: 0.92; }
-    .btn-forest { background: var(--forest); }
-    .btn-wa { background: var(--mint); color: #fff; }
-    .btn-outline { background: var(--soft); color: var(--ink); border: 1px solid var(--line); }
+    .btn:hover { opacity: 0.9; }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-outline { background: var(--soft); color: var(--ink); border: 1px solid #dcdcdc; }
     .btn-sm { padding: 0.28rem 0.48rem; font-size: 0.68rem; border-radius: 7px; }
     .row-actions { display: flex; flex-wrap: wrap; gap: 0.25rem; }
 
     .live-strip {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 0.5rem;
+      gap: 0.45rem;
       background: var(--soft);
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 0.65rem;
-      margin-top: 0.7rem;
+      padding: 0.6rem;
+      margin-top: 0.65rem;
     }
 
-    .live-strip span { display: block; font-size: 0.62rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-    .live-strip strong { font-size: 0.94rem; font-weight: 800; }
+    .live-strip span { display: block; font-size: 0.6rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .live-strip strong { font-size: 0.92rem; font-weight: 800; }
 
-    .actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.65rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.38rem; margin-top: 0.6rem; }
 
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
@@ -486,37 +513,100 @@
     }
 
     th, td {
-      padding: 0.48rem 0.52rem;
+      padding: 0.46rem 0.5rem;
       text-align: left;
       border-bottom: 1px solid var(--line);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       vertical-align: top;
     }
 
-    th { background: var(--soft); font-weight: 700; color: var(--muted); font-size: 0.64rem; text-transform: uppercase; }
+    th { background: var(--soft); font-weight: 700; color: var(--muted); font-size: 0.62rem; text-transform: uppercase; }
 
-    .pos { color: #137a3c; font-weight: 700; }
-    .neg { color: var(--danger); font-weight: 700; }
+    .pos { color: var(--good); font-weight: 700; }
+    .neg { color: var(--bad); font-weight: 700; }
+
+    /* Picture 1 inspired Customer Storefront */
+    .store-hero {
+      background: var(--ink);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 0.95rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .store-hero-tag {
+      display: inline-block;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      margin-bottom: 0.4rem;
+    }
+
+    .store-hero h2 {
+      margin: 0 0 0.25rem;
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .store-hero p {
+      margin: 0 0 0.65rem;
+      font-size: 0.74rem;
+      color: #d4d4d4;
+      line-height: 1.35;
+    }
+
+    .store-chip-bar {
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .cat-pill-btn {
+      border: 1px solid #d9d9d9;
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .cat-pill-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
 
     .showcase-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 0.6rem;
+      gap: 0.55rem;
     }
 
     .prod-card {
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
-      background: var(--soft);
+      background: var(--surface);
       display: flex;
       flex-direction: column;
+      cursor: pointer;
     }
 
     .prod-img-wrap {
       width: 100%;
       height: 132px;
-      background: #dfe4e0;
+      background: #f0f0f0;
       display: grid;
       place-items: center;
       overflow: hidden;
@@ -531,13 +621,63 @@
 
     .prod-img-placeholder {
       color: var(--muted);
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
-      padding: 0.6rem;
+      padding: 0.55rem;
       text-align: center;
     }
 
-    .prod-body { padding: 0.65rem; }
+    .prod-body { padding: 0.58rem 0.62rem; }
+
+    .prod-cat { font-size: 0.6rem; text-transform: uppercase; font-weight: 800; color: var(--muted); }
+    .prod-title { font-size: 0.8rem; font-weight: 800; margin: 0.14rem 0; color: var(--ink); }
+    .prod-price { font-size: 0.92rem; font-weight: 800; margin: 0.18rem 0; color: var(--ink); }
+    .prod-note { font-size: 0.64rem; color: var(--muted); }
+
+    .detail-sheet {
+      border: 1px solid var(--ink);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 0.75rem;
+      margin-top: 0.7rem;
+      display: none;
+    }
+
+    .detail-sheet.open { display: block; }
+
+    .detail-photo {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #f0f0f0;
+      margin-bottom: 0.55rem;
+      display: block;
+    }
+
+    .option-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin: 0.3rem 0 0.55rem;
+    }
+
+    .opt-pill {
+      padding: 0.3rem 0.55rem;
+      border-radius: 8px;
+      border: 1px solid #d4d4d4;
+      background: var(--soft);
+      color: var(--ink);
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .opt-pill.selected {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
 
     .thumb-sm {
       width: 36px;
@@ -555,20 +695,15 @@
       margin-top: 0.3rem;
     }
 
-    .prod-cat { font-size: 0.62rem; text-transform: uppercase; font-weight: 800; color: var(--forest); }
-    .prod-title { font-size: 0.84rem; font-weight: 800; margin: 0.15rem 0; }
-    .prod-price { font-size: 0.96rem; font-weight: 800; margin: 0.2rem 0; }
-    .prod-note { font-size: 0.68rem; color: var(--muted); }
-
     .invoice-box {
       background: var(--soft);
-      border: 1px dashed var(--forest);
+      border: 1px dashed #666666;
       border-radius: 10px;
-      padding: 0.7rem;
-      margin-top: 0.7rem;
+      padding: 0.68rem;
+      margin-top: 0.65rem;
       white-space: pre-wrap;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
     }
 
     body.customer-mode .admin-only { display: none !important; }
@@ -592,7 +727,7 @@
         <div class="nav-group-title admin-only">Menu</div>
         <button class="nav-btn active admin-only" onclick="navigate('dashboard', this)">⊞ Dashboard</button>
         <button class="nav-btn admin-only" onclick="navigate('orders', this)">📦 Orders & Dispatch</button>
-        <button class="nav-btn" onclick="navigate('showcase', this)">🏷️ Product Showcase</button>
+        <button class="nav-btn" onclick="navigate('showcase', this)">🏷️ Customer Showcase</button>
         <button class="nav-btn admin-only" onclick="navigate('catalog', this)">➕ Saved Products</button>
 
         <div class="nav-group-title admin-only">Financial</div>
@@ -611,8 +746,8 @@
       </div>
 
       <div class="sidebar-promo admin-only">
-        <h4>Husn Modesty Store</h4>
-        <p>Compact mobile view, PIN address auto-fill, WA invoices & backups.</p>
+        <h4>Husn Modesty</h4>
+        <p>White & black mobile storefront + store finance hub.</p>
         <button class="promo-btn" onclick="navigate('invoice', document.querySelectorAll('.nav-btn')[4])">+ New Order Invoice</button>
       </div>
     </aside>
@@ -635,118 +770,122 @@
             </div>
             <div class="profile-meta">
               <strong>Husn Modesty</strong>
-              <span>Mobile Hub</span>
+              <span>Store Hub</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 1. DASHBOARD -->
+      <!-- 1. DASHBOARD (Picture 2 inspired clean finance & summary cards) -->
       <section id="dashboard" class="view active admin-only">
-        <div class="dash-grid">
-          <div>
-            <div class="kpi-grid">
-              <div class="kpi-card featured">
-                <div class="kpi-top">
-                  <div class="kpi-icon">₹</div>
-                  <span class="pill pill-up">Profit</span>
-                </div>
-                <div class="kpi-label">Net Profit</div>
-                <div class="kpi-bottom">
-                  <div class="kpi-val" id="dNetProfit">₹0</div>
-                  <div class="kpi-sub" id="dProfitMargin">Margin: 0%</div>
-                </div>
-              </div>
+        <div class="balance-card">
+          <div class="balance-top">
+            <span>Net Profit (Credits − Debits)</span>
+            <span class="pill pill-up" id="dProfitMargin">Margin: 0%</span>
+          </div>
+          <div class="balance-amount" id="dNetProfit">₹0</div>
+          <div class="balance-sub" id="dCommSub">Commission earned: ₹0</div>
+          <div class="quick-row">
+            <button class="quick-tile" onclick="navigate('invoice', document.querySelectorAll('.nav-btn')[4])"><span>🧾</span>Invoice</button>
+            <button class="quick-tile" onclick="navigate('orders', document.querySelectorAll('.nav-btn')[1])"><span>📦</span>Orders</button>
+            <button class="quick-tile" onclick="navigate('financials', document.querySelectorAll('.nav-btn')[5])"><span>📊</span>P&L</button>
+            <button class="quick-tile" onclick="toggleCustomerMode()"><span>🛍️</span>Storefront</button>
+          </div>
+        </div>
 
-              <div class="kpi-card">
-                <div class="kpi-top">
-                  <div class="kpi-icon">+</div>
-                  <span class="pill pill-up">Credits</span>
-                </div>
-                <div class="kpi-label">Order Sales In</div>
-                <div class="kpi-bottom">
-                  <div class="kpi-val" id="dCredits">₹0</div>
-                  <div class="kpi-sub" id="dOrderCount">0 orders</div>
-                </div>
-              </div>
-
-              <div class="kpi-card">
-                <div class="kpi-top">
-                  <div class="kpi-icon">−</div>
-                  <span class="pill pill-down">Debits</span>
-                </div>
-                <div class="kpi-label">Costs + Fees + Ads</div>
-                <div class="kpi-bottom">
-                  <div class="kpi-val" id="dDebits">₹0</div>
-                  <div class="kpi-sub" id="dCommSub">Comm: ₹0</div>
-                </div>
-              </div>
-
-              <div class="kpi-card">
-                <div class="kpi-top">
-                  <div class="kpi-icon">★</div>
-                  <span class="pill pill-warn">Top</span>
-                </div>
-                <div class="kpi-label">Top Product</div>
-                <div class="kpi-bottom">
-                  <div class="kpi-val" style="font-size:0.95rem;" id="dTopProd">—</div>
-                  <div class="kpi-sub" id="dTopShade">Shade: —</div>
-                </div>
-              </div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Total Credits</span>
+              <span class="pill pill-up">In</span>
             </div>
-
-            <div class="panel-card">
-              <div class="panel-head">
-                <h3>Sales Performance</h3>
-                <span>6-month credit sales</span>
-              </div>
-              <div class="bar-chart" id="monthlyChart"></div>
-            </div>
-
-            <div class="panel-card">
-              <div class="panel-head">
-                <h3>Top Product & Shade (Per Product)</h3>
-                <span>Best shade listed separately for each product</span>
-              </div>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Product</th>
-                      <th>Category</th>
-                      <th>Units</th>
-                      <th>Top Shade</th>
-                      <th>Profit/Loss</th>
-                    </tr>
-                  </thead>
-                  <tbody id="dashTopByProductTable">
-                    <tr><td colspan="5" style="text-align:center; color:#777;">Save orders to see top products & top shades per product.</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            <div class="kpi-val pos" id="dCredits">₹0</div>
+            <div class="kpi-sub" id="dOrderCount">0 orders</div>
           </div>
 
-          <div>
-            <div class="panel-card">
-              <div class="panel-head">
-                <h3>Category Units Sold</h3>
-                <span>Abayas, Hijabs, Kids & Accessories</span>
-              </div>
-              <div class="cat-list" id="categoryBreakdown"></div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Total Debits</span>
+              <span class="pill pill-down">Out</span>
             </div>
+            <div class="kpi-val neg" id="dDebits">₹0</div>
+            <div class="kpi-sub">Costs + fees + ads</div>
+          </div>
 
-            <div class="panel-card">
-              <div class="panel-head">
-                <h3>Commissioners</h3>
-                <span>Earned & pending payouts</span>
-              </div>
-              <div id="dashCommPreview"></div>
-              <div class="actions">
-                <button class="btn btn-outline btn-sm" onclick="navigate('financials', document.querySelectorAll('.nav-btn')[5])">Open Payout Details</button>
-              </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Top Product</span>
+              <span class="pill pill-warn">Best</span>
+            </div>
+            <div class="kpi-val" style="font-size:0.9rem;" id="dTopProd">—</div>
+            <div class="kpi-sub" id="dTopShade">Shade: —</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Reports</span>
+              <span class="pill pill-info">D/W/M/Y</span>
+            </div>
+            <div class="kpi-val" style="font-size:0.9rem;">Summary</div>
+            <div class="kpi-sub" onclick="navigate('reports', document.querySelectorAll('.nav-btn')[6])" style="text-decoration:underline; cursor:pointer;">Open reports →</div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h3>Sales Analytics</h3>
+              <span>Monthly credit sales across last 6 months</span>
+            </div>
+            <span class="pill pill-info">6M</span>
+          </div>
+          <div class="bar-chart" id="monthlyChart"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h3>Top Product & Shade (Per Product)</h3>
+              <span>Best-selling shade listed separately per product</span>
             </div>
           </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Units</th>
+                  <th>Top Shade</th>
+                  <th>Profit/Loss</th>
+                </tr>
+              </thead>
+              <tbody id="dashTopByProductTable">
+                <tr><td colspan="5" style="text-align:center; color:#777;">Save orders to see top products & top shades per product.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h3>Category Units Sold</h3>
+              <span>Abayas, Hijabs, Kids & Accessories</span>
+            </div>
+          </div>
+          <div class="cat-list" id="categoryBreakdown"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h3>Commissioners</h3>
+              <span>Earned & pending payouts</span>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="navigate('financials', document.querySelectorAll('.nav-btn')[5])">Details</button>
+          </div>
+          <div id="dashCommPreview"></div>
         </div>
       </section>
 
@@ -759,8 +898,10 @@
 
         <div class="panel-card">
           <div class="panel-head">
-            <h3>1. Customer, PIN Auto-Fill Address & Status</h3>
-            <span>Type a 6-digit PIN code to auto-fill area, district & state</span>
+            <div>
+              <h3>1. Customer, PIN Auto-Fill Address & Status</h3>
+              <span>Type a 6-digit PIN code to auto-fill area, district & state</span>
+            </div>
           </div>
           <div class="grid-2">
             <div>
@@ -809,8 +950,10 @@
 
         <div class="panel-card">
           <div class="panel-head">
-            <h3>2. Add / Edit Invoice Products, Size, Shade & Cost</h3>
-            <span>Edit or delete any product in this invoice before saving</span>
+            <div>
+              <h3>2. Add / Edit Invoice Products, Size, Shade & Cost</h3>
+              <span>Edit or delete any product in this invoice before saving</span>
+            </div>
           </div>
 
           <div class="edit-banner" id="editingCartBanner">
@@ -852,7 +995,7 @@
               <input type="number" id="itemCost" min="0" step="0.01" placeholder="120" />
             </div>
             <div>
-              <button type="button" class="btn btn-forest" style="width:100%;" id="addCartBtn" onclick="addOrUpdateCartItem()">+ Add Item</button>
+              <button type="button" class="btn btn-dark" style="width:100%;" id="addCartBtn" onclick="addOrUpdateCartItem()">+ Add Item</button>
             </div>
           </div>
 
@@ -879,7 +1022,9 @@
 
         <div class="panel-card">
           <div class="panel-head">
-            <h3>3. Shipping, Discount, Courier, Packaging & Commission</h3>
+            <div>
+              <h3>3. Shipping, Discount, Courier, Packaging & Commission</h3>
+            </div>
           </div>
           <div class="grid-2">
             <div>
@@ -917,9 +1062,9 @@
           </div>
 
           <div class="actions">
-            <button type="button" class="btn btn-forest" id="saveOrderBtn" onclick="saveOrder()">Save Order & Build Invoice</button>
+            <button type="button" class="btn btn-dark" id="saveOrderBtn" onclick="saveOrder()">Save Order & Build Invoice</button>
             <a id="waLink" href="#" target="_blank" rel="noopener" style="text-decoration:none;">
-              <button type="button" class="btn btn-wa">Send WA Invoice</button>
+              <button type="button" class="btn btn-outline">Send WA Invoice</button>
             </a>
             <a id="waReceiptLink" href="#" target="_blank" rel="noopener" style="text-decoration:none;">
               <button type="button" class="btn btn-outline">WA Payment Received</button>
@@ -934,8 +1079,10 @@
       <section id="orders" class="view admin-only">
         <div class="panel-card">
           <div class="panel-head">
-            <h3>Orders, Packing Slips, Tracking IDs & Status</h3>
-            <span>Copy packing slips, send WA invoice or payment receipt, edit, or delete</span>
+            <div>
+              <h3>Orders, Packing Slips, Tracking IDs & Status</h3>
+              <span>Copy packing slips, send WA invoice or payment receipt, edit, or delete</span>
+            </div>
           </div>
           <div class="table-wrap">
             <table>
@@ -957,25 +1104,60 @@
         </div>
       </section>
 
-      <!-- 4. CUSTOMER SHOWCASE -->
+      <!-- 4. CUSTOMER VIEW / SHOWCASE (Picture 1 inspired white & black storefront) -->
       <section id="showcase" class="view">
-        <div class="panel-card">
-          <div class="panel-head">
-            <h3>Husn Modesty — Product & Rate Showcase</h3>
-            <span>Shareable customer view with photos, selling rates, shades & sizes</span>
+        <div class="store-hero">
+          <span class="store-hero-tag">Husn Modesty Collection</span>
+          <h2>Everyday Grace & Modest Essentials</h2>
+          <p>Tap any item below to preview shades, Abaya sizes, and order details.</p>
+          <div class="actions" style="margin-top:0;">
+            <button type="button" class="promo-btn" style="width:auto;" onclick="copyShareableShowcaseLink()">Copy Shareable Link</button>
+            <button type="button" class="btn btn-outline btn-sm" style="background:transparent; color:#fff; border-color:rgba(255,255,255,0.35);" onclick="copyRateListForWhatsApp()">Copy Rate List</button>
           </div>
-          <div class="actions" style="margin-top:0; margin-bottom:0.65rem;">
-            <select id="showcaseFilter" onchange="renderShowcase()" style="width:auto;">
-              <option value="ALL">All Categories</option>
-              <option value="Abayas">Abayas</option>
-              <option value="Hijabs">Hijabs</option>
-              <option value="Kids Hijabs">Kids Hijabs</option>
-              <option value="Hijab Accessories">Hijab Accessories</option>
-            </select>
-            <button type="button" class="btn btn-forest btn-sm" onclick="copyShareableShowcaseLink()">Copy Link</button>
-            <button type="button" class="btn btn-wa btn-sm" onclick="copyRateListForWhatsApp()">Copy Rate List</button>
+        </div>
+
+        <div class="store-chip-bar" id="showcaseCategoryChips">
+          <button type="button" class="cat-pill-btn active" data-cat="ALL" onclick="selectShowcaseCat('ALL')">All</button>
+          <button type="button" class="cat-pill-btn" data-cat="Abayas" onclick="selectShowcaseCat('Abayas')">Abayas</button>
+          <button type="button" class="cat-pill-btn" data-cat="Hijabs" onclick="selectShowcaseCat('Hijabs')">Hijabs</button>
+          <button type="button" class="cat-pill-btn" data-cat="Kids Hijabs" onclick="selectShowcaseCat('Kids Hijabs')">Kids</button>
+          <button type="button" class="cat-pill-btn" data-cat="Hijab Accessories" onclick="selectShowcaseCat('Hijab Accessories')">Accessories</button>
+        </div>
+
+        <div class="showcase-grid" id="showcaseGrid"></div>
+
+        <div class="detail-sheet" id="productDetailSheet">
+          <div class="panel-head" style="margin-bottom:0.4rem;">
+            <div>
+              <div class="prod-cat" id="detailCat">CATEGORY</div>
+              <h3 id="detailTitle">Product Name</h3>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="closeProductDetail()">Close</button>
           </div>
-          <div class="showcase-grid" id="showcaseGrid"></div>
+          <img id="detailPhoto" src="" alt="" class="detail-photo" style="display:none;" />
+          <div class="prod-price" id="detailPrice">₹0</div>
+          <div class="prod-note" id="detailNote" style="margin-bottom:0.45rem;"></div>
+
+          <label>Select Shade</label>
+          <div class="option-pills" id="detailShadePills">
+            <button type="button" class="opt-pill selected" onclick="pickDetailOption(this, 'shade')">Mocha #14</button>
+            <button type="button" class="opt-pill" onclick="pickDetailOption(this, 'shade')">Espresso</button>
+            <button type="button" class="opt-pill" onclick="pickDetailOption(this, 'shade')">Sand</button>
+            <button type="button" class="opt-pill" onclick="pickDetailOption(this, 'shade')">Black</button>
+          </div>
+
+          <div id="detailSizeSection">
+            <label>Select Abaya Size</label>
+            <div class="option-pills" id="detailSizePills">
+              <button type="button" class="opt-pill" onclick="pickDetailOption(this, 'size')">52</button>
+              <button type="button" class="opt-pill selected" onclick="pickDetailOption(this, 'size')">54</button>
+              <button type="button" class="opt-pill" onclick="pickDetailOption(this, 'size')">56</button>
+              <button type="button" class="opt-pill" onclick="pickDetailOption(this, 'size')">58</button>
+              <button type="button" class="opt-pill" onclick="pickDetailOption(this, 'size')">60</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-dark" style="width:100%;" onclick="copySelectedProductInquiry()">Copy Order Selection for WhatsApp</button>
         </div>
       </section>
 
@@ -983,8 +1165,10 @@
       <section id="catalog" class="view admin-only">
         <div class="panel-card">
           <div class="panel-head">
-            <h3 id="catalogFormTitle">Add Product Once (With Photo)</h3>
-            <span>Upload a photo from your phone or paste an image URL</span>
+            <div>
+              <h3 id="catalogFormTitle">Add Product Once (With Photo)</h3>
+              <span>Upload a photo from your phone or paste an image URL</span>
+            </div>
           </div>
 
           <div class="edit-banner" id="editingProdBanner">
@@ -1034,12 +1218,16 @@
           </div>
 
           <div class="actions">
-            <button type="button" class="btn btn-forest" id="saveProdBtn" onclick="saveOrUpdateProduct()">Save Product</button>
+            <button type="button" class="btn btn-dark" id="saveProdBtn" onclick="saveOrUpdateProduct()">Save Product</button>
           </div>
         </div>
 
         <div class="panel-card">
-          <div class="panel-head"><h3>Saved Catalog (Edit or Delete)</h3></div>
+          <div class="panel-head">
+            <div>
+              <h3>Saved Catalog (Edit or Delete)</h3>
+            </div>
+          </div>
           <div class="table-wrap">
             <table>
               <thead>
@@ -1054,7 +1242,7 @@
       <!-- 6. CREDIT, DEBIT, PROFIT & PRODUCT-WISE P&L -->
       <section id="financials" class="view admin-only">
         <div class="kpi-grid">
-          <div class="kpi-card featured">
+          <div class="kpi-card dark">
             <div class="kpi-label">Net Profit</div>
             <div class="kpi-val" id="fNetProfit">₹0</div>
           </div>
@@ -1068,14 +1256,16 @@
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Commission</div>
-            <div class="kpi-val" style="font-size:0.88rem;" id="fComm">Due: ₹0 · Paid: ₹0</div>
+            <div class="kpi-val" style="font-size:0.86rem;" id="fComm">Due: ₹0 · Paid: ₹0</div>
           </div>
         </div>
 
         <div class="panel-card">
           <div class="panel-head">
-            <h3>Product-Wise Profit / Loss</h3>
-            <span>Credit, Debit, and Net Profit/Loss per product</span>
+            <div>
+              <h3>Product-Wise Profit / Loss</h3>
+              <span>Credit, Debit, and Net Profit/Loss per product</span>
+            </div>
           </div>
           <div class="table-wrap">
             <table>
@@ -1098,8 +1288,10 @@
 
         <div class="panel-card">
           <div class="panel-head">
-            <h3>Commissioner Payouts (Due vs. Settled)</h3>
-            <span>Toggle status when you settle a friend or relative's payout</span>
+            <div>
+              <h3>Commissioner Payouts (Due vs. Settled)</h3>
+              <span>Toggle status when you settle a friend or relative's payout</span>
+            </div>
           </div>
           <div class="table-wrap">
             <table>
@@ -1115,8 +1307,10 @@
 
         <div class="panel-card">
           <div class="panel-head">
-            <h3>Log Extra Credit or Debit</h3>
-            <span>Meta ads, packaging, tools, or other store entries</span>
+            <div>
+              <h3>Log Extra Credit or Debit</h3>
+              <span>Meta ads, packaging, tools, or other store entries</span>
+            </div>
           </div>
           <div class="grid-2">
             <div>
@@ -1148,7 +1342,7 @@
             </div>
           </div>
           <div class="actions">
-            <button type="button" class="btn btn-forest" onclick="addLedgerEntry()">Save Entry</button>
+            <button type="button" class="btn btn-dark" onclick="addLedgerEntry()">Save Entry</button>
           </div>
           <div class="table-wrap" style="margin-top:0.75rem;">
             <table>
@@ -1165,8 +1359,10 @@
       <section id="reports" class="view admin-only">
         <div class="panel-card">
           <div class="panel-head">
-            <h3>Report Maker — D / W / M / Y</h3>
-            <span>Filter store performance & download CSV</span>
+            <div>
+              <h3>Report Maker — D / W / M / Y</h3>
+              <span>Filter store performance & download CSV</span>
+            </div>
           </div>
           <div class="actions" style="margin-top:0;">
             <select id="reportPeriod" onchange="renderReport()" style="width:auto;">
@@ -1176,7 +1372,7 @@
               <option value="YEARLY">Yearly (This Year)</option>
               <option value="ALL">All Time</option>
             </select>
-            <button type="button" class="btn btn-forest btn-sm" onclick="exportFilteredReportCSV()">CSV</button>
+            <button type="button" class="btn btn-dark btn-sm" onclick="exportFilteredReportCSV()">CSV</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">Print</button>
           </div>
 
@@ -1216,12 +1412,12 @@
       { id: 'sp5', cat: 'Hijab Accessories', name: 'Magnetic Hijab Pins', price: 120, note: 'Strong hold · Matte shades', photo: '' }
     ];
 
-    let savedProducts = JSON.parse(localStorage.getItem('hm_saved_products_v9')) || starterProducts;
-    let orders = JSON.parse(localStorage.getItem('hm_orders_v9')) || [];
-    let ledgerEntries = JSON.parse(localStorage.getItem('hm_ledger_v9')) || [];
-    let settledCommissioners = JSON.parse(localStorage.getItem('hm_settled_comm_v9')) || {};
-    let paymentPreset = localStorage.getItem('hm_pay_preset_v9') || 'Please complete UPI / GPay payment and share screenshot to confirm your order.';
-    let customAppLogo = localStorage.getItem('hm_custom_logo_v9') || '';
+    let savedProducts = JSON.parse(localStorage.getItem('hm_saved_products_v10')) || starterProducts;
+    let orders = JSON.parse(localStorage.getItem('hm_orders_v10')) || [];
+    let ledgerEntries = JSON.parse(localStorage.getItem('hm_ledger_v10')) || [];
+    let settledCommissioners = JSON.parse(localStorage.getItem('hm_settled_comm_v10')) || {};
+    let paymentPreset = localStorage.getItem('hm_pay_preset_v10') || 'Please complete UPI / GPay payment and share screenshot to confirm your order.';
+    let customAppLogo = localStorage.getItem('hm_custom_logo_v10') || '';
 
     let cart = [];
     let customerMode = false;
@@ -1230,12 +1426,16 @@
     let editingCartIndex = null;
     let editingOrderIndex = null;
     let lastLookedUpPin = '';
+    let activeShowcaseCat = 'ALL';
+    let selectedDetailProduct = null;
+    let selectedShade = 'Mocha #14';
+    let selectedSize = '54';
 
     const viewTitles = {
       dashboard: 'Dashboard',
       invoice: 'Create Invoice',
       orders: 'Orders & Dispatch',
-      showcase: 'Product Showcase',
+      showcase: 'Customer Showcase',
       catalog: 'Saved Products',
       financials: 'Credit, Debit & P&L',
       reports: 'Reports (D/W/M/Y)'
@@ -1281,7 +1481,7 @@
           canvas.width = size;
           canvas.height = size;
           const ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#f5f5f5';
+          ctx.fillStyle = '#ffffff';
           ctx.fillRect(0, 0, size, size);
           const scale = Math.min(size / img.width, size / img.height);
           const w = Math.round(img.width * scale);
@@ -1291,7 +1491,7 @@
           ctx.drawImage(img, x, y, w, h);
           customAppLogo = canvas.toDataURL('image/jpeg', 0.85);
           try {
-            localStorage.setItem('hm_custom_logo_v9', customAppLogo);
+            localStorage.setItem('hm_custom_logo_v10', customAppLogo);
           } catch (e) {}
           applyBrandLogo(customAppLogo);
           alert('App logo updated!');
@@ -1310,7 +1510,7 @@
 
     function savePaymentPreset() {
       paymentPreset = document.getElementById('payInstructions').value;
-      localStorage.setItem('hm_pay_preset_v9', paymentPreset);
+      localStorage.setItem('hm_pay_preset_v10', paymentPreset);
     }
 
     function toggleSidebar(forceState) {
@@ -1345,7 +1545,7 @@
         sideBtn.innerText = '🔓 Exit Customer View';
         document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
         document.getElementById('showcase').classList.add('active');
-        document.getElementById('pageTitle').innerText = 'Husn Modesty Showcase';
+        document.getElementById('pageTitle').innerText = 'Customer Showcase';
         renderShowcase();
       } else {
         sideBtn.innerText = '👁️ Customer View';
@@ -1373,7 +1573,7 @@
       const pin = document.getElementById('pinCodeInput').value.replace(/\D/g, '').trim();
       const statusEl = document.getElementById('pinStatusMsg');
       if (pin.length !== 6) {
-        statusEl.style.color = 'var(--danger)';
+        statusEl.style.color = 'var(--bad)';
         statusEl.innerText = 'Enter a valid 6-digit Indian PIN code.';
         if (showAlertIfInvalid) alert('Please enter a 6-digit PIN code.');
         return;
@@ -1387,7 +1587,7 @@
         const data = await res.json();
         const first = Array.isArray(data) ? data[0] : null;
         if (!first || first.Status !== 'Success' || !Array.isArray(first.PostOffice) || !first.PostOffice.length) {
-          statusEl.style.color = 'var(--danger)';
+          statusEl.style.color = 'var(--bad)';
           statusEl.innerText = `No location found for PIN ${pin}. Type address manually.`;
           if (showAlertIfInvalid) alert(`No place found for PIN ${pin}.`);
           return;
@@ -1410,10 +1610,10 @@
           addrBox.value = `${currentAddr}, ${placeLine}`;
         }
 
-        statusEl.style.color = '#137a3c';
+        statusEl.style.color = 'var(--good)';
         statusEl.innerText = `Filled: ${placeLine}`;
       } catch (err) {
-        statusEl.style.color = 'var(--danger)';
+        statusEl.style.color = 'var(--bad)';
         statusEl.innerText = 'Could not fetch PIN details right now. Type address manually.';
       }
     }
@@ -1467,17 +1667,17 @@
           if (typeof data.paymentPreset === 'string') {
             paymentPreset = data.paymentPreset;
             document.getElementById('payInstructions').value = paymentPreset;
-            localStorage.setItem('hm_pay_preset_v9', paymentPreset);
+            localStorage.setItem('hm_pay_preset_v10', paymentPreset);
           }
           if (typeof data.customAppLogo === 'string' && data.customAppLogo) {
             customAppLogo = data.customAppLogo;
-            localStorage.setItem('hm_custom_logo_v9', customAppLogo);
+            localStorage.setItem('hm_custom_logo_v10', customAppLogo);
             applyBrandLogo(customAppLogo);
           }
-          localStorage.setItem('hm_saved_products_v9', JSON.stringify(savedProducts));
-          localStorage.setItem('hm_orders_v9', JSON.stringify(orders));
-          localStorage.setItem('hm_ledger_v9', JSON.stringify(ledgerEntries));
-          localStorage.setItem('hm_settled_comm_v9', JSON.stringify(settledCommissioners));
+          localStorage.setItem('hm_saved_products_v10', JSON.stringify(savedProducts));
+          localStorage.setItem('hm_orders_v10', JSON.stringify(orders));
+          localStorage.setItem('hm_ledger_v10', JSON.stringify(ledgerEntries));
+          localStorage.setItem('hm_settled_comm_v10', JSON.stringify(settledCommissioners));
           alert('Backup restored successfully!');
           renderCart();
           renderAll();
@@ -1506,7 +1706,7 @@
     function updateNewProductPhotoPreview(src) {
       const box = document.getElementById('newProdPhotoPreview');
       if (src) {
-        box.innerHTML = `<img src="${src}" class="thumb-sm" alt="Preview" /><span style="font-size:0.7rem; color:#137a3c; font-weight:700;">Photo ready</span>`;
+        box.innerHTML = `<img src="${src}" class="thumb-sm" alt="Preview" /><span style="font-size:0.7rem; color:var(--good); font-weight:700;">Photo ready</span>`;
       } else {
         box.innerHTML = `<span style="font-size:0.7rem; color:var(--muted);">No photo selected yet</span>`;
       }
@@ -1609,7 +1809,7 @@
       }
 
       try {
-        localStorage.setItem('hm_saved_products_v9', JSON.stringify(savedProducts));
+        localStorage.setItem('hm_saved_products_v10', JSON.stringify(savedProducts));
       } catch (err) {
         savedProducts = prevList;
         alert('Browser storage is full from saved photos. Try downloading a backup or removing an old photo.');
@@ -1623,7 +1823,7 @@
     function deleteSavedProduct(id) {
       if (editingProductId === id) resetProductForm();
       savedProducts = savedProducts.filter(p => p.id !== id);
-      localStorage.setItem('hm_saved_products_v9', JSON.stringify(savedProducts));
+      localStorage.setItem('hm_saved_products_v10', JSON.stringify(savedProducts));
       renderAll();
     }
 
@@ -1723,7 +1923,7 @@
       } else {
         tbody.innerHTML = cart.map((c, i) => `
           <tr>
-            <td><strong>${c.prodName}</strong><br><small style="color:#68736c;">${c.prodCat}</small></td>
+            <td><strong>${c.prodName}</strong><br><small style="color:#666;">${c.prodCat}</small></td>
             <td><strong>${formatSizeShade(c)}</strong></td>
             <td>${c.qty}</td>
             <td>${fmt(c.sell)}</td>
@@ -1917,7 +2117,7 @@
         orders.unshift(order);
       }
 
-      localStorage.setItem('hm_orders_v9', JSON.stringify(orders));
+      localStorage.setItem('hm_orders_v10', JSON.stringify(orders));
 
       document.getElementById('waLink').href = getWaUrl(order, 'invoice');
       document.getElementById('waReceiptLink').href = getWaUrl(order, 'receipt');
@@ -1933,7 +2133,7 @@
       const flow = ['UNPAID', 'PAID', 'DISPATCHED', 'RETURNED'];
       const cur = orders[idx].status || 'UNPAID';
       orders[idx].status = flow[(flow.indexOf(cur) + 1) % flow.length];
-      localStorage.setItem('hm_orders_v9', JSON.stringify(orders));
+      localStorage.setItem('hm_orders_v10', JSON.stringify(orders));
       renderAll();
     }
 
@@ -1941,13 +2141,13 @@
       if (editingOrderIndex === idx) cancelEditOrder();
       else if (editingOrderIndex !== null && idx < editingOrderIndex) editingOrderIndex -= 1;
       orders.splice(idx, 1);
-      localStorage.setItem('hm_orders_v9', JSON.stringify(orders));
+      localStorage.setItem('hm_orders_v10', JSON.stringify(orders));
       renderAll();
     }
 
     function toggleCommissionerSettled(name) {
       settledCommissioners[name] = !settledCommissioners[name];
-      localStorage.setItem('hm_settled_comm_v9', JSON.stringify(settledCommissioners));
+      localStorage.setItem('hm_settled_comm_v10', JSON.stringify(settledCommissioners));
       renderAll();
     }
 
@@ -1959,7 +2159,7 @@
       const amt = parseFloat(document.getElementById('expAmt').value);
       if (!note || isNaN(amt)) return;
       ledgerEntries.unshift({ date, type, cat, note, amt });
-      localStorage.setItem('hm_ledger_v9', JSON.stringify(ledgerEntries));
+      localStorage.setItem('hm_ledger_v10', JSON.stringify(ledgerEntries));
       document.getElementById('expNote').value = '';
       document.getElementById('expAmt').value = '';
       renderAll();
@@ -1967,25 +2167,75 @@
 
     function deleteLedgerEntry(idx) {
       ledgerEntries.splice(idx, 1);
-      localStorage.setItem('hm_ledger_v9', JSON.stringify(ledgerEntries));
+      localStorage.setItem('hm_ledger_v10', JSON.stringify(ledgerEntries));
       renderAll();
     }
 
+    function selectShowcaseCat(cat) {
+      activeShowcaseCat = cat;
+      document.querySelectorAll('#showcaseCategoryChips .cat-pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+      renderShowcase();
+    }
+
+    function openProductDetail(prodId) {
+      const p = savedProducts.find(item => item.id === prodId);
+      if (!p) return;
+      selectedDetailProduct = p;
+      document.getElementById('detailCat').innerText = p.cat;
+      document.getElementById('detailTitle').innerText = p.name;
+      document.getElementById('detailPrice').innerText = fmt(p.price);
+      document.getElementById('detailNote').innerText = p.note || 'Available in multiple shades';
+
+      const photoEl = document.getElementById('detailPhoto');
+      if (p.photo) {
+        photoEl.src = p.photo;
+        photoEl.style.display = 'block';
+      } else {
+        photoEl.style.display = 'none';
+      }
+
+      document.getElementById('detailSizeSection').style.display = p.cat === 'Abayas' ? 'block' : 'none';
+      document.getElementById('productDetailSheet').classList.add('open');
+      document.getElementById('productDetailSheet').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeProductDetail() {
+      document.getElementById('productDetailSheet').classList.remove('open');
+    }
+
+    function pickDetailOption(btn, group) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.opt-pill').forEach(el => el.classList.remove('selected'));
+      btn.classList.add('selected');
+      if (group === 'shade') selectedShade = btn.innerText;
+      if (group === 'size') selectedSize = btn.innerText;
+    }
+
+    function copySelectedProductInquiry() {
+      if (!selectedDetailProduct) return;
+      const sizePart = selectedDetailProduct.cat === 'Abayas' ? ` | Size: *${selectedSize}*` : '';
+      const text = `Hi Husn Modesty, I would like to order *${selectedDetailProduct.name}* (${fmt(selectedDetailProduct.price)}) | Shade: *${selectedShade}*${sizePart}`;
+      navigator.clipboard.writeText(text).then(() => alert('Copied order details:\n' + text));
+    }
+
     function renderShowcase() {
-      const filter = document.getElementById('showcaseFilter').value;
-      const list = filter === 'ALL' ? savedProducts : savedProducts.filter(p => p.cat === filter);
+      const list = activeShowcaseCat === 'ALL'
+        ? savedProducts
+        : savedProducts.filter(p => p.cat === activeShowcaseCat);
       document.getElementById('showcaseGrid').innerHTML = list.map(p => {
         const media = p.photo
           ? `<img src="${p.photo}" alt="${p.name}" />`
           : `<div class="prod-img-placeholder">${p.cat}<br/>No photo</div>`;
         return `
-          <div class="prod-card">
+          <div class="prod-card" onclick="openProductDetail('${p.id}')">
             <div class="prod-img-wrap">${media}</div>
             <div class="prod-body">
               <div class="prod-cat">${p.cat}</div>
               <div class="prod-title">${p.name}</div>
               <div class="prod-price">${fmt(p.price)}</div>
-              <div class="prod-note">${p.note || 'Confirm shade'}</div>
+              <div class="prod-note">${p.note || 'Tap to select shade'}</div>
             </div>
           </div>
         `;
@@ -1993,8 +2243,9 @@
     }
 
     function copyRateListForWhatsApp() {
-      const filter = document.getElementById('showcaseFilter').value;
-      const list = filter === 'ALL' ? savedProducts : savedProducts.filter(p => p.cat === filter);
+      const list = activeShowcaseCat === 'ALL'
+        ? savedProducts
+        : savedProducts.filter(p => p.cat === activeShowcaseCat);
       const txt = [
         `*HUSN MODESTY — SELLING RATES*`,
         ...list.map(p => `• *${p.name}* (${p.cat}) — *${fmt(p.price)}*${p.note ? ` · ${p.note}` : ''}`),
@@ -2187,12 +2438,12 @@
             const isSettled = !!settledCommissioners[c.name];
             return `
               <div class="cat-row">
-                <div><strong>${c.name}</strong><br><small style="color:#68736c;">${c.count} orders · ${isSettled ? 'Settled' : 'Due'}</small></div>
+                <div><strong>${c.name}</strong><br><small style="color:#666;">${c.count} orders · ${isSettled ? 'Settled' : 'Due'}</small></div>
                 <span class="pill ${isSettled ? 'pill-up' : 'pill-warn'}">${fmt(c.comm)}</span>
               </div>
             `;
           }).join('')
-        : `<small style="color:#68736c;">Add a commissioner on an order to track earnings.</small>`;
+        : `<small style="color:#666;">Add a commissioner on an order to track earnings.</small>`;
 
       const cats = ['Abayas', 'Hijabs', 'Kids Hijabs', 'Hijab Accessories'];
       const catCounts = {};
@@ -2243,7 +2494,7 @@
       document.getElementById('dCredits').innerText = fmt(totalCredits);
       document.getElementById('dOrderCount').innerText = `${orders.length} orders`;
       document.getElementById('dDebits').innerText = fmt(totalDebits);
-      document.getElementById('dCommSub').innerText = `Comm: ${fmt(commTotal)}`;
+      document.getElementById('dCommSub').innerText = `Commission earned: ${fmt(commTotal)}`;
 
       document.getElementById('fNetProfit').innerText = fmt(netProfit);
       document.getElementById('fCredits').innerText = fmt(totalCredits);
@@ -2277,14 +2528,14 @@
               <span class="pill ${pillCls}">${st}</span>${infoPill}<br>
               <button class="btn btn-outline btn-sm" style="margin-top:4px;" onclick="cycleOrderStatus(${i})">Next Status</button>
             </td>
-            <td><strong>${o.customer}</strong><br><small>${o.phone || ''}</small><br><small style="color:#68736c;">${o.address || ''}</small></td>
+            <td><strong>${o.customer}</strong><br><small>${o.phone || ''}</small><br><small style="color:#666;">${o.address || ''}</small></td>
             <td>${o.items.map(it => `• <strong>${it.prodName}</strong> (${formatSizeShade(it)}) ×${it.qty}`).join('<br>')}</td>
             <td>${o.commPerson ? `<strong>${o.commPerson}</strong><br><small>${fmt(o.commCost)}</small>` : '—'}</td>
             <td class="pos">${fmt(o.payable)}</td>
             <td class="${o.netProfit >= 0 ? 'pos' : 'neg'}">${fmt(o.netProfit)}</td>
             <td>
               <div class="row-actions">
-                <a href="${getWaUrl(o, 'invoice')}" target="_blank" rel="noopener"><button class="btn btn-wa btn-sm">WA ${st === 'PAID' || st === 'DISPATCHED' ? 'Paid' : 'Invoice'}</button></a>
+                <a href="${getWaUrl(o, 'invoice')}" target="_blank" rel="noopener"><button class="btn btn-dark btn-sm">WA ${st === 'PAID' || st === 'DISPATCHED' ? 'Paid' : 'Invoice'}</button></a>
                 <a href="${getWaUrl(o, 'receipt')}" target="_blank" rel="noopener"><button class="btn btn-outline btn-sm">WA Receipt</button></a>
                 <button class="btn btn-outline btn-sm" onclick="copyPackingSlip(${i})">Pack Slip</button>
                 <button class="btn btn-outline btn-sm" onclick="editSavedOrder(${i})">Edit</button>
