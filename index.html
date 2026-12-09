@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Husn Modesty" />
   <link id="appleTouchIcon" rel="apple-touch-icon" href="logo.jpg" />
   <link id="faviconIcon" rel="icon" type="image/jpeg" href="logo.jpg" />
-  <title>Husn Modesty — E-Commerce Store, Shades, P&L & Reports Hub</title>
+  <title>Husn Modesty — Mobile Store, Shades, P&L & Reports</title>
   <style>
     :root {
-      --canvas: #e9ebe8;
+      --canvas: #dfe4e0;
       --surface: #ffffff;
       --soft: #f5f7f5;
       --ink: #17211b;
@@ -27,7 +27,7 @@
       --blue: #1d5fd6;
       --blue-bg: #e3edff;
       --line: #e2e6e3;
-      --radius: 16px;
+      --radius: 14px;
     }
 
     * { box-sizing: border-box; }
@@ -38,38 +38,62 @@
       background: var(--canvas);
       color: var(--ink);
       min-height: 100vh;
+      display: flex;
+      justify-content: center;
     }
 
+    /* Locked to mobile phone width so it renders like a phone screen everywhere */
     .app-shell {
-      display: grid;
-      grid-template-columns: 248px 1fr;
+      position: relative;
+      width: 100%;
+      max-width: 430px;
       min-height: 100vh;
+      background: #eef1ee;
+      box-shadow: 0 12px 36px rgba(13, 35, 22, 0.14);
+      overflow-x: hidden;
     }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 20, 14, 0.45);
+      z-index: 45;
+    }
+
+    .drawer-backdrop.open { display: block; }
 
     .sidebar {
       background: var(--surface);
       border-right: 1px solid var(--line);
-      padding: 1.35rem 1rem;
+      padding: 1.15rem 0.9rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      position: sticky;
+      position: fixed;
       top: 0;
+      left: -280px;
+      width: 268px;
       height: 100vh;
       overflow-y: auto;
-      z-index: 40;
+      z-index: 50;
+      transition: left 0.2s ease;
     }
+
+    .sidebar.open { left: 0; }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
-      padding: 0.25rem 0.5rem 1.25rem;
+      gap: 0.6rem;
+      padding: 0.2rem 0.4rem 1rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 0.5rem;
     }
 
     .brand-logo-img {
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       object-fit: cover;
       background: #f5f5f5;
@@ -80,32 +104,32 @@
 
     .brand-name {
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1rem;
       color: var(--forest);
       line-height: 1.15;
     }
 
     .nav-group-title {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #9aa39d;
-      padding: 0.85rem 0.75rem 0.35rem;
+      padding: 0.7rem 0.65rem 0.25rem;
     }
 
     .nav-btn {
       width: 100%;
       display: flex;
       align-items: center;
-      gap: 0.6rem;
-      padding: 0.64rem 0.78rem;
-      margin-bottom: 0.2rem;
+      gap: 0.55rem;
+      padding: 0.58rem 0.72rem;
+      margin-bottom: 0.18rem;
       border: none;
       border-radius: 10px;
       background: transparent;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
       text-align: left;
       cursor: pointer;
@@ -115,47 +139,46 @@
     .nav-btn.active { background: var(--forest); color: #fff; }
 
     .sidebar-promo {
-      margin-top: 1.1rem;
+      margin-top: 0.9rem;
       background: var(--forest-dark);
       color: #fff;
-      border-radius: 16px;
-      padding: 1rem;
+      border-radius: 14px;
+      padding: 0.9rem;
     }
 
-    .sidebar-promo h4 { margin: 0 0 0.3rem; font-size: 0.92rem; }
-    .sidebar-promo p { margin: 0 0 0.75rem; font-size: 0.75rem; color: #c7d6ce; line-height: 1.4; }
+    .sidebar-promo h4 { margin: 0 0 0.25rem; font-size: 0.88rem; }
+    .sidebar-promo p { margin: 0 0 0.65rem; font-size: 0.72rem; color: #c7d6ce; line-height: 1.35; }
 
     .promo-btn {
       width: 100%;
-      padding: 0.52rem 0.75rem;
+      padding: 0.5rem 0.7rem;
       border: none;
       border-radius: 9px;
       background: var(--mint);
       color: #fff;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       cursor: pointer;
     }
 
     .main {
-      padding: 1.45rem 1.75rem 3rem;
-      max-width: 1420px;
+      padding: 0.95rem 0.9rem 2.5rem;
       width: 100%;
     }
 
     .topbar {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.3rem;
+      gap: 0.6rem;
+      margin-bottom: 0.95rem;
     }
 
-    .topbar-left { display: flex; align-items: center; gap: 0.75rem; }
+    .topbar-left { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
 
     .mobile-menu-btn {
-      display: none;
+      display: inline-grid;
+      place-items: center;
       width: 38px;
       height: 38px;
       border-radius: 10px;
@@ -164,24 +187,35 @@
       color: var(--ink);
       font-size: 1.1rem;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
-    .page-title { margin: 0; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
-    .page-date { color: var(--muted); font-size: 0.84rem; margin-top: 0.12rem; }
+    .page-title {
+      margin: 0;
+      font-size: 1.22rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .page-date { color: var(--muted); font-size: 0.74rem; margin-top: 0.08rem; }
 
     .profile-pill {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.45rem;
       background: var(--surface);
       border: 1px solid var(--line);
-      padding: 0.35rem 0.75rem 0.35rem 0.45rem;
+      padding: 0.28rem 0.55rem 0.28rem 0.32rem;
       border-radius: 999px;
+      flex-shrink: 0;
     }
 
     .avatar-img {
-      width: 34px;
-      height: 34px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       object-fit: cover;
       background: #f5f5f5;
@@ -189,30 +223,29 @@
       display: block;
     }
 
-    .profile-meta strong { display: block; font-size: 0.82rem; }
-    .profile-meta span { display: block; font-size: 0.7rem; color: var(--muted); }
+    .profile-meta strong { display: block; font-size: 0.74rem; line-height: 1.1; }
+    .profile-meta span { display: block; font-size: 0.64rem; color: var(--muted); }
 
     .view { display: none; }
     .view.active { display: block; }
 
     .dash-grid {
       display: grid;
-      grid-template-columns: 1.65fr 1fr;
-      gap: 1.1rem;
-      align-items: start;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
     }
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-      margin-bottom: 1.1rem;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
     }
 
     .kpi-card {
       background: var(--surface);
       border-radius: var(--radius);
-      padding: 1.1rem 1.2rem;
+      padding: 0.95rem 1rem;
       border: 1px solid var(--line);
     }
 
@@ -226,26 +259,27 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.55rem;
     }
 
     .kpi-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
       background: var(--soft);
       color: var(--ink);
       display: grid;
       place-items: center;
       font-weight: 700;
+      font-size: 0.9rem;
     }
 
     .kpi-card.featured .kpi-icon { background: rgba(255,255,255,0.14); color: #fff; }
 
     .pill {
-      padding: 0.22rem 0.55rem;
+      padding: 0.2rem 0.5rem;
       border-radius: 999px;
-      font-size: 0.71rem;
+      font-size: 0.68rem;
       font-weight: 700;
       display: inline-block;
     }
@@ -255,43 +289,41 @@
     .pill-warn { background: var(--amber-bg); color: var(--amber); }
     .pill-info { background: var(--blue-bg); color: var(--blue); }
 
-    .kpi-label { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.3rem; }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.2rem; }
     .kpi-card.featured .kpi-label { color: #cce0d4; }
 
-    .kpi-bottom { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
-    .kpi-val { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
-    .kpi-sub { font-size: 0.74rem; color: var(--muted); }
+    .kpi-bottom { display: flex; justify-content: space-between; align-items: baseline; gap: 0.4rem; }
+    .kpi-val { font-size: 1.42rem; font-weight: 800; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 0.72rem; color: var(--muted); }
     .kpi-card.featured .kpi-sub { color: #b7cfc1; }
 
     .panel-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 1.2rem;
-      margin-bottom: 1.1rem;
+      padding: 0.95rem;
+      margin-bottom: 0.85rem;
     }
 
     .panel-head {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
+      flex-direction: column;
+      gap: 0.2rem;
+      margin-bottom: 0.8rem;
     }
 
-    .panel-head h3 { margin: 0; font-size: 1.05rem; font-weight: 800; }
-    .panel-head span { font-size: 0.78rem; color: var(--muted); }
+    .panel-head h3 { margin: 0; font-size: 0.98rem; font-weight: 800; }
+    .panel-head span { font-size: 0.74rem; color: var(--muted); }
 
     .edit-banner {
       background: var(--amber-bg);
       color: var(--amber);
       border: 1px solid #f4d3a3;
       border-radius: 10px;
-      padding: 0.6rem 0.85rem;
-      font-size: 0.82rem;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.75rem;
       display: none;
       justify-content: space-between;
       align-items: center;
@@ -303,64 +335,76 @@
     .bar-chart {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      gap: 0.65rem;
+      gap: 0.35rem;
       align-items: end;
-      height: 180px;
-      padding-top: 0.9rem;
+      height: 165px;
+      padding-top: 0.75rem;
       border-bottom: 1px solid var(--line);
     }
 
-    .bar-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 0.35rem; }
-    .bar-track { width: 100%; max-width: 34px; height: 140px; display: flex; align-items: flex-end; justify-content: center; }
-    .bar-fill { width: 100%; border-radius: 8px 8px 3px 3px; background: var(--forest); min-height: 6px; }
-    .bar-month { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
-    .bar-amt { font-size: 0.68rem; color: var(--ink); font-weight: 700; }
+    .bar-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 0.28rem; }
+    .bar-track { width: 100%; max-width: 28px; height: 125px; display: flex; align-items: flex-end; justify-content: center; }
+    .bar-fill { width: 100%; border-radius: 7px 7px 3px 3px; background: var(--forest); min-height: 6px; }
+    .bar-month { font-size: 0.68rem; color: var(--muted); font-weight: 600; }
+    .bar-amt { font-size: 0.6rem; color: var(--ink); font-weight: 700; }
 
-    .cat-list { display: flex; flex-direction: column; gap: 0.65rem; }
+    .cat-list { display: flex; flex-direction: column; gap: 0.55rem; }
     .cat-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.86rem;
-      padding: 0.45rem 0;
+      font-size: 0.82rem;
+      padding: 0.42rem 0;
       border-bottom: 1px dashed var(--line);
     }
     .cat-row:last-child { border-bottom: none; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.8rem; margin-bottom: 0.85rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem; margin-bottom: 0.85rem; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; }
-    .grid-item {
+    .grid-2, .grid-3, .grid-4, .grid-item {
       display: grid;
-      grid-template-columns: 1.45fr 0.85fr 1.15fr 0.6fr 0.85fr 0.85fr auto;
-      gap: 0.55rem;
-      align-items: end;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+      margin-bottom: 0.7rem;
     }
 
-    label { display: block; font-size: 0.73rem; font-weight: 700; color: var(--muted); margin-bottom: 0.25rem; }
+    .pin-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.45rem;
+      align-items: end;
+      margin-bottom: 0.65rem;
+    }
+
+    .pin-status {
+      font-size: 0.73rem;
+      font-weight: 600;
+      margin-top: 0.25rem;
+      color: var(--muted);
+    }
+
+    label { display: block; font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 0.22rem; }
 
     input, select, textarea {
       width: 100%;
-      padding: 0.56rem 0.65rem;
+      padding: 0.54rem 0.65rem;
       border: 1px solid var(--line);
       border-radius: 10px;
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       background: var(--surface);
       color: var(--ink);
       font-family: inherit;
     }
 
-    input[type="file"] { padding: 0.4rem; font-size: 0.8rem; }
-    textarea { min-height: 60px; resize: vertical; }
+    input[type="file"] { padding: 0.38rem; font-size: 0.78rem; }
+    textarea { min-height: 64px; resize: vertical; }
 
     .btn {
-      padding: 0.58rem 0.9rem;
+      padding: 0.56rem 0.85rem;
       border: none;
       border-radius: 10px;
       background: var(--ink);
       color: #fff;
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       cursor: pointer;
     }
 
@@ -368,27 +412,30 @@
     .btn-forest { background: var(--forest); }
     .btn-wa { background: var(--mint); color: #fff; }
     .btn-outline { background: var(--soft); color: var(--ink); border: 1px solid var(--line); }
-    .btn-sm { padding: 0.32rem 0.58rem; font-size: 0.75rem; border-radius: 8px; }
+    .btn-sm { padding: 0.32rem 0.55rem; font-size: 0.72rem; border-radius: 8px; }
     .row-actions { display: flex; flex-wrap: wrap; gap: 0.3rem; }
 
     .live-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 0.75rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
       background: var(--soft);
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 0.9rem;
-      margin-top: 1rem;
+      padding: 0.8rem;
+      margin-top: 0.85rem;
     }
 
-    .live-strip span { display: block; font-size: 0.7rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-    .live-strip strong { font-size: 1.12rem; font-weight: 800; }
+    .live-strip span { display: block; font-size: 0.66rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .live-strip strong { font-size: 1.02rem; font-weight: 800; }
 
-    .actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.9rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.8rem; }
+
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
     table {
       width: 100%;
+      min-width: 520px;
       border-collapse: collapse;
       background: var(--surface);
       border-radius: 12px;
@@ -397,22 +444,22 @@
     }
 
     th, td {
-      padding: 0.62rem 0.72rem;
+      padding: 0.55rem 0.62rem;
       text-align: left;
       border-bottom: 1px solid var(--line);
-      font-size: 0.84rem;
+      font-size: 0.79rem;
       vertical-align: top;
     }
 
-    th { background: var(--soft); font-weight: 700; color: var(--muted); font-size: 0.74rem; text-transform: uppercase; }
+    th { background: var(--soft); font-weight: 700; color: var(--muted); font-size: 0.68rem; text-transform: uppercase; }
 
     .pos { color: #137a3c; font-weight: 700; }
     .neg { color: var(--danger); font-weight: 700; }
 
     .showcase-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 0.95rem;
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
     }
 
     .prod-card {
@@ -426,7 +473,7 @@
 
     .prod-img-wrap {
       width: 100%;
-      height: 190px;
+      height: 185px;
       background: #dfe4e0;
       display: grid;
       place-items: center;
@@ -442,17 +489,17 @@
 
     .prod-img-placeholder {
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       padding: 1rem;
       text-align: center;
     }
 
-    .prod-body { padding: 0.95rem; }
+    .prod-body { padding: 0.85rem; }
 
     .thumb-sm {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       border-radius: 8px;
       object-fit: cover;
       border: 1px solid var(--line);
@@ -462,51 +509,34 @@
     .photo-preview-row {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
-      margin-top: 0.4rem;
+      gap: 0.55rem;
+      margin-top: 0.35rem;
     }
 
-    .prod-cat { font-size: 0.7rem; text-transform: uppercase; font-weight: 800; color: var(--forest); }
-    .prod-title { font-size: 1.02rem; font-weight: 800; margin: 0.25rem 0; }
-    .prod-price { font-size: 1.22rem; font-weight: 800; margin: 0.35rem 0; }
-    .prod-note { font-size: 0.8rem; color: var(--muted); }
+    .prod-cat { font-size: 0.68rem; text-transform: uppercase; font-weight: 800; color: var(--forest); }
+    .prod-title { font-size: 0.98rem; font-weight: 800; margin: 0.2rem 0; }
+    .prod-price { font-size: 1.15rem; font-weight: 800; margin: 0.3rem 0; }
+    .prod-note { font-size: 0.78rem; color: var(--muted); }
 
     .invoice-box {
       background: var(--soft);
       border: 1px dashed var(--forest);
       border-radius: 12px;
-      padding: 1rem;
-      margin-top: 1rem;
+      padding: 0.85rem;
+      margin-top: 0.85rem;
       white-space: pre-wrap;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.82rem;
+      font-size: 0.76rem;
     }
 
     body.customer-mode .admin-only { display: none !important; }
-
-    @media (max-width: 960px) {
-      .dash-grid { grid-template-columns: 1fr; }
-      .app-shell { grid-template-columns: 1fr; }
-      .sidebar {
-        position: fixed;
-        left: -270px;
-        width: 260px;
-        transition: left 0.2s ease;
-      }
-      .sidebar.open { left: 0; }
-      .mobile-menu-btn { display: inline-grid; place-items: center; }
-      .main { padding: 1.1rem 1rem 3rem; }
-    }
-
-    @media (max-width: 820px) {
-      .kpi-grid { grid-template-columns: 1fr; }
-      .grid-item { grid-template-columns: 1fr 1fr; }
-    }
   </style>
 </head>
 <body>
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleSidebar(false)"></div>
+
   <div class="app-shell">
-    <!-- SIDEBAR -->
+    <!-- SIDEBAR DRAWER -->
     <aside class="sidebar" id="sidebar">
       <div>
         <div class="brand">
@@ -537,12 +567,12 @@
 
       <div class="sidebar-promo admin-only">
         <h4>Husn Modesty Store</h4>
-        <p>Packing slips, tracking IDs, WA receipts, commissioner payouts, and full backups.</p>
+        <p>Mobile view, auto PIN address lookup, WA invoices & receipts, and backups.</p>
         <button class="promo-btn" onclick="navigate('invoice', document.querySelectorAll('.nav-btn')[4])">+ New Order Invoice</button>
       </div>
     </aside>
 
-    <!-- MAIN CONTENT -->
+    <!-- MAIN MOBILE CONTENT -->
     <main class="main">
       <div class="topbar">
         <div class="topbar-left">
@@ -557,7 +587,7 @@
             <img src="logo.jpg" alt="Husn Modesty" class="avatar-img app-brand-logo" />
             <div class="profile-meta">
               <strong>Husn Modesty</strong>
-              <span>E-Commerce Store</span>
+              <span>Mobile Hub</span>
             </div>
           </div>
         </div>
@@ -611,7 +641,7 @@
                 </div>
                 <div class="kpi-label">Top Selling Product</div>
                 <div class="kpi-bottom">
-                  <div class="kpi-val" style="font-size:1.15rem;" id="dTopProd">—</div>
+                  <div class="kpi-val" style="font-size:1.05rem;" id="dTopProd">—</div>
                   <div class="kpi-sub" id="dTopShade">Top shade: —</div>
                 </div>
               </div>
@@ -619,31 +649,26 @@
 
             <div class="panel-card">
               <div class="panel-head">
-                <div>
-                  <h3>Sales Performance</h3>
-                  <span>Monthly credit sales across last 6 months</span>
-                </div>
-                <span>Monthly</span>
+                <h3>Sales Performance</h3>
+                <span>Monthly credit sales across last 6 months</span>
               </div>
               <div class="bar-chart" id="monthlyChart"></div>
             </div>
 
             <div class="panel-card">
               <div class="panel-head">
-                <div>
-                  <h3>Top Seller Product & Shade (Separated by Product)</h3>
-                  <span>Best-selling shade listed separately for each product</span>
-                </div>
+                <h3>Top Seller Product & Shade (Per Product)</h3>
+                <span>Best-selling shade listed separately for each product</span>
               </div>
-              <div style="overflow-x:auto;">
+              <div class="table-wrap">
                 <table>
                   <thead>
                     <tr>
                       <th>Product</th>
                       <th>Category</th>
-                      <th>Units Sold</th>
-                      <th>Top Shade for This Product</th>
-                      <th>Product Profit / Loss</th>
+                      <th>Units</th>
+                      <th>Top Shade</th>
+                      <th>Profit / Loss</th>
                     </tr>
                   </thead>
                   <tbody id="dashTopByProductTable">
@@ -657,24 +682,21 @@
           <div>
             <div class="panel-card">
               <div class="panel-head">
-                <div>
-                  <h3>Category Units Sold</h3>
-                  <span>Abayas, Hijabs, Kids & Accessories</span>
-                </div>
-                <span>Live</span>
+                <h3>Category Units Sold</h3>
+                <span>Abayas, Hijabs, Kids & Accessories</span>
               </div>
               <div class="cat-list" id="categoryBreakdown"></div>
             </div>
 
             <div class="panel-card">
               <div class="panel-head">
-                <div>
-                  <h3>Commissioners</h3>
-                  <span>Earned & pending payouts</span>
-                </div>
-                <button class="btn btn-outline btn-sm" onclick="navigate('financials', document.querySelectorAll('.nav-btn')[5])">Details</button>
+                <h3>Commissioners</h3>
+                <span>Earned & pending payouts</span>
               </div>
               <div id="dashCommPreview"></div>
+              <div class="actions">
+                <button class="btn btn-outline btn-sm" onclick="navigate('financials', document.querySelectorAll('.nav-btn')[5])">Open Payout Details</button>
+              </div>
             </div>
           </div>
         </div>
@@ -689,10 +711,10 @@
 
         <div class="panel-card">
           <div class="panel-head">
-            <h3>1. Customer, Delivery Address, Tracking & Payment Stage</h3>
-            <span>Repeat customer names auto-fill saved phone & address</span>
+            <h3>1. Customer, PIN Auto-Fill Address & Status</h3>
+            <span>Type a 6-digit PIN code to auto-fill post office, district & state</span>
           </div>
-          <div class="grid-4">
+          <div class="grid-2">
             <div>
               <label>Customer Name</label>
               <input type="text" id="custName" list="repeatCustomerList" placeholder="e.g. Fathima N." oninput="onCustomerNameInput()" />
@@ -715,10 +737,20 @@
               <input type="text" id="trackingId" placeholder="e.g. DTDC123456" />
             </div>
           </div>
-          <div class="grid-2">
+
+          <div class="pin-row">
             <div>
-              <label>Customer Delivery Address & Pincode</label>
-              <textarea id="custAddress" placeholder="House Name, Street, City, District, PIN"></textarea>
+              <label>PIN Code (Auto-Fill Place)</label>
+              <input type="text" id="pinCodeInput" inputmode="numeric" maxlength="6" placeholder="e.g. 676101" oninput="handlePinAutoLookup()" />
+            </div>
+            <button type="button" class="btn btn-outline" onclick="lookupPinCode(true)">Lookup PIN</button>
+          </div>
+          <div class="pin-status" id="pinStatusMsg">Enter 6 digits to fill area, district & state automatically.</div>
+
+          <div class="grid-2" style="margin-top:0.5rem;">
+            <div>
+              <label>Customer Delivery Address</label>
+              <textarea id="custAddress" placeholder="House Name, Street, Post Office, District, State - PIN"></textarea>
             </div>
             <div>
               <label>Saved Payment / UPI Note (For Before-Paid Invoices)</label>
@@ -729,7 +761,7 @@
 
         <div class="panel-card">
           <div class="panel-head">
-            <h3>2. Add / Edit Invoice Products, Abaya Size, Shade & Manual Cost</h3>
+            <h3>2. Add / Edit Invoice Products, Size, Shade & Cost</h3>
             <span>Edit or delete any product in this invoice before saving</span>
           </div>
 
@@ -772,11 +804,11 @@
               <input type="number" id="itemCost" min="0" step="0.01" placeholder="120" />
             </div>
             <div>
-              <button type="button" class="btn btn-forest" id="addCartBtn" onclick="addOrUpdateCartItem()">+ Add</button>
+              <button type="button" class="btn btn-forest" style="width:100%;" id="addCartBtn" onclick="addOrUpdateCartItem()">+ Add Item</button>
             </div>
           </div>
 
-          <div style="overflow-x:auto; margin-top: 0.9rem;">
+          <div class="table-wrap" style="margin-top: 0.75rem;">
             <table>
               <thead>
                 <tr>
@@ -785,8 +817,8 @@
                   <th>Qty</th>
                   <th>Sell / Unit</th>
                   <th>Cost / Unit</th>
-                  <th>Credit Total</th>
-                  <th>Cost Total</th>
+                  <th>Credit</th>
+                  <th>Cost</th>
                   <th>Edit / Del</th>
                 </tr>
               </thead>
@@ -799,9 +831,9 @@
 
         <div class="panel-card">
           <div class="panel-head">
-            <h3>3. Manual Shipping, Discount/Credit, Courier, Packaging & Commission</h3>
+            <h3>3. Shipping, Discount, Courier, Packaging & Commission</h3>
           </div>
-          <div class="grid-4">
+          <div class="grid-2">
             <div>
               <label>Shipping Charged to Customer (₹)</label>
               <input type="number" id="custShip" min="0" step="0.01" value="0" oninput="recalcDraft()" />
@@ -830,16 +862,16 @@
           </div>
 
           <div class="live-strip">
-            <div><span>Order Credit (Total)</span><strong id="dTotal">₹0</strong></div>
-            <div><span>Product Cost Debit</span><strong id="dProdCost">₹0</strong></div>
+            <div><span>Order Credit</span><strong id="dTotal">₹0</strong></div>
+            <div><span>Product Cost</span><strong id="dProdCost">₹0</strong></div>
             <div><span>Courier+Pack+Comm</span><strong id="dFees">₹0</strong></div>
-            <div><span>Net Order Profit</span><strong id="dProfit" class="pos">₹0</strong></div>
+            <div><span>Net Profit</span><strong id="dProfit" class="pos">₹0</strong></div>
           </div>
 
           <div class="actions">
             <button type="button" class="btn btn-forest" id="saveOrderBtn" onclick="saveOrder()">Save Order & Build Invoice</button>
             <a id="waLink" href="#" target="_blank" rel="noopener" style="text-decoration:none;">
-              <button type="button" class="btn btn-wa">Send Invoice on WhatsApp</button>
+              <button type="button" class="btn btn-wa">Send WA Invoice</button>
             </a>
             <a id="waReceiptLink" href="#" target="_blank" rel="noopener" style="text-decoration:none;">
               <button type="button" class="btn btn-outline">WA Payment Received</button>
@@ -857,15 +889,15 @@
             <h3>Orders, Packing Slips, Tracking IDs & Status</h3>
             <span>Copy packing slips, send WA invoice or payment receipt, edit, or delete</span>
           </div>
-          <div style="overflow-x:auto;">
+          <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Invoice & Tracking</th>
+                  <th>Invoice & Trk</th>
                   <th>Status</th>
-                  <th>Customer & Address</th>
+                  <th>Customer & Addr</th>
                   <th>Items, Shades & Sizes</th>
-                  <th>Commissioner</th>
+                  <th>Comm</th>
                   <th>Credit</th>
                   <th>Profit</th>
                   <th>Actions</th>
@@ -881,21 +913,19 @@
       <section id="showcase" class="view">
         <div class="panel-card">
           <div class="panel-head">
-            <div>
-              <h3>Husn Modesty — Product & Selling Rate Showcase</h3>
-              <span>Shareable customer view with product photos, selling rates, shades & Abaya sizes</span>
-            </div>
-            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-              <select id="showcaseFilter" onchange="renderShowcase()" style="width:auto;">
-                <option value="ALL">All Categories</option>
-                <option value="Abayas">Abayas</option>
-                <option value="Hijabs">Hijabs</option>
-                <option value="Kids Hijabs">Kids Hijabs</option>
-                <option value="Hijab Accessories">Hijab Accessories</option>
-              </select>
-              <button type="button" class="btn btn-forest btn-sm" onclick="copyShareableShowcaseLink()">Copy Shareable Link</button>
-              <button type="button" class="btn btn-wa btn-sm" onclick="copyRateListForWhatsApp()">Copy Rate List (WA)</button>
-            </div>
+            <h3>Husn Modesty — Product & Rate Showcase</h3>
+            <span>Shareable customer view with photos, selling rates, shades & sizes</span>
+          </div>
+          <div class="actions" style="margin-top:0; margin-bottom:0.8rem;">
+            <select id="showcaseFilter" onchange="renderShowcase()" style="width:auto;">
+              <option value="ALL">All Categories</option>
+              <option value="Abayas">Abayas</option>
+              <option value="Hijabs">Hijabs</option>
+              <option value="Kids Hijabs">Kids Hijabs</option>
+              <option value="Hijab Accessories">Hijab Accessories</option>
+            </select>
+            <button type="button" class="btn btn-forest btn-sm" onclick="copyShareableShowcaseLink()">Copy Shareable Link</button>
+            <button type="button" class="btn btn-wa btn-sm" onclick="copyRateListForWhatsApp()">Copy Rate List (WA)</button>
           </div>
           <div class="showcase-grid" id="showcaseGrid"></div>
         </div>
@@ -906,7 +936,7 @@
         <div class="panel-card">
           <div class="panel-head">
             <h3 id="catalogFormTitle">Add Product Once (With Photo)</h3>
-            <span>Upload a photo from your device or paste an image URL</span>
+            <span>Upload a photo from your phone or paste an image URL</span>
           </div>
 
           <div class="edit-banner" id="editingProdBanner">
@@ -914,7 +944,7 @@
             <button type="button" class="btn btn-outline btn-sm" onclick="cancelEditSavedProduct()">Cancel Edit</button>
           </div>
 
-          <div class="grid-4">
+          <div class="grid-2">
             <div>
               <label>Category</label>
               <select id="newProdCat">
@@ -938,18 +968,18 @@
             </div>
           </div>
 
-          <div class="grid-2" style="margin-top:0.75rem;">
+          <div class="grid-2">
             <div>
-              <label>Upload Photo from Phone / Computer</label>
+              <label>Upload Photo from Phone</label>
               <input type="file" id="newProdFile" accept="image/*" onchange="handlePhotoFileSelect(event)" />
               <div class="photo-preview-row" id="newProdPhotoPreview">
-                <span style="font-size:0.76rem; color:var(--muted);">No photo selected yet</span>
+                <span style="font-size:0.74rem; color:var(--muted);">No photo selected yet</span>
               </div>
             </div>
             <div>
               <label>Or Paste Image URL (Optional)</label>
               <input type="text" id="newProdUrl" placeholder="https://example.com/abaya.jpg" oninput="handlePhotoUrlInput()" />
-              <div class="actions" style="margin-top:0.45rem;">
+              <div class="actions" style="margin-top:0.4rem;">
                 <button type="button" class="btn btn-outline btn-sm" onclick="clearNewProductPhoto()">Clear Photo</button>
               </div>
             </div>
@@ -961,11 +991,11 @@
         </div>
 
         <div class="panel-card">
-          <div class="panel-head"><h3>Saved Catalog (Edit or Delete Any Product)</h3></div>
-          <div style="overflow-x:auto;">
+          <div class="panel-head"><h3>Saved Catalog (Edit or Delete)</h3></div>
+          <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Photo</th><th>Category</th><th>Product</th><th>Selling Rate</th><th>Note</th><th>Actions</th></tr>
+                <tr><th>Photo</th><th>Category</th><th>Product</th><th>Rate</th><th>Note</th><th>Actions</th></tr>
               </thead>
               <tbody id="savedProductsTable"></tbody>
             </table>
@@ -975,7 +1005,7 @@
 
       <!-- 6. CREDIT, DEBIT, PROFIT & PRODUCT-WISE P&L -->
       <section id="financials" class="view admin-only">
-        <div class="kpi-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+        <div class="kpi-grid">
           <div class="kpi-card featured">
             <div class="kpi-label">Net Profit</div>
             <div class="kpi-val" id="fNetProfit">₹0</div>
@@ -990,25 +1020,25 @@
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Commission Due / Settled</div>
-            <div class="kpi-val" style="font-size:1.15rem;" id="fComm">Due: ₹0 · Paid: ₹0</div>
+            <div class="kpi-val" style="font-size:1.05rem;" id="fComm">Due: ₹0 · Paid: ₹0</div>
           </div>
         </div>
 
         <div class="panel-card">
           <div class="panel-head">
             <h3>Product-Wise Profit / Loss</h3>
-            <span>Revenue (Credit), Product Cost + Fees (Debit), and Net Profit/Loss per product</span>
+            <span>Credit, Debit, and Net Profit/Loss per product</span>
           </div>
-          <div style="overflow-x:auto;">
+          <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>Product</th>
                   <th>Category</th>
-                  <th>Qty Sold</th>
-                  <th>Credit (Sales)</th>
-                  <th>Debit (Cost + Fees)</th>
-                  <th>Profit / Loss</th>
+                  <th>Qty</th>
+                  <th>Credit</th>
+                  <th>Debit</th>
+                  <th>Profit/Loss</th>
                 </tr>
               </thead>
               <tbody id="productPnlTable">
@@ -1020,13 +1050,13 @@
 
         <div class="panel-card">
           <div class="panel-head">
-            <h3>Commissioner Earnings & Payout Status (Due vs. Settled)</h3>
-            <span>Toggle payout status when you settle a friend or relative's commission</span>
+            <h3>Commissioner Payouts (Due vs. Settled)</h3>
+            <span>Toggle status when you settle a friend or relative's payout</span>
           </div>
-          <div style="overflow-x:auto;">
+          <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Commissioner</th><th>Orders Brought</th><th>Total Earned</th><th>Payout Status</th><th>Action</th></tr>
+                <tr><th>Commissioner</th><th>Orders</th><th>Earned</th><th>Status</th><th>Action</th></tr>
               </thead>
               <tbody id="commissionTable">
                 <tr><td colspan="5" style="text-align:center; color:#777;">No commissioned orders yet.</td></tr>
@@ -1037,9 +1067,10 @@
 
         <div class="panel-card">
           <div class="panel-head">
-            <h3>Log Extra Credit or Debit (Meta Ads, Bulk Stock, Extra Income/Debit)</h3>
+            <h3>Log Extra Credit or Debit</h3>
+            <span>Meta ads, packaging, tools, or other store entries</span>
           </div>
-          <div class="grid-4">
+          <div class="grid-2">
             <div>
               <label>Date</label>
               <input type="date" id="expDate" />
@@ -1071,7 +1102,7 @@
           <div class="actions">
             <button type="button" class="btn btn-forest" onclick="addLedgerEntry()">Save Entry</button>
           </div>
-          <div style="overflow-x:auto; margin-top:1rem;">
+          <div class="table-wrap" style="margin-top:0.85rem;">
             <table>
               <thead>
                 <tr><th>Date</th><th>Type</th><th>Category</th><th>Note</th><th>Amount</th><th>Del</th></tr>
@@ -1086,31 +1117,29 @@
       <section id="reports" class="view admin-only">
         <div class="panel-card">
           <div class="panel-head">
-            <div>
-              <h3>Report Maker — Daily, Weekly, Monthly & Yearly</h3>
-              <span>Generate filtered store performance & export CSV</span>
-            </div>
-            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
-              <select id="reportPeriod" onchange="renderReport()" style="width:auto;">
-                <option value="DAILY">Daily Report (Today)</option>
-                <option value="WEEKLY">Weekly Report (Last 7 Days)</option>
-                <option value="MONTHLY" selected>Monthly Report (This Month)</option>
-                <option value="YEARLY">Yearly Report (This Year)</option>
-                <option value="ALL">All Time Report</option>
-              </select>
-              <button type="button" class="btn btn-forest btn-sm" onclick="exportFilteredReportCSV()">Download Report CSV</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">Print Report</button>
-            </div>
+            <h3>Report Maker — D / W / M / Y</h3>
+            <span>Filter store performance & download CSV</span>
+          </div>
+          <div class="actions" style="margin-top:0;">
+            <select id="reportPeriod" onchange="renderReport()" style="width:auto;">
+              <option value="DAILY">Daily (Today)</option>
+              <option value="WEEKLY">Weekly (Last 7 Days)</option>
+              <option value="MONTHLY" selected>Monthly (This Month)</option>
+              <option value="YEARLY">Yearly (This Year)</option>
+              <option value="ALL">All Time</option>
+            </select>
+            <button type="button" class="btn btn-forest btn-sm" onclick="exportFilteredReportCSV()">CSV</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">Print</button>
           </div>
 
           <div class="live-strip" id="reportSummaryStrip">
-            <div><span>Period Credits</span><strong id="rCredits" class="pos">₹0</strong></div>
-            <div><span>Period Debits</span><strong id="rDebits" class="neg">₹0</strong></div>
-            <div><span>Period Net Profit</span><strong id="rProfit" class="pos">₹0</strong></div>
-            <div><span>Orders in Period</span><strong id="rOrders">0</strong></div>
+            <div><span>Credits</span><strong id="rCredits" class="pos">₹0</strong></div>
+            <div><span>Debits</span><strong id="rDebits" class="neg">₹0</strong></div>
+            <div><span>Net Profit</span><strong id="rProfit" class="pos">₹0</strong></div>
+            <div><span>Orders</span><strong id="rOrders">0</strong></div>
           </div>
 
-          <div style="overflow-x:auto; margin-top:1rem;">
+          <div class="table-wrap" style="margin-top:0.85rem;">
             <table>
               <thead>
                 <tr>
@@ -1139,12 +1168,12 @@
       { id: 'sp5', cat: 'Hijab Accessories', name: 'Magnetic Hijab Pins', price: 120, note: 'Strong hold · Matte shades', photo: '' }
     ];
 
-    let savedProducts = JSON.parse(localStorage.getItem('hm_saved_products_v7')) || starterProducts;
-    let orders = JSON.parse(localStorage.getItem('hm_orders_v7')) || [];
-    let ledgerEntries = JSON.parse(localStorage.getItem('hm_ledger_v7')) || [];
-    let settledCommissioners = JSON.parse(localStorage.getItem('hm_settled_comm_v7')) || {};
-    let paymentPreset = localStorage.getItem('hm_pay_preset_v7') || 'Please complete UPI / GPay payment and share screenshot to confirm your order.';
-    let customAppLogo = localStorage.getItem('hm_custom_logo_v7') || '';
+    let savedProducts = JSON.parse(localStorage.getItem('hm_saved_products_v8')) || starterProducts;
+    let orders = JSON.parse(localStorage.getItem('hm_orders_v8')) || [];
+    let ledgerEntries = JSON.parse(localStorage.getItem('hm_ledger_v8')) || [];
+    let settledCommissioners = JSON.parse(localStorage.getItem('hm_settled_comm_v8')) || {};
+    let paymentPreset = localStorage.getItem('hm_pay_preset_v8') || 'Please complete UPI / GPay payment and share screenshot to confirm your order.';
+    let customAppLogo = localStorage.getItem('hm_custom_logo_v8') || '';
 
     let cart = [];
     let customerMode = false;
@@ -1152,19 +1181,20 @@
     let editingProductId = null;
     let editingCartIndex = null;
     let editingOrderIndex = null;
+    let lastLookedUpPin = '';
 
     const viewTitles = {
       dashboard: 'Dashboard',
-      invoice: 'Create Invoice & Order',
+      invoice: 'Create Invoice',
       orders: 'Orders & Dispatch',
       showcase: 'Product Showcase',
       catalog: 'Saved Products',
-      financials: 'Credit, Debit & Product P&L',
-      reports: 'Daily / Weekly / Monthly / Yearly Reports'
+      financials: 'Credit, Debit & P&L',
+      reports: 'Reports (D/W/M/Y)'
     };
 
     document.getElementById('todayLabel').innerText = new Date().toLocaleDateString('en-IN', {
-      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'
     });
     document.getElementById('expDate').valueAsDate = new Date();
     document.getElementById('payInstructions').value = paymentPreset;
@@ -1202,10 +1232,10 @@
           ctx.drawImage(img, x, y, w, h);
           customAppLogo = canvas.toDataURL('image/jpeg', 0.85);
           try {
-            localStorage.setItem('hm_custom_logo_v7', customAppLogo);
+            localStorage.setItem('hm_custom_logo_v8', customAppLogo);
           } catch (e) {}
           applyBrandLogo(customAppLogo);
-          alert('App logo updated! If already on your iPhone Home Screen, remove and re-add to Home Screen to refresh the icon.');
+          alert('App logo updated! Remove and re-add to iPhone Home Screen if needed to refresh the icon.');
         };
         img.src = ev.target.result;
       };
@@ -1221,11 +1251,15 @@
 
     function savePaymentPreset() {
       paymentPreset = document.getElementById('payInstructions').value;
-      localStorage.setItem('hm_pay_preset_v7', paymentPreset);
+      localStorage.setItem('hm_pay_preset_v8', paymentPreset);
     }
 
-    function toggleSidebar() {
-      document.getElementById('sidebar').classList.toggle('open');
+    function toggleSidebar(forceState) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('drawerBackdrop');
+      const next = typeof forceState === 'boolean' ? forceState : !sb.classList.contains('open');
+      sb.classList.toggle('open', next);
+      bd.classList.toggle('open', next);
     }
 
     function navigate(viewId, btn) {
@@ -1234,7 +1268,7 @@
       document.getElementById(viewId).classList.add('active');
       if (btn) btn.classList.add('active');
       document.getElementById('pageTitle').innerText = viewTitles[viewId] || 'Husn Modesty';
-      document.getElementById('sidebar').classList.remove('open');
+      toggleSidebar(false);
       renderAll();
     }
 
@@ -1252,17 +1286,77 @@
         sideBtn.innerText = '🔓 Exit Customer View';
         document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
         document.getElementById('showcase').classList.add('active');
-        document.getElementById('pageTitle').innerText = 'Husn Modesty Product Showcase';
+        document.getElementById('pageTitle').innerText = 'Husn Modesty Showcase';
         renderShowcase();
       } else {
         sideBtn.innerText = '👁️ Customer View';
         navigate('dashboard', document.querySelector('.nav-btn'));
       }
-      document.getElementById('sidebar').classList.remove('open');
+      toggleSidebar(false);
     }
 
     function toggleCustomerMode() {
       setCustomerMode(!customerMode);
+    }
+
+    function handlePinAutoLookup() {
+      const pinInput = document.getElementById('pinCodeInput');
+      const cleaned = pinInput.value.replace(/\D/g, '').slice(0, 6);
+      pinInput.value = cleaned;
+      if (cleaned.length === 6 && cleaned !== lastLookedUpPin) {
+        lookupPinCode(false);
+      } else if (cleaned.length < 6) {
+        lastLookedUpPin = '';
+      }
+    }
+
+    async function lookupPinCode(showAlertIfInvalid) {
+      const pin = document.getElementById('pinCodeInput').value.replace(/\D/g, '').trim();
+      const statusEl = document.getElementById('pinStatusMsg');
+      if (pin.length !== 6) {
+        statusEl.style.color = 'var(--danger)';
+        statusEl.innerText = 'Enter a valid 6-digit Indian PIN code.';
+        if (showAlertIfInvalid) alert('Please enter a 6-digit PIN code.');
+        return;
+      }
+
+      statusEl.style.color = 'var(--muted)';
+      statusEl.innerText = `Looking up PIN ${pin}...`;
+
+      try {
+        const res = await fetch(`https://api.postalpincode.in/pincode/${pin}`);
+        const data = await res.json();
+        const first = Array.isArray(data) ? data[0] : null;
+        if (!first || first.Status !== 'Success' || !Array.isArray(first.PostOffice) || !first.PostOffice.length) {
+          statusEl.style.color = 'var(--danger)';
+          statusEl.innerText = `No location found for PIN ${pin}. You can type the address manually.`;
+          if (showAlertIfInvalid) alert(`No place found for PIN ${pin}.`);
+          return;
+        }
+
+        lastLookedUpPin = pin;
+        const po = first.PostOffice[0];
+        const areaName = po.Name || '';
+        const district = po.District || '';
+        const state = po.State || '';
+        const placeLine = [areaName ? `${areaName} PO` : '', district, state ? `${state} - ${pin}` : pin].filter(Boolean).join(', ');
+
+        const addrBox = document.getElementById('custAddress');
+        const currentAddr = addrBox.value.trim();
+        if (!currentAddr) {
+          addrBox.value = placeLine;
+        } else if (!currentAddr.toLowerCase().includes(pin)) {
+          addrBox.value = `${currentAddr}\n${placeLine}`;
+        } else if (!currentAddr.toLowerCase().includes(district.toLowerCase())) {
+          addrBox.value = `${currentAddr}, ${placeLine}`;
+        }
+
+        statusEl.style.color = '#137a3c';
+        statusEl.innerText = `Filled: ${placeLine}`;
+      } catch (err) {
+        statusEl.style.color = 'var(--danger)';
+        statusEl.innerText = 'Could not fetch PIN details right now. Check connection or type address manually.';
+      }
     }
 
     function getShareableShowcaseUrl() {
@@ -1314,17 +1408,17 @@
           if (typeof data.paymentPreset === 'string') {
             paymentPreset = data.paymentPreset;
             document.getElementById('payInstructions').value = paymentPreset;
-            localStorage.setItem('hm_pay_preset_v7', paymentPreset);
+            localStorage.setItem('hm_pay_preset_v8', paymentPreset);
           }
           if (typeof data.customAppLogo === 'string' && data.customAppLogo) {
             customAppLogo = data.customAppLogo;
-            localStorage.setItem('hm_custom_logo_v7', customAppLogo);
+            localStorage.setItem('hm_custom_logo_v8', customAppLogo);
             applyBrandLogo(customAppLogo);
           }
-          localStorage.setItem('hm_saved_products_v7', JSON.stringify(savedProducts));
-          localStorage.setItem('hm_orders_v7', JSON.stringify(orders));
-          localStorage.setItem('hm_ledger_v7', JSON.stringify(ledgerEntries));
-          localStorage.setItem('hm_settled_comm_v7', JSON.stringify(settledCommissioners));
+          localStorage.setItem('hm_saved_products_v8', JSON.stringify(savedProducts));
+          localStorage.setItem('hm_orders_v8', JSON.stringify(orders));
+          localStorage.setItem('hm_ledger_v8', JSON.stringify(ledgerEntries));
+          localStorage.setItem('hm_settled_comm_v8', JSON.stringify(settledCommissioners));
           alert('Backup restored successfully!');
           renderCart();
           renderAll();
@@ -1353,9 +1447,9 @@
     function updateNewProductPhotoPreview(src) {
       const box = document.getElementById('newProdPhotoPreview');
       if (src) {
-        box.innerHTML = `<img src="${src}" class="thumb-sm" alt="Preview" /><span style="font-size:0.76rem; color:#137a3c; font-weight:700;">Photo ready</span>`;
+        box.innerHTML = `<img src="${src}" class="thumb-sm" alt="Preview" /><span style="font-size:0.74rem; color:#137a3c; font-weight:700;">Photo ready</span>`;
       } else {
-        box.innerHTML = `<span style="font-size:0.76rem; color:var(--muted);">No photo selected yet</span>`;
+        box.innerHTML = `<span style="font-size:0.74rem; color:var(--muted);">No photo selected yet</span>`;
       }
     }
 
@@ -1456,7 +1550,7 @@
       }
 
       try {
-        localStorage.setItem('hm_saved_products_v7', JSON.stringify(savedProducts));
+        localStorage.setItem('hm_saved_products_v8', JSON.stringify(savedProducts));
       } catch (err) {
         savedProducts = prevList;
         alert('Browser storage is full from saved photos. Try downloading a backup or removing an old photo.');
@@ -1470,7 +1564,7 @@
     function deleteSavedProduct(id) {
       if (editingProductId === id) resetProductForm();
       savedProducts = savedProducts.filter(p => p.id !== id);
-      localStorage.setItem('hm_saved_products_v7', JSON.stringify(savedProducts));
+      localStorage.setItem('hm_saved_products_v8', JSON.stringify(savedProducts));
       renderAll();
     }
 
@@ -1490,7 +1584,7 @@
 
     function resetCartItemInputs() {
       editingCartIndex = null;
-      document.getElementById('addCartBtn').innerText = '+ Add';
+      document.getElementById('addCartBtn').innerText = '+ Add Item';
       document.getElementById('editingCartBanner').classList.remove('show');
       document.getElementById('itemShade').value = '';
       document.getElementById('itemQty').value = 1;
@@ -1679,11 +1773,14 @@
 
     function cancelEditOrder() {
       editingOrderIndex = null;
+      lastLookedUpPin = '';
       cart = [];
       resetCartItemInputs();
       document.getElementById('saveOrderBtn').innerText = 'Save Order & Build Invoice';
       document.getElementById('editingOrderBanner').classList.remove('show');
-      ['custName','custPhone','custAddress','trackingId'].forEach(id => document.getElementById(id).value = '');
+      ['custName','custPhone','custAddress','trackingId','pinCodeInput'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('pinStatusMsg').style.color = 'var(--muted)';
+      document.getElementById('pinStatusMsg').innerText = 'Enter 6 digits to fill area, district & state automatically.';
       document.getElementById('payStatus').value = 'UNPAID';
       document.getElementById('payInstructions').value = paymentPreset;
       ['custShip','custCredit','actualShip','packCost','commCost'].forEach(id => document.getElementById(id).value = 0);
@@ -1761,7 +1858,7 @@
         orders.unshift(order);
       }
 
-      localStorage.setItem('hm_orders_v7', JSON.stringify(orders));
+      localStorage.setItem('hm_orders_v8', JSON.stringify(orders));
 
       document.getElementById('waLink').href = getWaUrl(order, 'invoice');
       document.getElementById('waReceiptLink').href = getWaUrl(order, 'receipt');
@@ -1777,7 +1874,7 @@
       const flow = ['UNPAID', 'PAID', 'DISPATCHED', 'RETURNED'];
       const cur = orders[idx].status || 'UNPAID';
       orders[idx].status = flow[(flow.indexOf(cur) + 1) % flow.length];
-      localStorage.setItem('hm_orders_v7', JSON.stringify(orders));
+      localStorage.setItem('hm_orders_v8', JSON.stringify(orders));
       renderAll();
     }
 
@@ -1785,13 +1882,13 @@
       if (editingOrderIndex === idx) cancelEditOrder();
       else if (editingOrderIndex !== null && idx < editingOrderIndex) editingOrderIndex -= 1;
       orders.splice(idx, 1);
-      localStorage.setItem('hm_orders_v7', JSON.stringify(orders));
+      localStorage.setItem('hm_orders_v8', JSON.stringify(orders));
       renderAll();
     }
 
     function toggleCommissionerSettled(name) {
       settledCommissioners[name] = !settledCommissioners[name];
-      localStorage.setItem('hm_settled_comm_v7', JSON.stringify(settledCommissioners));
+      localStorage.setItem('hm_settled_comm_v8', JSON.stringify(settledCommissioners));
       renderAll();
     }
 
@@ -1803,7 +1900,7 @@
       const amt = parseFloat(document.getElementById('expAmt').value);
       if (!note || isNaN(amt)) return;
       ledgerEntries.unshift({ date, type, cat, note, amt });
-      localStorage.setItem('hm_ledger_v7', JSON.stringify(ledgerEntries));
+      localStorage.setItem('hm_ledger_v8', JSON.stringify(ledgerEntries));
       document.getElementById('expNote').value = '';
       document.getElementById('expAmt').value = '';
       renderAll();
@@ -1811,7 +1908,7 @@
 
     function deleteLedgerEntry(idx) {
       ledgerEntries.splice(idx, 1);
-      localStorage.setItem('hm_ledger_v7', JSON.stringify(ledgerEntries));
+      localStorage.setItem('hm_ledger_v8', JSON.stringify(ledgerEntries));
       renderAll();
     }
 
@@ -1970,7 +2067,7 @@
       document.getElementById('dashTopByProductTable').innerHTML = rankedProducts.length
         ? rankedProducts.map(p => {
             const pShades = Object.entries(shadeStats[p.name] || {}).sort((a, b) => b[1] - a[1]);
-            const topShadeText = pShades.length ? `<strong>${pShades[0][0]}</strong> (${pShades[0][1]} sold)` : '—';
+            const topShadeText = pShades.length ? `<strong>${pShades[0][0]}</strong> (${pShades[0][1]})` : '—';
             return `
               <tr>
                 <td><strong>${p.name}</strong></td>
@@ -2017,7 +2114,7 @@
             return `
               <tr>
                 <td><strong>${c.name}</strong></td>
-                <td>${c.count} ${c.count === 1 ? 'order' : 'orders'}</td>
+                <td>${c.count}</td>
                 <td class="pos">${fmt(c.comm)}</td>
                 <td><span class="pill ${isSettled ? 'pill-up' : 'pill-warn'}">${isSettled ? 'SETTLED' : 'DUE'}</span></td>
                 <td><button class="btn btn-outline btn-sm" onclick="toggleCommissionerSettled('${safeName}')">${isSettled ? 'Mark Due' : 'Mark Settled'}</button></td>
@@ -2123,47 +2220,4 @@
             </td>
             <td><strong>${o.customer}</strong><br><small>${o.phone || ''}</small><br><small style="color:#68736c;">${o.address || ''}</small></td>
             <td>${o.items.map(it => `• <strong>${it.prodName}</strong> (${formatSizeShade(it)}) ×${it.qty}`).join('<br>')}</td>
-            <td>${o.commPerson ? `<strong>${o.commPerson}</strong><br><small>${fmt(o.commCost)}</small>` : '—'}</td>
-            <td class="pos">${fmt(o.payable)}</td>
-            <td class="${o.netProfit >= 0 ? 'pos' : 'neg'}">${fmt(o.netProfit)}</td>
-            <td>
-              <div class="row-actions">
-                <a href="${getWaUrl(o, 'invoice')}" target="_blank" rel="noopener"><button class="btn btn-wa btn-sm">WA ${st === 'PAID' || st === 'DISPATCHED' ? 'Paid' : 'Invoice'}</button></a>
-                <a href="${getWaUrl(o, 'receipt')}" target="_blank" rel="noopener"><button class="btn btn-outline btn-sm">WA Receipt</button></a>
-                <button class="btn btn-outline btn-sm" onclick="copyPackingSlip(${i})">Pack Slip</button>
-                <button class="btn btn-outline btn-sm" onclick="editSavedOrder(${i})">Edit</button>
-                <button class="btn btn-outline btn-sm" onclick="deleteOrder(${i})">X</button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join('');
-
-      document.getElementById('expTable').innerHTML = ledgerEntries.map((e, i) => {
-        const isCr = e.type === 'CREDIT';
-        return `
-          <tr>
-            <td>${e.date}</td>
-            <td><span class="pill ${isCr ? 'pill-up' : 'pill-down'}">${isCr ? 'CREDIT' : 'DEBIT'}</span></td>
-            <td>${e.cat}</td>
-            <td>${e.note}</td>
-            <td class="${isCr ? 'pos' : 'neg'}">${isCr ? '+' : '-'}${fmt(e.amt)}</td>
-            <td><button class="btn btn-outline btn-sm" onclick="deleteLedgerEntry(${i})">X</button></td>
-          </tr>
-        `;
-      }).join('');
-
-      renderShowcase();
-      renderReport();
-    }
-
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('view') === 'showcase') {
-      setCustomerMode(true);
-    }
-
-    renderCart();
-    renderAll();
-  </script>
-</body>
-</html>
+            <td>${o.commPerson ? `<strong>${o.commPerson}</strong><br><small>${
