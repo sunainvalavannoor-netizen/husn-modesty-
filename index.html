@@ -27,7 +27,7 @@
       --blue: #1d5fd6;
       --blue-bg: #e3edff;
       --line: #e2e6e3;
-      --radius: 14px;
+      --radius: 12px;
     }
 
     * { box-sizing: border-box; }
@@ -42,7 +42,6 @@
       justify-content: center;
     }
 
-    /* Locked to mobile phone width so it renders like a phone screen everywhere */
     .app-shell {
       position: relative;
       width: 100%;
@@ -50,7 +49,7 @@
       min-height: 100vh;
       background: #eef1ee;
       box-shadow: 0 12px 36px rgba(13, 35, 22, 0.14);
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     .drawer-backdrop {
@@ -66,14 +65,14 @@
     .sidebar {
       background: var(--surface);
       border-right: 1px solid var(--line);
-      padding: 1.15rem 0.9rem;
+      padding: 1rem 0.85rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: fixed;
       top: 0;
       left: -280px;
-      width: 268px;
+      width: 266px;
       height: 100vh;
       overflow-y: auto;
       z-index: 50;
@@ -85,51 +84,73 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
-      padding: 0.2rem 0.4rem 1rem;
+      gap: 0.55rem;
+      padding: 0.15rem 0.35rem 0.85rem;
       border-bottom: 1px solid var(--line);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.4rem;
     }
 
-    .brand-logo-img {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      object-fit: cover;
-      background: #f5f5f5;
-      border: 1px solid var(--line);
-      display: block;
+    .logo-slot {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--forest);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
       flex-shrink: 0;
     }
 
+    .logo-slot.round {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 0.65rem;
+    }
+
+    .logo-slot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .logo-slot.broken img { display: none; }
+
     .brand-name {
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.96rem;
       color: var(--forest);
       line-height: 1.15;
     }
 
     .nav-group-title {
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #9aa39d;
-      padding: 0.7rem 0.65rem 0.25rem;
+      padding: 0.6rem 0.6rem 0.2rem;
     }
 
     .nav-btn {
       width: 100%;
       display: flex;
       align-items: center;
-      gap: 0.55rem;
-      padding: 0.58rem 0.72rem;
-      margin-bottom: 0.18rem;
+      gap: 0.5rem;
+      padding: 0.52rem 0.68rem;
+      margin-bottom: 0.15rem;
       border: none;
-      border-radius: 10px;
+      border-radius: 9px;
       background: transparent;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       text-align: left;
       cursor: pointer;
@@ -139,30 +160,30 @@
     .nav-btn.active { background: var(--forest); color: #fff; }
 
     .sidebar-promo {
-      margin-top: 0.9rem;
+      margin-top: 0.8rem;
       background: var(--forest-dark);
       color: #fff;
-      border-radius: 14px;
-      padding: 0.9rem;
+      border-radius: 12px;
+      padding: 0.8rem;
     }
 
-    .sidebar-promo h4 { margin: 0 0 0.25rem; font-size: 0.88rem; }
-    .sidebar-promo p { margin: 0 0 0.65rem; font-size: 0.72rem; color: #c7d6ce; line-height: 1.35; }
+    .sidebar-promo h4 { margin: 0 0 0.2rem; font-size: 0.84rem; }
+    .sidebar-promo p { margin: 0 0 0.55rem; font-size: 0.7rem; color: #c7d6ce; line-height: 1.3; }
 
     .promo-btn {
       width: 100%;
-      padding: 0.5rem 0.7rem;
+      padding: 0.45rem 0.65rem;
       border: none;
-      border-radius: 9px;
+      border-radius: 8px;
       background: var(--mint);
       color: #fff;
       font-weight: 700;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       cursor: pointer;
     }
 
     .main {
-      padding: 0.95rem 0.9rem 2.5rem;
+      padding: 0.75rem 0.75rem 2.2rem;
       width: 100%;
     }
 
@@ -170,29 +191,29 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.6rem;
-      margin-bottom: 0.95rem;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
     }
 
-    .topbar-left { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
+    .topbar-left { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
 
     .mobile-menu-btn {
       display: inline-grid;
       place-items: center;
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
-      font-size: 1.1rem;
+      font-size: 1rem;
       cursor: pointer;
       flex-shrink: 0;
     }
 
     .page-title {
       margin: 0;
-      font-size: 1.22rem;
+      font-size: 1.1rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       white-space: nowrap;
@@ -200,31 +221,21 @@
       text-overflow: ellipsis;
     }
 
-    .page-date { color: var(--muted); font-size: 0.74rem; margin-top: 0.08rem; }
+    .page-date { color: var(--muted); font-size: 0.7rem; margin-top: 0.05rem; }
 
     .profile-pill {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
       background: var(--surface);
       border: 1px solid var(--line);
-      padding: 0.28rem 0.55rem 0.28rem 0.32rem;
+      padding: 0.22rem 0.5rem 0.22rem 0.25rem;
       border-radius: 999px;
       flex-shrink: 0;
     }
 
-    .avatar-img {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #f5f5f5;
-      border: 1px solid var(--line);
-      display: block;
-    }
-
-    .profile-meta strong { display: block; font-size: 0.74rem; line-height: 1.1; }
-    .profile-meta span { display: block; font-size: 0.64rem; color: var(--muted); }
+    .profile-meta strong { display: block; font-size: 0.72rem; line-height: 1.1; }
+    .profile-meta span { display: block; font-size: 0.62rem; color: var(--muted); }
 
     .view { display: none; }
     .view.active { display: block; }
@@ -232,21 +243,23 @@
     .dash-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 0.85rem;
+      gap: 0.65rem;
     }
 
+    /* Compact 2x2 mobile KPI grid so all 4 metrics fit cleanly */
     .kpi-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.75rem;
-      margin-bottom: 0.85rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
+      margin-bottom: 0.65rem;
     }
 
     .kpi-card {
       background: var(--surface);
       border-radius: var(--radius);
-      padding: 0.95rem 1rem;
+      padding: 0.7rem 0.75rem;
       border: 1px solid var(--line);
+      min-width: 0;
     }
 
     .kpi-card.featured {
@@ -259,29 +272,32 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.55rem;
+      gap: 0.25rem;
+      margin-bottom: 0.35rem;
     }
 
     .kpi-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
       background: var(--soft);
       color: var(--ink);
       display: grid;
       place-items: center;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.78rem;
+      flex-shrink: 0;
     }
 
     .kpi-card.featured .kpi-icon { background: rgba(255,255,255,0.14); color: #fff; }
 
     .pill {
-      padding: 0.2rem 0.5rem;
+      padding: 0.14rem 0.42rem;
       border-radius: 999px;
-      font-size: 0.68rem;
+      font-size: 0.62rem;
       font-weight: 700;
       display: inline-block;
+      white-space: nowrap;
     }
 
     .pill-up { background: var(--mint-bg); color: #137a3c; }
@@ -289,45 +305,70 @@
     .pill-warn { background: var(--amber-bg); color: var(--amber); }
     .pill-info { background: var(--blue-bg); color: var(--blue); }
 
-    .kpi-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.2rem; }
+    .kpi-label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 0.15rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .kpi-card.featured .kpi-label { color: #cce0d4; }
 
-    .kpi-bottom { display: flex; justify-content: space-between; align-items: baseline; gap: 0.4rem; }
-    .kpi-val { font-size: 1.42rem; font-weight: 800; letter-spacing: -0.02em; }
-    .kpi-sub { font-size: 0.72rem; color: var(--muted); }
+    .kpi-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+    .kpi-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .kpi-sub {
+      font-size: 0.66rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .kpi-card.featured .kpi-sub { color: #b7cfc1; }
 
     .panel-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 0.95rem;
-      margin-bottom: 0.85rem;
+      padding: 0.75rem 0.8rem;
+      margin-bottom: 0.65rem;
+      min-width: 0;
     }
 
     .panel-head {
       display: flex;
       flex-direction: column;
-      gap: 0.2rem;
-      margin-bottom: 0.8rem;
+      gap: 0.15rem;
+      margin-bottom: 0.6rem;
     }
 
-    .panel-head h3 { margin: 0; font-size: 0.98rem; font-weight: 800; }
-    .panel-head span { font-size: 0.74rem; color: var(--muted); }
+    .panel-head h3 { margin: 0; font-size: 0.92rem; font-weight: 800; }
+    .panel-head span { font-size: 0.7rem; color: var(--muted); overflow-wrap: anywhere; }
 
     .edit-banner {
       background: var(--amber-bg);
       color: var(--amber);
       border: 1px solid #f4d3a3;
-      border-radius: 10px;
-      padding: 0.55rem 0.75rem;
-      font-size: 0.78rem;
+      border-radius: 9px;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.6rem;
       display: none;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.4rem;
     }
 
     .edit-banner.show { display: flex; }
@@ -335,26 +376,26 @@
     .bar-chart {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      gap: 0.35rem;
+      gap: 0.25rem;
       align-items: end;
-      height: 165px;
-      padding-top: 0.75rem;
+      height: 132px;
+      padding-top: 0.55rem;
       border-bottom: 1px solid var(--line);
     }
 
-    .bar-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 0.28rem; }
-    .bar-track { width: 100%; max-width: 28px; height: 125px; display: flex; align-items: flex-end; justify-content: center; }
-    .bar-fill { width: 100%; border-radius: 7px 7px 3px 3px; background: var(--forest); min-height: 6px; }
-    .bar-month { font-size: 0.68rem; color: var(--muted); font-weight: 600; }
-    .bar-amt { font-size: 0.6rem; color: var(--ink); font-weight: 700; }
+    .bar-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 0.2rem; }
+    .bar-track { width: 100%; max-width: 24px; height: 96px; display: flex; align-items: flex-end; justify-content: center; }
+    .bar-fill { width: 100%; border-radius: 6px 6px 2px 2px; background: var(--forest); min-height: 5px; }
+    .bar-month { font-size: 0.64rem; color: var(--muted); font-weight: 600; }
+    .bar-amt { font-size: 0.56rem; color: var(--ink); font-weight: 700; }
 
-    .cat-list { display: flex; flex-direction: column; gap: 0.55rem; }
+    .cat-list { display: flex; flex-direction: column; gap: 0.35rem; }
     .cat-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.82rem;
-      padding: 0.42rem 0;
+      font-size: 0.78rem;
+      padding: 0.32rem 0;
       border-bottom: 1px dashed var(--line);
     }
     .cat-row:last-child { border-bottom: none; }
@@ -362,49 +403,50 @@
     .grid-2, .grid-3, .grid-4, .grid-item {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 0.65rem;
-      margin-bottom: 0.7rem;
+      gap: 0.55rem;
+      margin-bottom: 0.6rem;
     }
 
     .pin-row {
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 0.45rem;
+      gap: 0.4rem;
       align-items: end;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.5rem;
     }
 
     .pin-status {
-      font-size: 0.73rem;
+      font-size: 0.7rem;
       font-weight: 600;
-      margin-top: 0.25rem;
+      margin-top: 0.2rem;
       color: var(--muted);
+      overflow-wrap: anywhere;
     }
 
-    label { display: block; font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 0.22rem; }
+    label { display: block; font-size: 0.68rem; font-weight: 700; color: var(--muted); margin-bottom: 0.18rem; }
 
     input, select, textarea {
       width: 100%;
-      padding: 0.54rem 0.65rem;
+      padding: 0.48rem 0.6rem;
       border: 1px solid var(--line);
-      border-radius: 10px;
-      font-size: 0.86rem;
+      border-radius: 9px;
+      font-size: 0.82rem;
       background: var(--surface);
       color: var(--ink);
       font-family: inherit;
     }
 
-    input[type="file"] { padding: 0.38rem; font-size: 0.78rem; }
-    textarea { min-height: 64px; resize: vertical; }
+    input[type="file"] { padding: 0.32rem; font-size: 0.74rem; }
+    textarea { min-height: 56px; resize: vertical; }
 
     .btn {
-      padding: 0.56rem 0.85rem;
+      padding: 0.5rem 0.75rem;
       border: none;
-      border-radius: 10px;
+      border-radius: 9px;
       background: var(--ink);
       color: #fff;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       cursor: pointer;
     }
 
@@ -412,59 +454,59 @@
     .btn-forest { background: var(--forest); }
     .btn-wa { background: var(--mint); color: #fff; }
     .btn-outline { background: var(--soft); color: var(--ink); border: 1px solid var(--line); }
-    .btn-sm { padding: 0.32rem 0.55rem; font-size: 0.72rem; border-radius: 8px; }
-    .row-actions { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .btn-sm { padding: 0.28rem 0.48rem; font-size: 0.68rem; border-radius: 7px; }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 0.25rem; }
 
     .live-strip {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 0.6rem;
+      gap: 0.5rem;
       background: var(--soft);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 0.8rem;
-      margin-top: 0.85rem;
+      border-radius: 10px;
+      padding: 0.65rem;
+      margin-top: 0.7rem;
     }
 
-    .live-strip span { display: block; font-size: 0.66rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-    .live-strip strong { font-size: 1.02rem; font-weight: 800; }
+    .live-strip span { display: block; font-size: 0.62rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .live-strip strong { font-size: 0.94rem; font-weight: 800; }
 
-    .actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.8rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.65rem; }
 
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
     table {
       width: 100%;
-      min-width: 520px;
+      min-width: 480px;
       border-collapse: collapse;
       background: var(--surface);
-      border-radius: 12px;
+      border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--line);
     }
 
     th, td {
-      padding: 0.55rem 0.62rem;
+      padding: 0.48rem 0.52rem;
       text-align: left;
       border-bottom: 1px solid var(--line);
-      font-size: 0.79rem;
+      font-size: 0.74rem;
       vertical-align: top;
     }
 
-    th { background: var(--soft); font-weight: 700; color: var(--muted); font-size: 0.68rem; text-transform: uppercase; }
+    th { background: var(--soft); font-weight: 700; color: var(--muted); font-size: 0.64rem; text-transform: uppercase; }
 
     .pos { color: #137a3c; font-weight: 700; }
     .neg { color: var(--danger); font-weight: 700; }
 
     .showcase-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.8rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
     }
 
     .prod-card {
       border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
       background: var(--soft);
       display: flex;
@@ -473,7 +515,7 @@
 
     .prod-img-wrap {
       width: 100%;
-      height: 185px;
+      height: 132px;
       background: #dfe4e0;
       display: grid;
       place-items: center;
@@ -489,18 +531,18 @@
 
     .prod-img-placeholder {
       color: var(--muted);
-      font-size: 0.76rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      padding: 1rem;
+      padding: 0.6rem;
       text-align: center;
     }
 
-    .prod-body { padding: 0.85rem; }
+    .prod-body { padding: 0.65rem; }
 
     .thumb-sm {
-      width: 40px;
-      height: 40px;
-      border-radius: 8px;
+      width: 36px;
+      height: 36px;
+      border-radius: 7px;
       object-fit: cover;
       border: 1px solid var(--line);
       display: block;
@@ -509,24 +551,24 @@
     .photo-preview-row {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
-      margin-top: 0.35rem;
+      gap: 0.45rem;
+      margin-top: 0.3rem;
     }
 
-    .prod-cat { font-size: 0.68rem; text-transform: uppercase; font-weight: 800; color: var(--forest); }
-    .prod-title { font-size: 0.98rem; font-weight: 800; margin: 0.2rem 0; }
-    .prod-price { font-size: 1.15rem; font-weight: 800; margin: 0.3rem 0; }
-    .prod-note { font-size: 0.78rem; color: var(--muted); }
+    .prod-cat { font-size: 0.62rem; text-transform: uppercase; font-weight: 800; color: var(--forest); }
+    .prod-title { font-size: 0.84rem; font-weight: 800; margin: 0.15rem 0; }
+    .prod-price { font-size: 0.96rem; font-weight: 800; margin: 0.2rem 0; }
+    .prod-note { font-size: 0.68rem; color: var(--muted); }
 
     .invoice-box {
       background: var(--soft);
       border: 1px dashed var(--forest);
-      border-radius: 12px;
-      padding: 0.85rem;
-      margin-top: 0.85rem;
+      border-radius: 10px;
+      padding: 0.7rem;
+      margin-top: 0.7rem;
       white-space: pre-wrap;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
     }
 
     body.customer-mode .admin-only { display: none !important; }
@@ -540,7 +582,10 @@
     <aside class="sidebar" id="sidebar">
       <div>
         <div class="brand">
-          <img src="logo.jpg" alt="Husn Modesty Logo" class="brand-logo-img app-brand-logo" />
+          <div class="logo-slot app-logo-slot" id="drawerLogoSlot">
+            <span>HM</span>
+            <img src="logo.jpg" alt="Husn Modesty Logo" class="app-brand-logo" onload="markLogoLoaded(this)" onerror="markLogoBroken(this)" />
+          </div>
           <div class="brand-name">Husn Modesty</div>
         </div>
 
@@ -567,7 +612,7 @@
 
       <div class="sidebar-promo admin-only">
         <h4>Husn Modesty Store</h4>
-        <p>Mobile view, auto PIN address lookup, WA invoices & receipts, and backups.</p>
+        <p>Compact mobile view, PIN address auto-fill, WA invoices & backups.</p>
         <button class="promo-btn" onclick="navigate('invoice', document.querySelectorAll('.nav-btn')[4])">+ New Order Invoice</button>
       </div>
     </aside>
@@ -584,7 +629,10 @@
         </div>
         <div class="topbar-right">
           <div class="profile-pill">
-            <img src="logo.jpg" alt="Husn Modesty" class="avatar-img app-brand-logo" />
+            <div class="logo-slot round app-logo-slot">
+              <span>HM</span>
+              <img src="logo.jpg" alt="Husn Modesty" class="app-brand-logo" onload="markLogoLoaded(this)" onerror="markLogoBroken(this)" />
+            </div>
             <div class="profile-meta">
               <strong>Husn Modesty</strong>
               <span>Mobile Hub</span>
@@ -601,9 +649,9 @@
               <div class="kpi-card featured">
                 <div class="kpi-top">
                   <div class="kpi-icon">₹</div>
-                  <span class="pill pill-up">Net Profit</span>
+                  <span class="pill pill-up">Profit</span>
                 </div>
-                <div class="kpi-label">Net Profit (Credits − Debits)</div>
+                <div class="kpi-label">Net Profit</div>
                 <div class="kpi-bottom">
                   <div class="kpi-val" id="dNetProfit">₹0</div>
                   <div class="kpi-sub" id="dProfitMargin">Margin: 0%</div>
@@ -613,9 +661,9 @@
               <div class="kpi-card">
                 <div class="kpi-top">
                   <div class="kpi-icon">+</div>
-                  <span class="pill pill-up">Money In</span>
+                  <span class="pill pill-up">Credits</span>
                 </div>
-                <div class="kpi-label">Total Credits (Order Sales)</div>
+                <div class="kpi-label">Order Sales In</div>
                 <div class="kpi-bottom">
                   <div class="kpi-val" id="dCredits">₹0</div>
                   <div class="kpi-sub" id="dOrderCount">0 orders</div>
@@ -625,9 +673,9 @@
               <div class="kpi-card">
                 <div class="kpi-top">
                   <div class="kpi-icon">−</div>
-                  <span class="pill pill-down">Money Out</span>
+                  <span class="pill pill-down">Debits</span>
                 </div>
-                <div class="kpi-label">Total Debits (Costs + Fees + Ads)</div>
+                <div class="kpi-label">Costs + Fees + Ads</div>
                 <div class="kpi-bottom">
                   <div class="kpi-val" id="dDebits">₹0</div>
                   <div class="kpi-sub" id="dCommSub">Comm: ₹0</div>
@@ -637,12 +685,12 @@
               <div class="kpi-card">
                 <div class="kpi-top">
                   <div class="kpi-icon">★</div>
-                  <span class="pill pill-warn">Best Seller</span>
+                  <span class="pill pill-warn">Top</span>
                 </div>
-                <div class="kpi-label">Top Selling Product</div>
+                <div class="kpi-label">Top Product</div>
                 <div class="kpi-bottom">
-                  <div class="kpi-val" style="font-size:1.05rem;" id="dTopProd">—</div>
-                  <div class="kpi-sub" id="dTopShade">Top shade: —</div>
+                  <div class="kpi-val" style="font-size:0.95rem;" id="dTopProd">—</div>
+                  <div class="kpi-sub" id="dTopShade">Shade: —</div>
                 </div>
               </div>
             </div>
@@ -650,15 +698,15 @@
             <div class="panel-card">
               <div class="panel-head">
                 <h3>Sales Performance</h3>
-                <span>Monthly credit sales across last 6 months</span>
+                <span>6-month credit sales</span>
               </div>
               <div class="bar-chart" id="monthlyChart"></div>
             </div>
 
             <div class="panel-card">
               <div class="panel-head">
-                <h3>Top Seller Product & Shade (Per Product)</h3>
-                <span>Best-selling shade listed separately for each product</span>
+                <h3>Top Product & Shade (Per Product)</h3>
+                <span>Best shade listed separately for each product</span>
               </div>
               <div class="table-wrap">
                 <table>
@@ -668,7 +716,7 @@
                       <th>Category</th>
                       <th>Units</th>
                       <th>Top Shade</th>
-                      <th>Profit / Loss</th>
+                      <th>Profit/Loss</th>
                     </tr>
                   </thead>
                   <tbody id="dashTopByProductTable">
@@ -712,7 +760,7 @@
         <div class="panel-card">
           <div class="panel-head">
             <h3>1. Customer, PIN Auto-Fill Address & Status</h3>
-            <span>Type a 6-digit PIN code to auto-fill post office, district & state</span>
+            <span>Type a 6-digit PIN code to auto-fill area, district & state</span>
           </div>
           <div class="grid-2">
             <div>
@@ -808,18 +856,18 @@
             </div>
           </div>
 
-          <div class="table-wrap" style="margin-top: 0.75rem;">
+          <div class="table-wrap" style="margin-top: 0.65rem;">
             <table>
               <thead>
                 <tr>
                   <th>Product</th>
                   <th>Size / Shade</th>
                   <th>Qty</th>
-                  <th>Sell / Unit</th>
-                  <th>Cost / Unit</th>
-                  <th>Credit</th>
+                  <th>Sell</th>
                   <th>Cost</th>
-                  <th>Edit / Del</th>
+                  <th>Credit</th>
+                  <th>Cost Tot</th>
+                  <th>Edit/Del</th>
                 </tr>
               </thead>
               <tbody id="cartTable">
@@ -916,7 +964,7 @@
             <h3>Husn Modesty — Product & Rate Showcase</h3>
             <span>Shareable customer view with photos, selling rates, shades & sizes</span>
           </div>
-          <div class="actions" style="margin-top:0; margin-bottom:0.8rem;">
+          <div class="actions" style="margin-top:0; margin-bottom:0.65rem;">
             <select id="showcaseFilter" onchange="renderShowcase()" style="width:auto;">
               <option value="ALL">All Categories</option>
               <option value="Abayas">Abayas</option>
@@ -924,8 +972,8 @@
               <option value="Kids Hijabs">Kids Hijabs</option>
               <option value="Hijab Accessories">Hijab Accessories</option>
             </select>
-            <button type="button" class="btn btn-forest btn-sm" onclick="copyShareableShowcaseLink()">Copy Shareable Link</button>
-            <button type="button" class="btn btn-wa btn-sm" onclick="copyRateListForWhatsApp()">Copy Rate List (WA)</button>
+            <button type="button" class="btn btn-forest btn-sm" onclick="copyShareableShowcaseLink()">Copy Link</button>
+            <button type="button" class="btn btn-wa btn-sm" onclick="copyRateListForWhatsApp()">Copy Rate List</button>
           </div>
           <div class="showcase-grid" id="showcaseGrid"></div>
         </div>
@@ -973,13 +1021,13 @@
               <label>Upload Photo from Phone</label>
               <input type="file" id="newProdFile" accept="image/*" onchange="handlePhotoFileSelect(event)" />
               <div class="photo-preview-row" id="newProdPhotoPreview">
-                <span style="font-size:0.74rem; color:var(--muted);">No photo selected yet</span>
+                <span style="font-size:0.7rem; color:var(--muted);">No photo selected yet</span>
               </div>
             </div>
             <div>
               <label>Or Paste Image URL (Optional)</label>
               <input type="text" id="newProdUrl" placeholder="https://example.com/abaya.jpg" oninput="handlePhotoUrlInput()" />
-              <div class="actions" style="margin-top:0.4rem;">
+              <div class="actions" style="margin-top:0.35rem;">
                 <button type="button" class="btn btn-outline btn-sm" onclick="clearNewProductPhoto()">Clear Photo</button>
               </div>
             </div>
@@ -1011,16 +1059,16 @@
             <div class="kpi-val" id="fNetProfit">₹0</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Total Credits (Sales In)</div>
+            <div class="kpi-label">Total Credits</div>
             <div class="kpi-val pos" id="fCredits">₹0</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Total Debits (Costs + Fees + Exp)</div>
+            <div class="kpi-label">Total Debits</div>
             <div class="kpi-val neg" id="fDebits">₹0</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Commission Due / Settled</div>
-            <div class="kpi-val" style="font-size:1.05rem;" id="fComm">Due: ₹0 · Paid: ₹0</div>
+            <div class="kpi-label">Commission</div>
+            <div class="kpi-val" style="font-size:0.88rem;" id="fComm">Due: ₹0 · Paid: ₹0</div>
           </div>
         </div>
 
@@ -1093,7 +1141,7 @@
             </div>
             <div>
               <label>Note & Amount (₹)</label>
-              <div style="display:flex; gap:0.4rem;">
+              <div style="display:flex; gap:0.35rem;">
                 <input type="text" id="expNote" placeholder="Note" />
                 <input type="number" id="expAmt" min="0" step="0.01" placeholder="₹" />
               </div>
@@ -1102,7 +1150,7 @@
           <div class="actions">
             <button type="button" class="btn btn-forest" onclick="addLedgerEntry()">Save Entry</button>
           </div>
-          <div class="table-wrap" style="margin-top:0.85rem;">
+          <div class="table-wrap" style="margin-top:0.75rem;">
             <table>
               <thead>
                 <tr><th>Date</th><th>Type</th><th>Category</th><th>Note</th><th>Amount</th><th>Del</th></tr>
@@ -1139,7 +1187,7 @@
             <div><span>Orders</span><strong id="rOrders">0</strong></div>
           </div>
 
-          <div class="table-wrap" style="margin-top:0.85rem;">
+          <div class="table-wrap" style="margin-top:0.75rem;">
             <table>
               <thead>
                 <tr>
@@ -1168,12 +1216,12 @@
       { id: 'sp5', cat: 'Hijab Accessories', name: 'Magnetic Hijab Pins', price: 120, note: 'Strong hold · Matte shades', photo: '' }
     ];
 
-    let savedProducts = JSON.parse(localStorage.getItem('hm_saved_products_v8')) || starterProducts;
-    let orders = JSON.parse(localStorage.getItem('hm_orders_v8')) || [];
-    let ledgerEntries = JSON.parse(localStorage.getItem('hm_ledger_v8')) || [];
-    let settledCommissioners = JSON.parse(localStorage.getItem('hm_settled_comm_v8')) || {};
-    let paymentPreset = localStorage.getItem('hm_pay_preset_v8') || 'Please complete UPI / GPay payment and share screenshot to confirm your order.';
-    let customAppLogo = localStorage.getItem('hm_custom_logo_v8') || '';
+    let savedProducts = JSON.parse(localStorage.getItem('hm_saved_products_v9')) || starterProducts;
+    let orders = JSON.parse(localStorage.getItem('hm_orders_v9')) || [];
+    let ledgerEntries = JSON.parse(localStorage.getItem('hm_ledger_v9')) || [];
+    let settledCommissioners = JSON.parse(localStorage.getItem('hm_settled_comm_v9')) || {};
+    let paymentPreset = localStorage.getItem('hm_pay_preset_v9') || 'Please complete UPI / GPay payment and share screenshot to confirm your order.';
+    let customAppLogo = localStorage.getItem('hm_custom_logo_v9') || '';
 
     let cart = [];
     let customerMode = false;
@@ -1199,8 +1247,19 @@
     document.getElementById('expDate').valueAsDate = new Date();
     document.getElementById('payInstructions').value = paymentPreset;
 
+    function markLogoLoaded(img) {
+      const slot = img.closest('.logo-slot');
+      if (slot) slot.classList.remove('broken');
+    }
+
+    function markLogoBroken(img) {
+      const slot = img.closest('.logo-slot');
+      if (slot) slot.classList.add('broken');
+    }
+
     function applyBrandLogo(src) {
       const activeSrc = src || 'logo.jpg';
+      document.querySelectorAll('.app-logo-slot').forEach(slot => slot.classList.remove('broken'));
       document.querySelectorAll('.app-brand-logo').forEach(img => {
         img.src = activeSrc;
       });
@@ -1232,10 +1291,10 @@
           ctx.drawImage(img, x, y, w, h);
           customAppLogo = canvas.toDataURL('image/jpeg', 0.85);
           try {
-            localStorage.setItem('hm_custom_logo_v8', customAppLogo);
+            localStorage.setItem('hm_custom_logo_v9', customAppLogo);
           } catch (e) {}
           applyBrandLogo(customAppLogo);
-          alert('App logo updated! Remove and re-add to iPhone Home Screen if needed to refresh the icon.');
+          alert('App logo updated!');
         };
         img.src = ev.target.result;
       };
@@ -1251,7 +1310,7 @@
 
     function savePaymentPreset() {
       paymentPreset = document.getElementById('payInstructions').value;
-      localStorage.setItem('hm_pay_preset_v8', paymentPreset);
+      localStorage.setItem('hm_pay_preset_v9', paymentPreset);
     }
 
     function toggleSidebar(forceState) {
@@ -1329,7 +1388,7 @@
         const first = Array.isArray(data) ? data[0] : null;
         if (!first || first.Status !== 'Success' || !Array.isArray(first.PostOffice) || !first.PostOffice.length) {
           statusEl.style.color = 'var(--danger)';
-          statusEl.innerText = `No location found for PIN ${pin}. You can type the address manually.`;
+          statusEl.innerText = `No location found for PIN ${pin}. Type address manually.`;
           if (showAlertIfInvalid) alert(`No place found for PIN ${pin}.`);
           return;
         }
@@ -1355,7 +1414,7 @@
         statusEl.innerText = `Filled: ${placeLine}`;
       } catch (err) {
         statusEl.style.color = 'var(--danger)';
-        statusEl.innerText = 'Could not fetch PIN details right now. Check connection or type address manually.';
+        statusEl.innerText = 'Could not fetch PIN details right now. Type address manually.';
       }
     }
 
@@ -1408,17 +1467,17 @@
           if (typeof data.paymentPreset === 'string') {
             paymentPreset = data.paymentPreset;
             document.getElementById('payInstructions').value = paymentPreset;
-            localStorage.setItem('hm_pay_preset_v8', paymentPreset);
+            localStorage.setItem('hm_pay_preset_v9', paymentPreset);
           }
           if (typeof data.customAppLogo === 'string' && data.customAppLogo) {
             customAppLogo = data.customAppLogo;
-            localStorage.setItem('hm_custom_logo_v8', customAppLogo);
+            localStorage.setItem('hm_custom_logo_v9', customAppLogo);
             applyBrandLogo(customAppLogo);
           }
-          localStorage.setItem('hm_saved_products_v8', JSON.stringify(savedProducts));
-          localStorage.setItem('hm_orders_v8', JSON.stringify(orders));
-          localStorage.setItem('hm_ledger_v8', JSON.stringify(ledgerEntries));
-          localStorage.setItem('hm_settled_comm_v8', JSON.stringify(settledCommissioners));
+          localStorage.setItem('hm_saved_products_v9', JSON.stringify(savedProducts));
+          localStorage.setItem('hm_orders_v9', JSON.stringify(orders));
+          localStorage.setItem('hm_ledger_v9', JSON.stringify(ledgerEntries));
+          localStorage.setItem('hm_settled_comm_v9', JSON.stringify(settledCommissioners));
           alert('Backup restored successfully!');
           renderCart();
           renderAll();
@@ -1447,9 +1506,9 @@
     function updateNewProductPhotoPreview(src) {
       const box = document.getElementById('newProdPhotoPreview');
       if (src) {
-        box.innerHTML = `<img src="${src}" class="thumb-sm" alt="Preview" /><span style="font-size:0.74rem; color:#137a3c; font-weight:700;">Photo ready</span>`;
+        box.innerHTML = `<img src="${src}" class="thumb-sm" alt="Preview" /><span style="font-size:0.7rem; color:#137a3c; font-weight:700;">Photo ready</span>`;
       } else {
-        box.innerHTML = `<span style="font-size:0.74rem; color:var(--muted);">No photo selected yet</span>`;
+        box.innerHTML = `<span style="font-size:0.7rem; color:var(--muted);">No photo selected yet</span>`;
       }
     }
 
@@ -1550,7 +1609,7 @@
       }
 
       try {
-        localStorage.setItem('hm_saved_products_v8', JSON.stringify(savedProducts));
+        localStorage.setItem('hm_saved_products_v9', JSON.stringify(savedProducts));
       } catch (err) {
         savedProducts = prevList;
         alert('Browser storage is full from saved photos. Try downloading a backup or removing an old photo.');
@@ -1564,7 +1623,7 @@
     function deleteSavedProduct(id) {
       if (editingProductId === id) resetProductForm();
       savedProducts = savedProducts.filter(p => p.id !== id);
-      localStorage.setItem('hm_saved_products_v8', JSON.stringify(savedProducts));
+      localStorage.setItem('hm_saved_products_v9', JSON.stringify(savedProducts));
       renderAll();
     }
 
@@ -1858,7 +1917,7 @@
         orders.unshift(order);
       }
 
-      localStorage.setItem('hm_orders_v8', JSON.stringify(orders));
+      localStorage.setItem('hm_orders_v9', JSON.stringify(orders));
 
       document.getElementById('waLink').href = getWaUrl(order, 'invoice');
       document.getElementById('waReceiptLink').href = getWaUrl(order, 'receipt');
@@ -1874,7 +1933,7 @@
       const flow = ['UNPAID', 'PAID', 'DISPATCHED', 'RETURNED'];
       const cur = orders[idx].status || 'UNPAID';
       orders[idx].status = flow[(flow.indexOf(cur) + 1) % flow.length];
-      localStorage.setItem('hm_orders_v8', JSON.stringify(orders));
+      localStorage.setItem('hm_orders_v9', JSON.stringify(orders));
       renderAll();
     }
 
@@ -1882,13 +1941,13 @@
       if (editingOrderIndex === idx) cancelEditOrder();
       else if (editingOrderIndex !== null && idx < editingOrderIndex) editingOrderIndex -= 1;
       orders.splice(idx, 1);
-      localStorage.setItem('hm_orders_v8', JSON.stringify(orders));
+      localStorage.setItem('hm_orders_v9', JSON.stringify(orders));
       renderAll();
     }
 
     function toggleCommissionerSettled(name) {
       settledCommissioners[name] = !settledCommissioners[name];
-      localStorage.setItem('hm_settled_comm_v8', JSON.stringify(settledCommissioners));
+      localStorage.setItem('hm_settled_comm_v9', JSON.stringify(settledCommissioners));
       renderAll();
     }
 
@@ -1900,7 +1959,7 @@
       const amt = parseFloat(document.getElementById('expAmt').value);
       if (!note || isNaN(amt)) return;
       ledgerEntries.unshift({ date, type, cat, note, amt });
-      localStorage.setItem('hm_ledger_v8', JSON.stringify(ledgerEntries));
+      localStorage.setItem('hm_ledger_v9', JSON.stringify(ledgerEntries));
       document.getElementById('expNote').value = '';
       document.getElementById('expAmt').value = '';
       renderAll();
@@ -1908,7 +1967,7 @@
 
     function deleteLedgerEntry(idx) {
       ledgerEntries.splice(idx, 1);
-      localStorage.setItem('hm_ledger_v8', JSON.stringify(ledgerEntries));
+      localStorage.setItem('hm_ledger_v9', JSON.stringify(ledgerEntries));
       renderAll();
     }
 
@@ -1918,7 +1977,7 @@
       document.getElementById('showcaseGrid').innerHTML = list.map(p => {
         const media = p.photo
           ? `<img src="${p.photo}" alt="${p.name}" />`
-          : `<div class="prod-img-placeholder">${p.cat}<br/>No photo added</div>`;
+          : `<div class="prod-img-placeholder">${p.cat}<br/>No photo</div>`;
         return `
           <div class="prod-card">
             <div class="prod-img-wrap">${media}</div>
@@ -1926,7 +1985,7 @@
               <div class="prod-cat">${p.cat}</div>
               <div class="prod-title">${p.name}</div>
               <div class="prod-price">${fmt(p.price)}</div>
-              <div class="prod-note">${p.note || 'Message to confirm shade & availability'}</div>
+              <div class="prod-note">${p.note || 'Confirm shade'}</div>
             </div>
           </div>
         `;
@@ -2058,10 +2117,10 @@
         const topP = rankedProducts[0];
         const pShades = Object.entries(shadeStats[topP.name] || {}).sort((a, b) => b[1] - a[1]);
         document.getElementById('dTopProd').innerText = topP.name;
-        document.getElementById('dTopShade').innerText = pShades.length ? `Top shade: ${pShades[0][0]} (${pShades[0][1]})` : 'Top shade: —';
+        document.getElementById('dTopShade').innerText = pShades.length ? `Shade: ${pShades[0][0]} (${pShades[0][1]})` : 'Shade: —';
       } else {
         document.getElementById('dTopProd').innerText = '—';
-        document.getElementById('dTopShade').innerText = 'Top shade: —';
+        document.getElementById('dTopShade').innerText = 'Shade: —';
       }
 
       document.getElementById('dashTopByProductTable').innerHTML = rankedProducts.length
@@ -2220,4 +2279,47 @@
             </td>
             <td><strong>${o.customer}</strong><br><small>${o.phone || ''}</small><br><small style="color:#68736c;">${o.address || ''}</small></td>
             <td>${o.items.map(it => `• <strong>${it.prodName}</strong> (${formatSizeShade(it)}) ×${it.qty}`).join('<br>')}</td>
-            <td>${o.commPerson ? `<strong>${o.commPerson}</strong><br><small>${
+            <td>${o.commPerson ? `<strong>${o.commPerson}</strong><br><small>${fmt(o.commCost)}</small>` : '—'}</td>
+            <td class="pos">${fmt(o.payable)}</td>
+            <td class="${o.netProfit >= 0 ? 'pos' : 'neg'}">${fmt(o.netProfit)}</td>
+            <td>
+              <div class="row-actions">
+                <a href="${getWaUrl(o, 'invoice')}" target="_blank" rel="noopener"><button class="btn btn-wa btn-sm">WA ${st === 'PAID' || st === 'DISPATCHED' ? 'Paid' : 'Invoice'}</button></a>
+                <a href="${getWaUrl(o, 'receipt')}" target="_blank" rel="noopener"><button class="btn btn-outline btn-sm">WA Receipt</button></a>
+                <button class="btn btn-outline btn-sm" onclick="copyPackingSlip(${i})">Pack Slip</button>
+                <button class="btn btn-outline btn-sm" onclick="editSavedOrder(${i})">Edit</button>
+                <button class="btn btn-outline btn-sm" onclick="deleteOrder(${i})">X</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('expTable').innerHTML = ledgerEntries.map((e, i) => {
+        const isCr = e.type === 'CREDIT';
+        return `
+          <tr>
+            <td>${e.date}</td>
+            <td><span class="pill ${isCr ? 'pill-up' : 'pill-down'}">${isCr ? 'CREDIT' : 'DEBIT'}</span></td>
+            <td>${e.cat}</td>
+            <td>${e.note}</td>
+            <td class="${isCr ? 'pos' : 'neg'}">${isCr ? '+' : '-'}${fmt(e.amt)}</td>
+            <td><button class="btn btn-outline btn-sm" onclick="deleteLedgerEntry(${i})">X</button></td>
+          </tr>
+        `;
+      }).join('');
+
+      renderShowcase();
+      renderReport();
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('view') === 'showcase') {
+      setCustomerMode(true);
+    }
+
+    renderCart();
+    renderAll();
+  </script>
+</body>
+</html>
